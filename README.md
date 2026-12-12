@@ -4,11 +4,21 @@ Netz- & Anlagenrechner für Wohnungsstationen (Flow 8000 / Flow 7000): Gleichzei
 TU Dresden, Rohrdimensionierung je Strang, Wärmezentrale (Kessel-/FW-Leistung, Pufferspeicher nach
 Bosch-HIU-Methodik) und DLE-Auslegungshilfe (Flow 7000 HPS).
 
+**Stand V56 (Rechenkern wie `index.html` V56):**
+- **PWT-Grädigkeit 5 K:** Der DLE muss primär auf Zapftemperatur + 5 K heben, damit sekundär die Zapftemperatur
+  ankommt. Betrifft nur die DLE-Logik, die DLE-Auslegungshilfe (neu: gelb = Leistung ok, Zapftemperatur knapp
+  verfehlt) und die Texte; die Netztemperatur bleibt = Versorgungs-VL.
+- **Expertenmodus Puffer** (unter Auslegung): tatsächliche Nachladeleistung des Erzeugers statt der rechnerischen
+  Grundlast → kleineres Trinkwasser-/Bereitschaftsvolumen. Ohne eigene Eingabe folgt der Wert der berechneten
+  Erzeugerleistung; wirksam nur über der Grundlast, gedeckelt auf die WW-Spitzenleistung.
+- **Pufferspeicher berechnet:** keine automatische Produktauswahl mehr – „Speicherwahl durch den Planer“. Bilder
+  zeigen eine mögliche Bosch-Kombination nur zur Orientierung.
+
 ![Streamlit-Version](docs/streamlit.png)
 
 Es gibt zwei Versionen mit identischem Rechenweg:
 
-| | `index.html` (V55) | Python / Streamlit |
+| | `index.html` (V56) | Python / Streamlit |
 |---|---|---|
 | Start | Datei im Browser öffnen, läuft offline | `streamlit run app.py` |
 | Oberfläche | Original mit Canvas-Schemata | gleicher Aufbau: Eingabekarten ①②③ links, Ergebniskarten rechts |
@@ -38,7 +48,7 @@ Die App öffnet sich unter <http://localhost:8501>.
   Ein Klick auf eine Kachel öffnet die Details (Schemata, Tabellen, Herleitungen, Diagramme).
 - **Eingaben:** Panel links mit den Reitern Gebäude · System · Auslegung · Projekt, ein-/ausblendbar über
   „Eingaben“. Speichern, Laden und PDF direkt in der Kopfleiste, Zwischenspeichern/Excel/Zurücksetzen im Menü „···“.
-- **Druckverlust, Pumpe & Rohrmengen (Erweiterung über V55):** „Experteneinstellungen“ (unter Auslegung) mit Geschosshöhe, Stations- und
+- **Druckverlust, Pumpe & Rohrmengen (Erweiterung über V56):** „Experteneinstellungen“ (unter Auslegung) mit Geschosshöhe, Stations- und
   Strangabständen, Zuschlag Einzelwiderstände und Ansatz Wärmezentrale. Daraus: Druckverlust je Abschnitt im gewählten
   Rohr (Darcy-Weisbach, λ wie im HIU-Kern), ungünstigster Fließweg, Förderhöhe inkl. Primär-Δp der Station laut
   Katalog als Betriebspunkt der (bauseits auszulegenden) Netzpumpe und Rohrmengen je Nennweite mit Wasserinhalt. Auch in PDF (eigene Seite), Excel (Blatt „Hydraulik“) und Stückliste.
@@ -55,7 +65,7 @@ Die App öffnet sich unter <http://localhost:8501>.
   jedes Rohrstück zeigt beim Überfahren seine Werte. Ganzes Projekt oder nur der aktuelle Strang, auch im Vollbild.
   Schalter „Gebäudehülle“: durchscheinende Hauswände mit Fenstern je Station, Satteldach und Keller um die Stränge.
   Im Keller steht die Wärmezentrale als Modell: Erzeuger je nach Wärmequelle (Brennwertkessel, Wärmepumpe mit
-  Ventilator, Fernwärme-Übergabestation), Pufferspeicher in Anzahl und Größe der Auswahl, Netzpumpe und
+  Ventilator, Fernwärme-Übergabestation), Pufferspeicher (Darstellung einer möglichen Kombination), Netzpumpe und
   Verrohrung bis zum Hauptstrang – beim Überfahren mit Leistung, Litern und Pumpen-Betriebspunkt.
 - **Variantenvergleich:** Rechnet dieselbe Planung mit anderem Rohrmaterial, Vorlauf, Station, Zentrale,
   Gleichzeitigkeit und Leitersystem durch, bewertet (Rohrnetz, Erzeuger, Puffer, v_max) und empfiehlt die beste
@@ -64,7 +74,7 @@ Die App öffnet sich unter <http://localhost:8501>.
   Heizkreis (ungemischt/gemischt). Die App zeigt die passende Station mit Produktbild, Bestell-Nr., UVP und den
   Katalogdaten am gewählten Vorlauf (Primär-Volumenstrom, Primär-Druckverlust, Mindest-/Höchstvorlauf) samt
   Katalog-Hinweisen. Die Stückliste (App, PDF, Excel) enthält Stationen, Montage- und Regelungszubehör,
-  thermischen Bypass, Netzpumpe als Betriebspunkt (bauseits) und Inbetriebnahme. Der Rechenkern V55 bleibt unverändert.
+  thermischen Bypass, Netzpumpe als Betriebspunkt (bauseits) und Inbetriebnahme. Der Rechenkern V56 bleibt unverändert.
   Preise sind intern: In der App immer sichtbar, in PDF und Excel nur mit dem Schalter „Preise im Export (intern)“
   im Menü „···“ (Standard: aus; Dateiname dann mit „_intern“).
 - **PDF:** „Planung als PDF exportieren“ erzeugt den Auslegungsbericht (A4 quer) mit allen Schemata und Tabellen.
@@ -104,7 +114,7 @@ bosch_flow/
   daten/icons/          Piktogramme: Erzeuger, Puffer, Heizkreis (aus der HTML) + Pumpe, Trinkwasser, Station
   project.py            Projektdateien laden/speichern (kompatibel mit index.html)
 tests/
-  scenarios.json        15 Prüffälle (2-/4-Leiter, DLE, manuell, Mehrstrang, Hochhaus …)
+  scenarios.json        22 Prüffälle (2-/4-Leiter, DLE inkl. PWT, manuell, Mehrstrang, Hochhaus, Expertenmodus …)
   golden.json           Referenzwerte, direkt aus index.html berechnet
   test_calc.py          vergleicht Python mit den Referenzwerten
 tools/make_golden.py    erzeugt golden.json neu aus index.html (Headless-Chromium)

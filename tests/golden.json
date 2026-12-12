@@ -34,6 +34,8 @@
      "vlHeizFuehrt": false,
      "P_WW": 34.1922,
      "P_WW_full": 34.1922,
+     "Tziel": 50,
+     "pwtGraedigkeit": 5,
      "dleAktiv": false,
      "zuheizerKW": 0,
      "entlastungKW": 0,
@@ -79,6 +81,7 @@
      "zuheizerErschoepft": false,
      "zuheizerWirkungslos": false,
      "mischTemp": 45,
+     "mischTempSek": null,
      "zielErreicht": true,
      "zuheizerLmin": 14,
      "tvl": 55,
@@ -88,6 +91,8 @@
      "vlhk": 35,
      "wwmode": "std",
      "netzVerlust": 0,
+     "pwtGraedigkeit": 5,
+     "Tziel": 50,
      "zentralMode": "gemeinsam",
      "nStraenge": 1,
      "weForZentrale": 40,
@@ -98,7 +103,12 @@
      "wwPumpV": 0,
      "heatLoad": 160,
      "heizTueber": 10,
-     "heizDt": 10
+     "heizDt": 10,
+     "expertActive": false,
+     "expertKW": 0,
+     "nachlade": 48.00000000000001,
+     "nachladeNorm": 48.00000000000001,
+     "pufferVolNorm": 1673.0265712012729
     },
     "hRows": [
      {
@@ -401,19 +411,14 @@
     "Zusatzleistung für Puffernachladung + Grund-Heizleistung"
    ],
    [
-    "→ Pufferspeicher-Volumen",
+    "→ Pufferspeicher-Volumen (berechnet)",
     "1.673",
     "l",
-    "Bereitschaftsvolumen inkl. Totzeit 5 min"
-   ],
-   [
-    "→ Auswahl Pufferspeicher (Bosch)",
-    "1500 + 500 l",
-    "",
-    "Kombination 2000 l (min. Überschuss) · aufgerundet aus 1.673 l (Reihe 500/750/1000/1500)"
+    "Bereitschaftsvolumen inkl. Totzeit 5 min · Speicherwahl durch den Planer"
    ]
   ],
-  "dleTable": []
+  "dleTable": [],
+  "gesamtPuffer": null
  },
  {
   "name": "tud_kupfer",
@@ -450,6 +455,8 @@
      "vlHeizFuehrt": false,
      "P_WW": 34.1922,
      "P_WW_full": 34.1922,
+     "Tziel": 50,
+     "pwtGraedigkeit": 5,
      "dleAktiv": false,
      "zuheizerKW": 0,
      "entlastungKW": 0,
@@ -495,6 +502,7 @@
      "zuheizerErschoepft": false,
      "zuheizerWirkungslos": false,
      "mischTemp": 45,
+     "mischTempSek": null,
      "zielErreicht": true,
      "zuheizerLmin": 14,
      "tvl": 55,
@@ -504,6 +512,8 @@
      "vlhk": 35,
      "wwmode": "std",
      "netzVerlust": 0,
+     "pwtGraedigkeit": 5,
+     "Tziel": 50,
      "zentralMode": "gemeinsam",
      "nStraenge": 1,
      "weForZentrale": 16,
@@ -514,7 +524,12 @@
      "wwPumpV": 0,
      "heatLoad": 64,
      "heizTueber": 10,
-     "heizDt": 10
+     "heizDt": 10,
+     "expertActive": false,
+     "expertKW": 0,
+     "nachlade": 19.200000000000003,
+     "nachladeNorm": 19.200000000000003,
+     "pufferVolNorm": 813.7423070803497
     },
     "hRows": [
      {
@@ -814,19 +829,14 @@
     "Zusatzleistung für Puffernachladung + Grund-Heizleistung"
    ],
    [
-    "→ Pufferspeicher-Volumen",
+    "→ Pufferspeicher-Volumen (berechnet)",
     "814",
     "l",
-    "Bereitschaftsvolumen inkl. Totzeit 5 min"
-   ],
-   [
-    "→ Auswahl Pufferspeicher (Bosch)",
-    "1000 l",
-    "",
-    "nächste lieferbare Baugröße · aufgerundet aus 814 l (Reihe 500/750/1000/1500)"
+    "Bereitschaftsvolumen inkl. Totzeit 5 min · Speicherwahl durch den Planer"
    ]
   ],
-  "dleTable": []
+  "dleTable": [],
+  "gesamtPuffer": null
  },
  {
   "name": "vierleiter",
@@ -863,6 +873,8 @@
      "vlHeizFuehrt": false,
      "P_WW": 34.1922,
      "P_WW_full": 34.1922,
+     "Tziel": 50,
+     "pwtGraedigkeit": 5,
      "dleAktiv": false,
      "zuheizerKW": 0,
      "entlastungKW": 0,
@@ -908,6 +920,7 @@
      "zuheizerErschoepft": false,
      "zuheizerWirkungslos": false,
      "mischTemp": 45,
+     "mischTempSek": null,
      "zielErreicht": true,
      "zuheizerLmin": 14,
      "tvl": 55,
@@ -917,6 +930,8 @@
      "vlhk": 35,
      "wwmode": "std",
      "netzVerlust": 0,
+     "pwtGraedigkeit": 5,
+     "Tziel": 50,
      "zentralMode": "gemeinsam",
      "nStraenge": 1,
      "weForZentrale": 40,
@@ -927,7 +942,12 @@
      "wwPumpV": 6.37,
      "heatLoad": 160,
      "heizTueber": 15,
-     "heizDt": 8
+     "heizDt": 8,
+     "expertActive": false,
+     "expertKW": 0,
+     "nachlade": 48.00000000000001,
+     "nachladeNorm": 48.00000000000001,
+     "pufferVolNorm": 1673.0265712012729
     },
     "hRows": [
      {
@@ -1232,28 +1252,16 @@
     "Zusatzleistung für Puffernachladung + Grund-Heizleistung"
    ],
    [
-    "→ Puffer Trinkwasser",
+    "→ Puffer Trinkwasser (berechnet)",
     "1.673",
     "l",
-    "deckt die Warmwasser-Zapfspitzen (GLZ, Totzeit 5 min)"
+    "deckt die Warmwasser-Zapfspitzen (GLZ, Totzeit 5 min) · Speicherwahl durch den Planer"
    ],
    [
-    "→ Auswahl Puffer Trinkwasser (Bosch)",
-    "1500 + 500 l",
-    "",
-    "Kombination 2000 l · aufgerundet aus 1.673 l"
-   ],
-   [
-    "→ Puffer Heizung",
+    "→ Puffer Heizung (berechnet)",
     "4.299",
     "l",
-    "Taktschutz (VDI 4645): Heizleistung × 15 min Mindestlaufzeit / (1,163 × 8 K)"
-   ],
-   [
-    "→ Auswahl Puffer Heizung (Bosch)",
-    "3 × 1500 l",
-    "",
-    "Kombination 4500 l · aufgerundet aus 4.299 l"
+    "Taktschutz (VDI 4645): Heizleistung × 15 min Mindestlaufzeit / (1,163 × 8 K) · Speicherwahl durch den Planer"
    ],
    [
     "Netzpumpe Trinkwasser",
@@ -1268,7 +1276,8 @@
     "Volumenstrom Heizkreis bei Auslegungslast"
    ]
   ],
-  "dleTable": []
+  "dleTable": [],
+  "gesamtPuffer": null
  },
  {
   "name": "flow7000_parallel",
@@ -1305,6 +1314,8 @@
      "vlHeizFuehrt": false,
      "P_WW": 43.961400000000005,
      "P_WW_full": 43.961400000000005,
+     "Tziel": 50,
+     "pwtGraedigkeit": 5,
      "dleAktiv": false,
      "zuheizerKW": 0,
      "entlastungKW": 0,
@@ -1350,6 +1361,7 @@
      "zuheizerErschoepft": false,
      "zuheizerWirkungslos": false,
      "mischTemp": 45,
+     "mischTempSek": null,
      "zielErreicht": true,
      "zuheizerLmin": 18,
      "tvl": 60,
@@ -1359,6 +1371,8 @@
      "vlhk": 45,
      "wwmode": "std",
      "netzVerlust": 0,
+     "pwtGraedigkeit": 5,
+     "Tziel": 50,
      "zentralMode": "gemeinsam",
      "nStraenge": 1,
      "weForZentrale": 13,
@@ -1369,7 +1383,12 @@
      "wwPumpV": 0,
      "heatLoad": 71.5,
      "heizTueber": 10,
-     "heizDt": 10
+     "heizDt": 10,
+     "expertActive": false,
+     "expertKW": 0,
+     "nachlade": 21.450000000000003,
+     "nachladeNorm": 21.450000000000003,
+     "pufferVolNorm": 1099.9907080350038
     },
     "hRows": [
      {
@@ -1675,19 +1694,14 @@
     "Zusatzleistung für Puffernachladung + Grund-Heizleistung"
    ],
    [
-    "→ Pufferspeicher-Volumen",
+    "→ Pufferspeicher-Volumen (berechnet)",
     "1.100",
     "l",
-    "Bereitschaftsvolumen inkl. Totzeit 5 min"
-   ],
-   [
-    "→ Auswahl Pufferspeicher (Bosch)",
-    "1500 l",
-    "",
-    "nächste lieferbare Baugröße · aufgerundet aus 1.100 l (Reihe 500/750/1000/1500)"
+    "Bereitschaftsvolumen inkl. Totzeit 5 min · Speicherwahl durch den Planer"
    ]
   ],
-  "dleTable": []
+  "dleTable": [],
+  "gesamtPuffer": null
  },
  {
   "name": "hps_dle_boost",
@@ -1724,6 +1738,8 @@
      "vlHeizFuehrt": false,
      "P_WW": 36.634499999999996,
      "P_WW_full": 36.634499999999996,
+     "Tziel": 50,
+     "pwtGraedigkeit": 5,
      "mischTemp": 51.6,
      "dleAktiv": true,
      "zuheizerNeed": 10.048319999999999,
@@ -1731,6 +1747,7 @@
      "zuheizerErschoepft": false,
      "dleLmin": 8,
      "netzLmin": 7,
+     "mischTempSek": 46.6,
      "zielErreicht": true,
      "zuheizerRestNetz": 0,
      "entlastungKW": 0,
@@ -1769,6 +1786,7 @@
      "zuheizerErschoepft": false,
      "zuheizerWirkungslos": false,
      "mischTemp": 51.6,
+     "mischTempSek": 46.6,
      "zielErreicht": true,
      "zuheizerLmin": 15,
      "tvl": 42,
@@ -1778,6 +1796,8 @@
      "vlhk": 35,
      "wwmode": "std",
      "netzVerlust": 0,
+     "pwtGraedigkeit": 5,
+     "Tziel": 50,
      "zentralMode": "gemeinsam",
      "nStraenge": 1,
      "weForZentrale": 12,
@@ -1788,7 +1808,12 @@
      "wwPumpV": 0,
      "heatLoad": 36,
      "heizTueber": 10,
-     "heizDt": 10
+     "heizDt": 10,
+     "expertActive": false,
+     "expertKW": 0,
+     "nachlade": 10.8,
+     "nachladeNorm": 10.8,
+     "pufferVolNorm": 838.7894988066822
     },
     "hRows": [
      {
@@ -1994,10 +2019,16 @@
     "eingestellte Versorgungstemperatur · VL am Erzeuger im Keller = 42 °C (kommt 1:1 an der Station an)"
    ],
    [
+    "DLE-Ziel primär (inkl. PWT)",
+    "50",
+    "°C",
+    "Zapftemperatur 45 °C + 5 K Grädigkeit über den Plattenwärmetauscher – sekundär kommt die Zapftemperatur an"
+   ],
+   [
     "Mischung DLE / Bypass",
     "8,0 / 7,0",
     "l/min",
-    "erste 8,0 l/min über DLE auf 60 °C, 7,0 l/min über Bypass mit 42 °C → Mischung 52 °C"
+    "erste 8,0 l/min über DLE auf 60 °C, 7,0 l/min über Bypass mit 42 °C → Mischung 52 °C (primär)"
    ],
    [
     "DLE-Leistung (Boost)",
@@ -2048,42 +2079,36 @@
     "Zusatzleistung für Puffernachladung + Grund-Heizleistung"
    ],
    [
-    "→ Pufferspeicher-Volumen",
+    "→ Pufferspeicher-Volumen (berechnet)",
     "839",
     "l",
-    "Bereitschaftsvolumen inkl. Totzeit 5 min"
-   ],
-   [
-    "→ Auswahl Pufferspeicher (Bosch)",
-    "1000 l",
-    "",
-    "nächste lieferbare Baugröße · aufgerundet aus 839 l (Reihe 500/750/1000/1500)"
+    "Bereitschaftsvolumen inkl. Totzeit 5 min · Speicherwahl durch den Planer"
    ]
   ],
   "dleTable": [
    [
     "35 °C",
-    "Stufe zu niedrig",
-    "Stufe zu niedrig",
-    "10,5 kW"
+    "7,3 kW",
+    "10,0 kW",
+    "14,0 kW"
    ],
    [
     "40 °C",
-    "Stufe zu niedrig",
-    "5,2 kW",
-    "5,2 kW"
+    "4,5 kW",
+    "7,3 kW",
+    "11,2 kW"
    ],
    [
     "42 °C ◄ aktuell",
-    "3,1 kW",
-    "3,1 kW",
-    "3,1 kW"
+    "3,3 kW",
+    "6,1 kW",
+    "10,0 kW"
    ],
    [
     "45 °C",
-    "nicht nötig",
-    "nicht nötig",
-    "nicht nötig"
+    "1,7 kW",
+    "4,5 kW",
+    "8,4 kW"
    ],
    [
     "50 °C",
@@ -2091,7 +2116,8 @@
     "nicht nötig",
     "nicht nötig"
    ]
-  ]
+  ],
+  "gesamtPuffer": null
  },
  {
   "name": "hps_dle_manuell_erschoepft",
@@ -2128,6 +2154,8 @@
      "vlHeizFuehrt": false,
      "P_WW": 35,
      "P_WW_full": 35,
+     "Tziel": 55,
+     "pwtGraedigkeit": 5,
      "mischTemp": 48.29385142857143,
      "dleAktiv": true,
      "zuheizerNeed": 7.25712,
@@ -2135,6 +2163,7 @@
      "zuheizerErschoepft": false,
      "dleLmin": 8,
      "netzLmin": 4.539409572943535,
+     "mischTempSek": 43.29385142857143,
      "zielErreicht": false,
      "zuheizerRestNetz": 0,
      "entlastungKW": 0,
@@ -2173,6 +2202,7 @@
      "zuheizerErschoepft": false,
      "zuheizerWirkungslos": false,
      "mischTemp": 48.29385142857143,
+     "mischTempSek": 43.29385142857143,
      "zielErreicht": false,
      "zuheizerLmin": 12.539409572943535,
      "tvl": 40,
@@ -2182,6 +2212,8 @@
      "vlhk": 35,
      "wwmode": "man",
      "netzVerlust": 0,
+     "pwtGraedigkeit": 5,
+     "Tziel": 55,
      "zentralMode": "gemeinsam",
      "nStraenge": 1,
      "weForZentrale": 12,
@@ -2192,7 +2224,12 @@
      "wwPumpV": 0,
      "heatLoad": 48,
      "heizTueber": 10,
-     "heizDt": 10
+     "heizDt": 10,
+     "expertActive": false,
+     "expertKW": 0,
+     "nachlade": 14.400000000000002,
+     "nachladeNorm": 14.400000000000002,
+     "pufferVolNorm": 818.7748607796337
     },
     "hRows": [
      {
@@ -2396,10 +2433,16 @@
     "eingestellte Versorgungstemperatur · VL am Erzeuger im Keller = 40 °C (kommt 1:1 an der Station an)"
    ],
    [
+    "DLE-Ziel primär (inkl. PWT)",
+    "55",
+    "°C",
+    "Zapftemperatur 50 °C + 5 K Grädigkeit über den Plattenwärmetauscher – sekundär kommt die Zapftemperatur an"
+   ],
+   [
     "Mischung DLE / Bypass",
     "8,0 / 4,5",
     "l/min",
-    "erste 8,0 l/min über DLE auf 53 °C, 4,5 l/min über Bypass mit 40 °C → Mischung 48 °C"
+    "erste 8,0 l/min über DLE auf 53 °C, 4,5 l/min über Bypass mit 40 °C → Mischung 48 °C (primär)"
    ],
    [
     "DLE-Leistung (Boost)",
@@ -2450,44 +2493,39 @@
     "Zusatzleistung für Puffernachladung + Grund-Heizleistung"
    ],
    [
-    "→ Pufferspeicher-Volumen",
+    "→ Pufferspeicher-Volumen (berechnet)",
     "819",
     "l",
-    "Bereitschaftsvolumen inkl. Totzeit 5 min"
-   ],
-   [
-    "→ Auswahl Pufferspeicher (Bosch)",
-    "1000 l",
-    "",
-    "nächste lieferbare Baugröße · aufgerundet aus 819 l (Reihe 500/750/1000/1500)"
+    "Bereitschaftsvolumen inkl. Totzeit 5 min · Speicherwahl durch den Planer"
    ]
   ],
   "dleTable": [
    [
     "35 °C",
-    "Stufe zu niedrig",
-    "Stufe zu niedrig",
-    "13,1 kW"
+    "7,3 kW",
+    "10,0 kW",
+    "14,0 kW"
    ],
    [
     "40 °C ◄ aktuell",
-    "Stufe zu niedrig",
-    "Stufe zu niedrig",
-    "8,8 kW"
+    "4,5 kW",
+    "7,3 kW",
+    "11,2 kW"
    ],
    [
     "45 °C",
-    "Stufe zu niedrig",
-    "4,4 kW",
-    "4,4 kW"
+    "1,7 kW",
+    "4,5 kW",
+    "8,4 kW"
    ],
    [
     "50 °C",
-    "nicht nötig",
-    "nicht nötig",
-    "nicht nötig"
+    "—",
+    "1,7 kW",
+    "5,6 kW"
    ]
-  ]
+  ],
+  "gesamtPuffer": null
  },
  {
   "name": "hps_dle_stufe_zu_niedrig",
@@ -2524,18 +2562,20 @@
      "vlHeizFuehrt": false,
      "P_WW": 22.3296,
      "P_WW_full": 22.3296,
+     "Tziel": 55,
+     "pwtGraedigkeit": 5,
+     "mischTemp": 48,
      "dleAktiv": true,
-     "zuheizerKW": 0,
-     "dleLmin": 0,
-     "netzLmin": 8,
-     "mischTemp": 40,
-     "zielErreicht": false,
-     "entlastungKW": 0,
-     "zuheizerNeed": 0,
-     "zuheizerRestNetz": 0,
+     "zuheizerNeed": 4.46592,
+     "zuheizerKW": 4.46592,
      "zuheizerErschoepft": false,
-     "zuheizerWirkungslos": true,
-     "dleStufeZuNiedrig": true,
+     "dleLmin": 8,
+     "netzLmin": 0,
+     "mischTempSek": 43,
+     "zielErreicht": false,
+     "zuheizerRestNetz": 0,
+     "entlastungKW": 0,
+     "zuheizerWirkungslos": false,
      "heatOver": false
     },
     "anlage": {
@@ -2554,22 +2594,23 @@
      "zapfLmin": 8,
      "totalHeat": 32,
      "zuheizerOn": true,
-     "zuheizerKW": 0,
+     "zuheizerKW": 4.46592,
      "zuheizerMaxKW": 11,
      "dleStufe": 48,
      "netzTemp": 40,
-     "netzLmin": 8,
-     "dleLmin": 0,
+     "netzLmin": 0,
+     "dleLmin": 8,
      "dleAktiv": true,
-     "dleStufeZuNiedrig": true,
+     "dleStufeZuNiedrig": null,
      "P_WW_full": 22.3296,
      "entlastungKW": 0,
      "zapfTemp": 50,
-     "zuheizerNeed": 0,
+     "zuheizerNeed": 4.46592,
      "zuheizerRestNetz": 0,
      "zuheizerErschoepft": false,
-     "zuheizerWirkungslos": true,
-     "mischTemp": 40,
+     "zuheizerWirkungslos": false,
+     "mischTemp": 48,
+     "mischTempSek": 43,
      "zielErreicht": false,
      "zuheizerLmin": 8,
      "tvl": 40,
@@ -2579,6 +2620,8 @@
      "vlhk": 35,
      "wwmode": "man",
      "netzVerlust": 0,
+     "pwtGraedigkeit": 5,
+     "Tziel": 55,
      "zentralMode": "gemeinsam",
      "nStraenge": 1,
      "weForZentrale": 8,
@@ -2589,7 +2632,12 @@
      "wwPumpV": 0,
      "heatLoad": 32,
      "heizTueber": 10,
-     "heizDt": 10
+     "heizDt": 10,
+     "expertActive": false,
+     "expertKW": 0,
+     "nachlade": 9.600000000000001,
+     "nachladeNorm": 9.600000000000001,
+     "pufferVolNorm": 419.8244709626092
     },
     "hRows": [
      {
@@ -2771,10 +2819,34 @@
     "aus Zapfmenge 8 l/min: Zapfmenge × 60/1000 × 1,163 × (50−10)"
    ],
    [
-    "⚠ DLE-Stufe zu niedrig",
-    "—",
-    "",
-    "Die gewählte DLE-Stufe (48 °C) liegt nicht über der Zapftemperatur (50 °C) – es lässt sich nichts hochmischen. Höhere Stufe (53/60 °C) wählen."
+    "Netztemperatur an Station",
+    "40",
+    "°C",
+    "eingestellte Versorgungstemperatur · VL am Erzeuger im Keller = 40 °C (kommt 1:1 an der Station an)"
+   ],
+   [
+    "DLE-Ziel primär (inkl. PWT)",
+    "55",
+    "°C",
+    "Zapftemperatur 50 °C + 5 K Grädigkeit über den Plattenwärmetauscher – sekundär kommt die Zapftemperatur an"
+   ],
+   [
+    "Mischung DLE / Bypass",
+    "8,0 / 0,0",
+    "l/min",
+    "erste 8,0 l/min über DLE auf 48 °C, 0,0 l/min über Bypass mit 40 °C → Mischung 48 °C (primär)"
+   ],
+   [
+    "DLE-Leistung (Boost)",
+    "4,5 / 11",
+    "kW",
+    "hebt den DLE-Teilstrom auf Stufe 48 °C · Reserve 6,5 kW"
+   ],
+   [
+    "Mischtemperatur (Zapf)",
+    "48",
+    "°C",
+    "⚠ nur 48 °C statt 50 °C – DLE-Leistung reicht für diesen Teilstrom nicht"
    ],
    [
     "Versorgungs-VL (Keller)",
@@ -2813,44 +2885,39 @@
     "Zusatzleistung für Puffernachladung + Grund-Heizleistung"
    ],
    [
-    "→ Pufferspeicher-Volumen",
+    "→ Pufferspeicher-Volumen (berechnet)",
     "420",
     "l",
-    "Bereitschaftsvolumen inkl. Totzeit 5 min"
-   ],
-   [
-    "→ Auswahl Pufferspeicher (Bosch)",
-    "500 l",
-    "",
-    "nächste lieferbare Baugröße · aufgerundet aus 420 l (Reihe 500/750/1000/1500)"
+    "Bereitschaftsvolumen inkl. Totzeit 5 min · Speicherwahl durch den Planer"
    ]
   ],
   "dleTable": [
    [
     "35 °C",
-    "Stufe zu niedrig",
-    "8,4 kW",
-    "8,4 kW"
+    "7,3 kW",
+    "10,0 kW",
+    "14,0 kW"
    ],
    [
     "40 °C ◄ aktuell",
-    "Stufe zu niedrig",
-    "5,6 kW",
-    "5,6 kW"
+    "4,5 kW",
+    "7,3 kW",
+    "11,2 kW"
    ],
    [
     "45 °C",
-    "Stufe zu niedrig",
-    "2,8 kW",
-    "2,8 kW"
+    "1,7 kW",
+    "4,5 kW",
+    "8,4 kW"
    ],
    [
     "50 °C",
-    "nicht nötig",
-    "nicht nötig",
-    "nicht nötig"
+    "—",
+    "1,7 kW",
+    "5,6 kW"
    ]
-  ]
+  ],
+  "gesamtPuffer": null
  },
  {
   "name": "hps_dle_nicht_noetig",
@@ -2887,17 +2954,20 @@
      "vlHeizFuehrt": false,
      "P_WW": 36.634499999999996,
      "P_WW_full": 36.634499999999996,
-     "dleAktiv": false,
-     "zuheizerKW": 0,
-     "dleLmin": 0,
-     "netzLmin": 15,
-     "mischTemp": 45,
-     "zielErreicht": true,
-     "entlastungKW": 0,
-     "zuheizerNeed": 0,
-     "zuheizerRestNetz": 0,
+     "Tziel": 50,
+     "pwtGraedigkeit": 5,
+     "mischTemp": 50.666666666666664,
+     "dleAktiv": true,
+     "zuheizerNeed": 2.7912,
+     "zuheizerKW": 2.7912,
      "zuheizerErschoepft": false,
-     "zuheizerWirkungslos": true,
+     "dleLmin": 8,
+     "netzLmin": 7,
+     "mischTempSek": 48,
+     "zielErreicht": true,
+     "zuheizerRestNetz": 0,
+     "entlastungKW": 0,
+     "zuheizerWirkungslos": false,
      "heatOver": false
     },
     "anlage": {
@@ -2916,22 +2986,23 @@
      "zapfLmin": 15,
      "totalHeat": 32,
      "zuheizerOn": true,
-     "zuheizerKW": 0,
+     "zuheizerKW": 2.7912,
      "zuheizerMaxKW": 11,
      "dleStufe": 53,
      "netzTemp": 48,
-     "netzLmin": 15,
-     "dleLmin": 0,
-     "dleAktiv": false,
+     "netzLmin": 7,
+     "dleLmin": 8,
+     "dleAktiv": true,
      "dleStufeZuNiedrig": null,
      "P_WW_full": 36.634499999999996,
      "entlastungKW": 0,
      "zapfTemp": 45,
-     "zuheizerNeed": 0,
+     "zuheizerNeed": 2.7912,
      "zuheizerRestNetz": 0,
      "zuheizerErschoepft": false,
-     "zuheizerWirkungslos": true,
-     "mischTemp": 45,
+     "zuheizerWirkungslos": false,
+     "mischTemp": 50.666666666666664,
+     "mischTempSek": 48,
      "zielErreicht": true,
      "zuheizerLmin": 15,
      "tvl": 48,
@@ -2941,6 +3012,8 @@
      "vlhk": 35,
      "wwmode": "std",
      "netzVerlust": 0,
+     "pwtGraedigkeit": 5,
+     "Tziel": 50,
      "zentralMode": "gemeinsam",
      "nStraenge": 1,
      "weForZentrale": 8,
@@ -2951,7 +3024,12 @@
      "wwPumpV": 0,
      "heatLoad": 32,
      "heizTueber": 10,
-     "heizDt": 10
+     "heizDt": 10,
+     "expertActive": false,
+     "expertKW": 0,
+     "nachlade": 9.600000000000001,
+     "nachladeNorm": 9.600000000000001,
+     "pufferVolNorm": 665.6365950676212
     },
     "hRows": [
      {
@@ -3133,10 +3211,34 @@
     "aus Zapfmenge 15 l/min: Zapfmenge × 60/1000 × 1,163 × (45−10)"
    ],
    [
-    "DLE nicht erforderlich",
-    "—",
-    "",
-    "Die Netztemperatur (48 °C) erreicht bereits die Zapftemperatur (45 °C). Der Booster wird erst bei niedrigerer Netztemperatur aktiv."
+    "Netztemperatur an Station",
+    "48",
+    "°C",
+    "eingestellte Versorgungstemperatur · VL am Erzeuger im Keller = 48 °C (kommt 1:1 an der Station an)"
+   ],
+   [
+    "DLE-Ziel primär (inkl. PWT)",
+    "50",
+    "°C",
+    "Zapftemperatur 45 °C + 5 K Grädigkeit über den Plattenwärmetauscher – sekundär kommt die Zapftemperatur an"
+   ],
+   [
+    "Mischung DLE / Bypass",
+    "8,0 / 7,0",
+    "l/min",
+    "erste 8,0 l/min über DLE auf 53 °C, 7,0 l/min über Bypass mit 48 °C → Mischung 51 °C (primär)"
+   ],
+   [
+    "DLE-Leistung (Boost)",
+    "2,8 / 11",
+    "kW",
+    "hebt den DLE-Teilstrom auf Stufe 53 °C · Reserve 8,2 kW"
+   ],
+   [
+    "Mischtemperatur (Zapf)",
+    "51",
+    "°C",
+    "✓ Zieltemperatur 45 °C wird durch Beimischung erreicht"
    ],
    [
     "Versorgungs-VL (Keller)",
@@ -3148,7 +3250,7 @@
     "= Netztemperatur an Station",
     "48",
     "°C",
-    "was der Puffer liefert, kommt 1:1 an der Station an: 48 °C"
+    "was der Puffer liefert, kommt 1:1 an der Station an: 48 °C · der DLE hebt von hier auf 45 °C"
    ],
    [
     "Gleichzeitigkeit (je Zentrale)",
@@ -3175,42 +3277,36 @@
     "Zusatzleistung für Puffernachladung + Grund-Heizleistung"
    ],
    [
-    "→ Pufferspeicher-Volumen",
+    "→ Pufferspeicher-Volumen (berechnet)",
     "666",
     "l",
-    "Bereitschaftsvolumen inkl. Totzeit 5 min"
-   ],
-   [
-    "→ Auswahl Pufferspeicher (Bosch)",
-    "750 l",
-    "",
-    "nächste lieferbare Baugröße · aufgerundet aus 666 l (Reihe 500/750/1000/1500)"
+    "Bereitschaftsvolumen inkl. Totzeit 5 min · Speicherwahl durch den Planer"
    ]
   ],
   "dleTable": [
    [
     "35 °C",
-    "Stufe zu niedrig",
-    "Stufe zu niedrig",
-    "10,5 kW"
+    "7,3 kW",
+    "10,0 kW",
+    "14,0 kW"
    ],
    [
     "40 °C",
-    "Stufe zu niedrig",
-    "5,2 kW",
-    "5,2 kW"
+    "4,5 kW",
+    "7,3 kW",
+    "11,2 kW"
    ],
    [
     "45 °C",
-    "nicht nötig",
-    "nicht nötig",
-    "nicht nötig"
+    "1,7 kW",
+    "4,5 kW",
+    "8,4 kW"
    ],
    [
     "48 °C ◄ aktuell",
-    "nicht nötig",
-    "nicht nötig",
-    "nicht nötig"
+    "—",
+    "2,8 kW",
+    "6,7 kW"
    ],
    [
     "50 °C",
@@ -3218,7 +3314,8 @@
     "nicht nötig",
     "nicht nötig"
    ]
-  ]
+  ],
+  "gesamtPuffer": null
  },
  {
   "name": "manuell_gekappt",
@@ -3255,6 +3352,8 @@
      "vlHeizFuehrt": false,
      "P_WW": 50,
      "P_WW_full": 50,
+     "Tziel": 65,
+     "pwtGraedigkeit": 5,
      "dleAktiv": false,
      "zuheizerKW": 0,
      "entlastungKW": 0,
@@ -3300,6 +3399,7 @@
      "zuheizerErschoepft": false,
      "zuheizerWirkungslos": false,
      "mischTemp": 60,
+     "mischTempSek": null,
      "zielErreicht": true,
      "zuheizerLmin": 14.330753797649757,
      "tvl": 65,
@@ -3309,6 +3409,8 @@
      "vlhk": 35,
      "wwmode": "man",
      "netzVerlust": 0,
+     "pwtGraedigkeit": 5,
+     "Tziel": 65,
      "zentralMode": "gemeinsam",
      "nStraenge": 1,
      "weForZentrale": 40,
@@ -3319,7 +3421,12 @@
      "wwPumpV": 0,
      "heatLoad": 160,
      "heizTueber": 10,
-     "heizDt": 10
+     "heizDt": 10,
+     "expertActive": false,
+     "expertKW": 0,
+     "nachlade": 48.00000000000001,
+     "nachladeNorm": 48.00000000000001,
+     "pufferVolNorm": 2326.968973747016
     },
     "hRows": [
      {
@@ -3622,19 +3729,14 @@
     "Zusatzleistung für Puffernachladung + Grund-Heizleistung"
    ],
    [
-    "→ Pufferspeicher-Volumen",
+    "→ Pufferspeicher-Volumen (berechnet)",
     "2.327",
     "l",
-    "Bereitschaftsvolumen inkl. Totzeit 5 min"
-   ],
-   [
-    "→ Auswahl Pufferspeicher (Bosch)",
-    "1500 + 1000 l",
-    "",
-    "Kombination 2500 l (min. Überschuss) · aufgerundet aus 2.327 l (Reihe 500/750/1000/1500)"
+    "Bereitschaftsvolumen inkl. Totzeit 5 min · Speicherwahl durch den Planer"
    ]
   ],
-  "dleTable": []
+  "dleTable": [],
+  "gesamtPuffer": null
  },
  {
   "name": "mehrstrang_gemeinsam",
@@ -3671,6 +3773,8 @@
      "vlHeizFuehrt": false,
      "P_WW": 34.1922,
      "P_WW_full": 34.1922,
+     "Tziel": 50,
+     "pwtGraedigkeit": 5,
      "dleAktiv": false,
      "zuheizerKW": 0,
      "entlastungKW": 0,
@@ -3716,6 +3820,7 @@
      "zuheizerErschoepft": false,
      "zuheizerWirkungslos": false,
      "mischTemp": 45,
+     "mischTempSek": null,
      "zielErreicht": true,
      "zuheizerLmin": 14,
      "tvl": 55,
@@ -3725,6 +3830,8 @@
      "vlhk": 35,
      "wwmode": "std",
      "netzVerlust": 0,
+     "pwtGraedigkeit": 5,
+     "Tziel": 50,
      "zentralMode": "gemeinsam",
      "nStraenge": 3,
      "weForZentrale": 91,
@@ -3735,7 +3842,12 @@
      "wwPumpV": 0,
      "heatLoad": 364,
      "heizTueber": 10,
-     "heizDt": 10
+     "heizDt": 10,
+     "expertActive": false,
+     "expertKW": 0,
+     "nachlade": 109.20000000000002,
+     "nachladeNorm": 109.20000000000002,
+     "pufferVolNorm": 2356.7829435163085
     },
     "hRows": [
      {
@@ -3940,6 +4052,8 @@
      "vlHeizFuehrt": false,
      "P_WW": 34.1922,
      "P_WW_full": 34.1922,
+     "Tziel": 50,
+     "pwtGraedigkeit": 5,
      "dleAktiv": false,
      "zuheizerKW": 0,
      "entlastungKW": 0,
@@ -3985,6 +4099,7 @@
      "zuheizerErschoepft": false,
      "zuheizerWirkungslos": false,
      "mischTemp": 45,
+     "mischTempSek": null,
      "zielErreicht": true,
      "zuheizerLmin": 14,
      "tvl": 55,
@@ -3994,6 +4109,8 @@
      "vlhk": 35,
      "wwmode": "std",
      "netzVerlust": 0,
+     "pwtGraedigkeit": 5,
+     "Tziel": 50,
      "zentralMode": "gemeinsam",
      "nStraenge": 3,
      "weForZentrale": 91,
@@ -4004,7 +4121,12 @@
      "wwPumpV": 0,
      "heatLoad": 364,
      "heizTueber": 10,
-     "heizDt": 10
+     "heizDt": 10,
+     "expertActive": false,
+     "expertKW": 0,
+     "nachlade": 109.20000000000002,
+     "nachladeNorm": 109.20000000000002,
+     "pufferVolNorm": 2356.7829435163085
     },
     "hRows": [
      {
@@ -4175,6 +4297,8 @@
      "vlHeizFuehrt": false,
      "P_WW": 34.1922,
      "P_WW_full": 34.1922,
+     "Tziel": 50,
+     "pwtGraedigkeit": 5,
      "dleAktiv": false,
      "zuheizerKW": 0,
      "entlastungKW": 0,
@@ -4220,6 +4344,7 @@
      "zuheizerErschoepft": false,
      "zuheizerWirkungslos": false,
      "mischTemp": 45,
+     "mischTempSek": null,
      "zielErreicht": true,
      "zuheizerLmin": 14,
      "tvl": 55,
@@ -4229,6 +4354,8 @@
      "vlhk": 35,
      "wwmode": "std",
      "netzVerlust": 0,
+     "pwtGraedigkeit": 5,
+     "Tziel": 50,
      "zentralMode": "gemeinsam",
      "nStraenge": 3,
      "weForZentrale": 91,
@@ -4239,7 +4366,12 @@
      "wwPumpV": 0,
      "heatLoad": 364,
      "heizTueber": 10,
-     "heizDt": 10
+     "heizDt": 10,
+     "expertActive": false,
+     "expertKW": 0,
+     "nachlade": 109.20000000000002,
+     "nachladeNorm": 109.20000000000002,
+     "pufferVolNorm": 2356.7829435163085
     },
     "hRows": [
      {
@@ -4694,19 +4826,14 @@
     "Zusatzleistung für Puffernachladung + Grund-Heizleistung"
    ],
    [
-    "→ Pufferspeicher-Volumen",
+    "→ Pufferspeicher-Volumen (berechnet)",
     "2.357",
     "l",
-    "Bereitschaftsvolumen inkl. Totzeit 2 min"
-   ],
-   [
-    "→ Auswahl Pufferspeicher (Bosch)",
-    "1500 + 1000 l",
-    "",
-    "Kombination 2500 l (min. Überschuss) · aufgerundet aus 2.357 l (Reihe 500/750/1000/1500)"
+    "Bereitschaftsvolumen inkl. Totzeit 2 min · Speicherwahl durch den Planer"
    ]
   ],
-  "dleTable": []
+  "dleTable": [],
+  "gesamtPuffer": "2.357 l"
  },
  {
   "name": "mehrstrang_getrennt",
@@ -4743,6 +4870,8 @@
      "vlHeizFuehrt": false,
      "P_WW": 34.1922,
      "P_WW_full": 34.1922,
+     "Tziel": 50,
+     "pwtGraedigkeit": 5,
      "dleAktiv": false,
      "zuheizerKW": 0,
      "entlastungKW": 0,
@@ -4788,6 +4917,7 @@
      "zuheizerErschoepft": false,
      "zuheizerWirkungslos": false,
      "mischTemp": 45,
+     "mischTempSek": null,
      "zielErreicht": true,
      "zuheizerLmin": 14,
      "tvl": 55,
@@ -4797,6 +4927,8 @@
      "vlhk": 35,
      "wwmode": "std",
      "netzVerlust": 0,
+     "pwtGraedigkeit": 5,
+     "Tziel": 50,
      "zentralMode": "getrennt",
      "nStraenge": 2,
      "weForZentrale": 40,
@@ -4807,7 +4939,12 @@
      "wwPumpV": 6.37,
      "heatLoad": 160,
      "heizTueber": 10,
-     "heizDt": 10
+     "heizDt": 10,
+     "expertActive": false,
+     "expertKW": 0,
+     "nachlade": 48.00000000000001,
+     "nachladeNorm": 48.00000000000001,
+     "pufferVolNorm": 1447.4100238663484
     },
     "hRows": [
      {
@@ -5011,6 +5148,8 @@
      "vlHeizFuehrt": false,
      "P_WW": 34.1922,
      "P_WW_full": 34.1922,
+     "Tziel": 50,
+     "pwtGraedigkeit": 5,
      "dleAktiv": false,
      "zuheizerKW": 0,
      "entlastungKW": 0,
@@ -5056,6 +5195,7 @@
      "zuheizerErschoepft": false,
      "zuheizerWirkungslos": false,
      "mischTemp": 45,
+     "mischTempSek": null,
      "zielErreicht": true,
      "zuheizerLmin": 14,
      "tvl": 55,
@@ -5065,6 +5205,8 @@
      "vlhk": 35,
      "wwmode": "std",
      "netzVerlust": 0,
+     "pwtGraedigkeit": 5,
+     "Tziel": 50,
      "zentralMode": "getrennt",
      "nStraenge": 2,
      "weForZentrale": 11,
@@ -5075,7 +5217,12 @@
      "wwPumpV": 3.2339999999999995,
      "heatLoad": 44,
      "heizTueber": 10,
-     "heizDt": 10
+     "heizDt": 10,
+     "expertActive": false,
+     "expertKW": 0,
+     "nachlade": 13.200000000000003,
+     "nachladeNorm": 13.200000000000003,
+     "pufferVolNorm": 717.0676849642001
     },
     "hRows": [
      {
@@ -5429,28 +5576,16 @@
     "Zusatzleistung für Puffernachladung + Grund-Heizleistung"
    ],
    [
-    "→ Puffer Trinkwasser",
+    "→ Puffer Trinkwasser (berechnet)",
     "1.447",
     "l",
-    "deckt die Warmwasser-Zapfspitzen (GLZ, Totzeit 3 min)"
+    "deckt die Warmwasser-Zapfspitzen (GLZ, Totzeit 3 min) · Speicherwahl durch den Planer"
    ],
    [
-    "→ Auswahl Puffer Trinkwasser (Bosch)",
-    "1500 l",
-    "",
-    "nächste lieferbare Baugröße · aufgerundet aus 1.447 l"
-   ],
-   [
-    "→ Puffer Heizung",
+    "→ Puffer Heizung (berechnet)",
     "2.293",
     "l",
-    "Taktschutz (VDI 4645): Heizleistung × 10 min Mindestlaufzeit / (1,163 × 10 K)"
-   ],
-   [
-    "→ Auswahl Puffer Heizung (Bosch)",
-    "1500 + 1000 l",
-    "",
-    "Kombination 2500 l · aufgerundet aus 2.293 l"
+    "Taktschutz (VDI 4645): Heizleistung × 10 min Mindestlaufzeit / (1,163 × 10 K) · Speicherwahl durch den Planer"
    ],
    [
     "Netzpumpe Trinkwasser",
@@ -5465,7 +5600,8 @@
     "Volumenstrom Heizkreis bei Auslegungslast"
    ]
   ],
-  "dleTable": []
+  "dleTable": [],
+  "gesamtPuffer": "2.164 l"
  },
  {
   "name": "hochhaus_ppr",
@@ -5502,6 +5638,8 @@
      "vlHeizFuehrt": false,
      "P_WW": 34.1922,
      "P_WW_full": 34.1922,
+     "Tziel": 50,
+     "pwtGraedigkeit": 5,
      "dleAktiv": false,
      "zuheizerKW": 0,
      "entlastungKW": 0,
@@ -5547,6 +5685,7 @@
      "zuheizerErschoepft": false,
      "zuheizerWirkungslos": false,
      "mischTemp": 45,
+     "mischTempSek": null,
      "zielErreicht": true,
      "zuheizerLmin": 14,
      "tvl": 55,
@@ -5556,6 +5695,8 @@
      "vlhk": 35,
      "wwmode": "std",
      "netzVerlust": 0,
+     "pwtGraedigkeit": 5,
+     "Tziel": 50,
      "zentralMode": "gemeinsam",
      "nStraenge": 1,
      "weForZentrale": 320,
@@ -5566,7 +5707,12 @@
      "wwPumpV": 0,
      "heatLoad": 1920,
      "heizTueber": 10,
-     "heizDt": 10
+     "heizDt": 10,
+     "expertActive": false,
+     "expertKW": 0,
+     "nachlade": 576.0000000000001,
+     "nachladeNorm": 576.0000000000001,
+     "pufferVolNorm": 12823.445346062044
     },
     "hRows": [
      {
@@ -6212,19 +6358,14 @@
     "Zusatzleistung für Puffernachladung + Grund-Heizleistung"
    ],
    [
-    "→ Pufferspeicher-Volumen",
+    "→ Pufferspeicher-Volumen (berechnet)",
     "12.823",
     "l",
-    "Bereitschaftsvolumen inkl. Totzeit 5 min"
-   ],
-   [
-    "→ Auswahl Pufferspeicher (Bosch)",
-    "8 × 1500 + 1000 l",
-    "",
-    "Kombination 13000 l (min. Überschuss) · aufgerundet aus 12.823 l (Reihe 500/750/1000/1500)"
+    "Bereitschaftsvolumen inkl. Totzeit 5 min · Speicherwahl durch den Planer"
    ]
   ],
-  "dleTable": []
+  "dleTable": [],
+  "gesamtPuffer": null
  },
  {
   "name": "verbund_heizlast_ueber",
@@ -6261,6 +6402,8 @@
      "vlHeizFuehrt": false,
      "P_WW": 34.1922,
      "P_WW_full": 34.1922,
+     "Tziel": 50,
+     "pwtGraedigkeit": 5,
      "dleAktiv": false,
      "zuheizerKW": 0,
      "entlastungKW": 0,
@@ -6306,6 +6449,7 @@
      "zuheizerErschoepft": false,
      "zuheizerWirkungslos": false,
      "mischTemp": 45,
+     "mischTempSek": null,
      "zielErreicht": true,
      "zuheizerLmin": 14,
      "tvl": 55,
@@ -6315,6 +6459,8 @@
      "vlhk": 35,
      "wwmode": "std",
      "netzVerlust": 0,
+     "pwtGraedigkeit": 5,
+     "Tziel": 50,
      "zentralMode": "gemeinsam",
      "nStraenge": 1,
      "weForZentrale": 2,
@@ -6325,7 +6471,12 @@
      "wwPumpV": 0,
      "heatLoad": 36,
      "heizTueber": 10,
-     "heizDt": 10
+     "heizDt": 10,
+     "expertActive": false,
+     "expertKW": 0,
+     "nachlade": 10.8,
+     "nachladeNorm": 10.8,
+     "pufferVolNorm": 342.4504057279235
     },
     "hRows": [
      {
@@ -6509,19 +6660,14 @@
     "Zusatzleistung für Puffernachladung + Grund-Heizleistung"
    ],
    [
-    "→ Pufferspeicher-Volumen",
+    "→ Pufferspeicher-Volumen (berechnet)",
     "342",
     "l",
-    "Bereitschaftsvolumen inkl. Totzeit 5 min"
-   ],
-   [
-    "→ Auswahl Pufferspeicher (Bosch)",
-    "500 l",
-    "",
-    "nächste lieferbare Baugröße · aufgerundet aus 342 l (Reihe 500/750/1000/1500)"
+    "Bereitschaftsvolumen inkl. Totzeit 5 min · Speicherwahl durch den Planer"
    ]
   ],
-  "dleTable": []
+  "dleTable": [],
+  "gesamtPuffer": null
  },
  {
   "name": "flow7000_heizlast_reserve",
@@ -6558,6 +6704,8 @@
      "vlHeizFuehrt": false,
      "P_WW": 36.634499999999996,
      "P_WW_full": 36.634499999999996,
+     "Tziel": 50,
+     "pwtGraedigkeit": 5,
      "dleAktiv": false,
      "zuheizerKW": 0,
      "entlastungKW": 0,
@@ -6603,6 +6751,7 @@
      "zuheizerErschoepft": false,
      "zuheizerWirkungslos": false,
      "mischTemp": 45,
+     "mischTempSek": null,
      "zielErreicht": true,
      "zuheizerLmin": 15,
      "tvl": 55,
@@ -6612,6 +6761,8 @@
      "vlhk": 35,
      "wwmode": "std",
      "netzVerlust": 0,
+     "pwtGraedigkeit": 5,
+     "Tziel": 50,
      "zentralMode": "gemeinsam",
      "nStraenge": 1,
      "weForZentrale": 11,
@@ -6622,7 +6773,12 @@
      "wwPumpV": 0,
      "heatLoad": 93.5,
      "heizTueber": 10,
-     "heizDt": 10
+     "heizDt": 10,
+     "expertActive": false,
+     "expertKW": 0,
+     "nachlade": 28.050000000000004,
+     "nachladeNorm": 28.050000000000004,
+     "pufferVolNorm": 779.9624502784404
     },
     "hRows": [
      {
@@ -6904,19 +7060,14 @@
     "Zusatzleistung für Puffernachladung + Grund-Heizleistung"
    ],
    [
-    "→ Pufferspeicher-Volumen",
+    "→ Pufferspeicher-Volumen (berechnet)",
     "780",
     "l",
-    "Bereitschaftsvolumen inkl. Totzeit 5 min"
-   ],
-   [
-    "→ Auswahl Pufferspeicher (Bosch)",
-    "1000 l",
-    "",
-    "nächste lieferbare Baugröße · aufgerundet aus 780 l (Reihe 500/750/1000/1500)"
+    "Bereitschaftsvolumen inkl. Totzeit 5 min · Speicherwahl durch den Planer"
    ]
   ],
-  "dleTable": []
+  "dleTable": [],
+  "gesamtPuffer": null
  },
  {
   "name": "vier_straenge_asymmetrisch",
@@ -6953,6 +7104,8 @@
      "vlHeizFuehrt": false,
      "P_WW": 34.1922,
      "P_WW_full": 34.1922,
+     "Tziel": 50,
+     "pwtGraedigkeit": 5,
      "dleAktiv": false,
      "zuheizerKW": 0,
      "entlastungKW": 0,
@@ -6998,6 +7151,7 @@
      "zuheizerErschoepft": false,
      "zuheizerWirkungslos": false,
      "mischTemp": 45,
+     "mischTempSek": null,
      "zielErreicht": true,
      "zuheizerLmin": 14,
      "tvl": 55,
@@ -7007,6 +7161,8 @@
      "vlhk": 35,
      "wwmode": "std",
      "netzVerlust": 0,
+     "pwtGraedigkeit": 5,
+     "Tziel": 50,
      "zentralMode": "gemeinsam",
      "nStraenge": 4,
      "weForZentrale": 91,
@@ -7017,7 +7173,12 @@
      "wwPumpV": 0,
      "heatLoad": 364,
      "heizTueber": 10,
-     "heizDt": 10
+     "heizDt": 10,
+     "expertActive": false,
+     "expertKW": 0,
+     "nachlade": 109.20000000000002,
+     "nachladeNorm": 109.20000000000002,
+     "pufferVolNorm": 2198.2205250596653
     },
     "hRows": [
      {
@@ -7138,6 +7299,8 @@
      "vlHeizFuehrt": false,
      "P_WW": 34.1922,
      "P_WW_full": 34.1922,
+     "Tziel": 50,
+     "pwtGraedigkeit": 5,
      "dleAktiv": false,
      "zuheizerKW": 0,
      "entlastungKW": 0,
@@ -7183,6 +7346,7 @@
      "zuheizerErschoepft": false,
      "zuheizerWirkungslos": false,
      "mischTemp": 45,
+     "mischTempSek": null,
      "zielErreicht": true,
      "zuheizerLmin": 14,
      "tvl": 55,
@@ -7192,6 +7356,8 @@
      "vlhk": 35,
      "wwmode": "std",
      "netzVerlust": 0,
+     "pwtGraedigkeit": 5,
+     "Tziel": 50,
      "zentralMode": "gemeinsam",
      "nStraenge": 4,
      "weForZentrale": 91,
@@ -7202,7 +7368,12 @@
      "wwPumpV": 0,
      "heatLoad": 364,
      "heizTueber": 10,
-     "heizDt": 10
+     "heizDt": 10,
+     "expertActive": false,
+     "expertKW": 0,
+     "nachlade": 109.20000000000002,
+     "nachladeNorm": 109.20000000000002,
+     "pufferVolNorm": 2198.2205250596653
     },
     "hRows": [
      {
@@ -7427,6 +7598,8 @@
      "vlHeizFuehrt": false,
      "P_WW": 34.1922,
      "P_WW_full": 34.1922,
+     "Tziel": 50,
+     "pwtGraedigkeit": 5,
      "dleAktiv": false,
      "zuheizerKW": 0,
      "entlastungKW": 0,
@@ -7472,6 +7645,7 @@
      "zuheizerErschoepft": false,
      "zuheizerWirkungslos": false,
      "mischTemp": 45,
+     "mischTempSek": null,
      "zielErreicht": true,
      "zuheizerLmin": 14,
      "tvl": 55,
@@ -7481,6 +7655,8 @@
      "vlhk": 35,
      "wwmode": "std",
      "netzVerlust": 0,
+     "pwtGraedigkeit": 5,
+     "Tziel": 50,
      "zentralMode": "gemeinsam",
      "nStraenge": 4,
      "weForZentrale": 91,
@@ -7491,7 +7667,12 @@
      "wwPumpV": 0,
      "heatLoad": 364,
      "heizTueber": 10,
-     "heizDt": 10
+     "heizDt": 10,
+     "expertActive": false,
+     "expertKW": 0,
+     "nachlade": 109.20000000000002,
+     "nachladeNorm": 109.20000000000002,
+     "pufferVolNorm": 2198.2205250596653
     },
     "hRows": [
      {
@@ -7646,6 +7827,8 @@
      "vlHeizFuehrt": false,
      "P_WW": 34.1922,
      "P_WW_full": 34.1922,
+     "Tziel": 50,
+     "pwtGraedigkeit": 5,
      "dleAktiv": false,
      "zuheizerKW": 0,
      "entlastungKW": 0,
@@ -7691,6 +7874,7 @@
      "zuheizerErschoepft": false,
      "zuheizerWirkungslos": false,
      "mischTemp": 45,
+     "mischTempSek": null,
      "zielErreicht": true,
      "zuheizerLmin": 14,
      "tvl": 55,
@@ -7700,6 +7884,8 @@
      "vlhk": 35,
      "wwmode": "std",
      "netzVerlust": 0,
+     "pwtGraedigkeit": 5,
+     "Tziel": 50,
      "zentralMode": "gemeinsam",
      "nStraenge": 4,
      "weForZentrale": 91,
@@ -7710,7 +7896,12 @@
      "wwPumpV": 0,
      "heatLoad": 364,
      "heizTueber": 10,
-     "heizDt": 10
+     "heizDt": 10,
+     "expertActive": false,
+     "expertKW": 0,
+     "nachlade": 109.20000000000002,
+     "nachladeNorm": 109.20000000000002,
+     "pufferVolNorm": 2198.2205250596653
     },
     "hRows": [
      {
@@ -8215,18 +8406,3546 @@
     "Zusatzleistung für Puffernachladung + Grund-Heizleistung"
    ],
    [
-    "→ Pufferspeicher-Volumen",
+    "→ Pufferspeicher-Volumen (berechnet)",
     "2.198",
     "l",
-    "Bereitschaftsvolumen inkl. Totzeit 5 min"
-   ],
-   [
-    "→ Auswahl Pufferspeicher (Bosch)",
-    "1500 + 750 l",
-    "",
-    "Kombination 2250 l (min. Überschuss) · aufgerundet aus 2.198 l (Reihe 500/750/1000/1500)"
+    "Bereitschaftsvolumen inkl. Totzeit 5 min · Speicherwahl durch den Planer"
    ]
   ],
-  "dleTable": []
+  "dleTable": [],
+  "gesamtPuffer": "2.198 l"
+ },
+ {
+  "name": "experte_auto",
+  "results": [
+   {
+    "P": {
+     "qhk": 4,
+     "dthk": 7,
+     "tvl": 55,
+     "vlhk": 35,
+     "glz": "din",
+     "mat": "stahl",
+     "vmax": 1,
+     "system": "2",
+     "wwVorrang": true,
+     "maxHeatKW": 15,
+     "qhkMax": 18,
+     "rlhk": 28,
+     "zapfLmin": 14,
+     "zapfTemp": 45,
+     "zapfLminMax": 14,
+     "zapfGekappt": false,
+     "stationKW": 35,
+     "zuheizerOn": false,
+     "zuheizerMaxKW": 11,
+     "zuheizerAllowed": false,
+     "dleStufe": 53,
+     "netzVerlust": 0,
+     "vlKeller": 55,
+     "netzTemp": 55,
+     "vlhkZuHoch": false,
+     "vlhkMax": 55,
+     "vlKellerWW": 45,
+     "vlHeizFuehrt": false,
+     "P_WW": 34.1922,
+     "P_WW_full": 34.1922,
+     "Tziel": 50,
+     "pwtGraedigkeit": 5,
+     "dleAktiv": false,
+     "zuheizerKW": 0,
+     "entlastungKW": 0,
+     "dleLmin": 0,
+     "netzLmin": 14,
+     "zuheizerNeed": 0,
+     "zuheizerRestNetz": 0,
+     "zuheizerErschoepft": false,
+     "zuheizerWirkungslos": false,
+     "mischTemp": 45,
+     "zielErreicht": true,
+     "heatOver": false
+    },
+    "anlage": {
+     "gz": 6.5,
+     "kRed": 0.7,
+     "tTot": 5,
+     "tWied": 30,
+     "tSpitz": 8,
+     "Qtheor": 316.0493,
+     "Qentn": 1826.2465000000002,
+     "pufferVol": 1374.6972155926808,
+     "QKzus": 12.87488333333333,
+     "kesselQ": 173,
+     "P_WW": 34.1922,
+     "stationKW": 35,
+     "zapfLmin": 14,
+     "totalHeat": 160,
+     "zuheizerOn": false,
+     "zuheizerKW": 0,
+     "zuheizerMaxKW": 11,
+     "dleStufe": 53,
+     "netzTemp": 55,
+     "netzLmin": 14,
+     "dleLmin": 0,
+     "dleAktiv": false,
+     "dleStufeZuNiedrig": null,
+     "P_WW_full": 34.1922,
+     "entlastungKW": 0,
+     "zapfTemp": 45,
+     "zuheizerNeed": 0,
+     "zuheizerRestNetz": 0,
+     "zuheizerErschoepft": false,
+     "zuheizerWirkungslos": false,
+     "mischTemp": 45,
+     "mischTempSek": null,
+     "zielErreicht": true,
+     "zuheizerLmin": 14,
+     "tvl": 55,
+     "vlKeller": 55,
+     "vlKellerWW": 45,
+     "vlHeizFuehrt": false,
+     "vlhk": 35,
+     "wwmode": "std",
+     "netzVerlust": 0,
+     "pwtGraedigkeit": 5,
+     "Tziel": 50,
+     "zentralMode": "gemeinsam",
+     "nStraenge": 1,
+     "weForZentrale": 40,
+     "four": false,
+     "wwPufferVol": 1374.6972155926808,
+     "heizPufferVol": 0,
+     "heizPumpV": 0,
+     "wwPumpV": 0,
+     "heatLoad": 160,
+     "heizTueber": 10,
+     "heizDt": 10,
+     "expertActive": true,
+     "expertKW": 173,
+     "nachlade": 173,
+     "nachladeNorm": 48.00000000000001,
+     "pufferVolNorm": 1673.0265712012729
+    },
+    "hRows": [
+     {
+      "weCum": 1,
+      "gz": 1,
+      "vWWsingle": 0.98,
+      "vWWtot": 0.98,
+      "vHeat": 0,
+      "Vtot": 0.98,
+      "dim": "DN 20",
+      "raw": "DN 20",
+      "di": 22.3,
+      "dCalc": 18.617306418733524,
+      "v": 0.6969858599389018,
+      "Re": 20824.727537733248,
+      "lam": 0.025611118888936562,
+      "dp": 685.6780329168311
+     },
+     {
+      "weCum": 2,
+      "gz": 1.6,
+      "vWWsingle": 0.98,
+      "vWWtot": 1.568,
+      "vHeat": 0.05095379128053246,
+      "Vtot": 1.6189537912805325,
+      "dim": "DN 25",
+      "raw": "DN 25",
+      "di": 28.5,
+      "dCalc": 23.928806374078427,
+      "v": 0.7049403194683118,
+      "Re": 26766.002655568715,
+      "lam": 0.024076292036481043,
+      "dp": 501.50711379416236
+     },
+     {
+      "weCum": 3,
+      "gz": 1.8,
+      "vWWsingle": 0.98,
+      "vWWtot": 1.764,
+      "vHeat": 0.1528613738415974,
+      "Vtot": 1.9168613738415974,
+      "dim": "DN 25",
+      "raw": "DN 25",
+      "di": 28.5,
+      "dCalc": 26.037492747907958,
+      "v": 0.834658083837931,
+      "Re": 29124.712245982057,
+      "lam": 0.023590766283658093,
+      "dp": 451.5973832979707
+     },
+     {
+      "weCum": 4,
+      "gz": 1.9,
+      "vWWsingle": 0.98,
+      "vWWtot": 1.8619999999999999,
+      "vHeat": 0.26750740422279545,
+      "Vtot": 2.1295074042227955,
+      "dim": "DN 25",
+      "raw": "DN 25",
+      "di": 28.5,
+      "dCalc": 27.44374568429223,
+      "v": 0.9272504489801273,
+      "Re": 30697.702107709436,
+      "lam": 0.023295751756846814,
+      "dp": 423.0988787208402
+     },
+     {
+      "weCum": 5,
+      "gz": 2.1,
+      "vWWsingle": 0.98,
+      "vWWtot": 2.058,
+      "vHeat": 0.36941498678386037,
+      "Vtot": 2.42741498678386,
+      "dim": "DN 40",
+      "raw": "DN 32",
+      "di": 37.2,
+      "dCalc": 29.300553429813085,
+      "v": 0.6203913973388044,
+      "Re": 32774.668266010165,
+      "lam": 0.022936236525663005,
+      "dp": 390.1708914834572
+     }
+    ],
+    "vRows": [
+     {
+      "floor": 1,
+      "weFloor": 10,
+      "weCum": 40,
+      "gz": 6.5,
+      "vWWsingle": 0.98,
+      "vWWtot": 6.37,
+      "vHeat": 4.267380019744595,
+      "Vtot": 10.637380019744594,
+      "dim": "DN 65",
+      "raw": "DN 65",
+      "di": 70.3,
+      "dCalc": 61.3368044613657,
+      "v": 0.7612576018510006,
+      "Re": 68609.40096349631,
+      "lam": 0.019396924336548025,
+      "dp": 157.623242139668
+     },
+     {
+      "floor": 2,
+      "weFloor": 10,
+      "weCum": 30,
+      "gz": 5.5,
+      "vWWsingle": 0.98,
+      "vWWtot": 5.39,
+      "vHeat": 3.120919715932614,
+      "Vtot": 8.510919715932614,
+      "dim": "DN 65",
+      "raw": "DN 65",
+      "di": 70.3,
+      "dCalc": 54.864579608927315,
+      "v": 0.6090787694405246,
+      "Re": 61369.77584891199,
+      "lam": 0.019876345515809184,
+      "dp": 180.57308281207202
+     },
+     {
+      "floor": 3,
+      "weFloor": 10,
+      "weCum": 20,
+      "gz": 4.5,
+      "vWWsingle": 0.98,
+      "vWWtot": 4.41,
+      "vHeat": 1.9744594121206331,
+      "Vtot": 6.384459412120633,
+      "dim": "DN 50",
+      "raw": "DN 50",
+      "di": 54.5,
+      "dCalc": 47.5188447860092,
+      "v": 0.7602190420997672,
+      "Re": 53153.07023043535,
+      "lam": 0.020521008574750563,
+      "dp": 215.249107065147
+     },
+     {
+      "floor": 4,
+      "weFloor": 10,
+      "weCum": 10,
+      "gz": 3.1,
+      "vWWsingle": 0.98,
+      "vWWtot": 3.038,
+      "vHeat": 0.8789528995891851,
+      "Vtot": 3.9169528995891847,
+      "dim": "DN 40",
+      "raw": "DN 40",
+      "di": 43.1,
+      "dCalc": 37.22013839092283,
+      "v": 0.74576402034843,
+      "Re": 41633.26441937677,
+      "lam": 0.021690815586041984,
+      "dp": 290.4734408313085
+     }
+    ],
+    "totalWE": 40,
+    "allWE": 40,
+    "govN": 5,
+    "singleStationV": 0.98,
+    "perStationDim": "DN 20",
+    "kpiPuffer": {
+     "liter": 1500,
+     "text": "1500 l",
+     "anzahl": 1,
+     "combo": [
+      1500
+     ]
+    }
+   }
+  ],
+  "headline": {
+   "we": 40,
+   "Vtot": 10.637380019744594,
+   "dim": "DN 65",
+   "v": 0.7612576018510006,
+   "projektweit": false
+  },
+  "topo": {
+   "0": [
+    {
+     "num": 1,
+     "side": "R",
+     "load": 40,
+     "V": 10.637380019744594,
+     "dn": "DN 65",
+     "v": 0.7612576018510006
+    }
+   ],
+   "20": [
+    {
+     "num": 1,
+     "side": "R",
+     "load": 40,
+     "V": 10.637380019744594,
+     "dn": "DN 65",
+     "v": 0.7612576018510006
+    }
+   ],
+   "30": [
+    {
+     "num": 1,
+     "side": "R",
+     "load": 40,
+     "V": 10.637380019744594,
+     "dn": "DN 65",
+     "v": 0.7612576018510006
+    }
+   ],
+   "50": [
+    {
+     "num": 1,
+     "side": "L",
+     "load": 40,
+     "V": 10.637380019744594,
+     "dn": "DN 65",
+     "v": 0.7612576018510006
+    }
+   ],
+   "62": [
+    {
+     "num": 1,
+     "side": "L",
+     "load": 40,
+     "V": 10.637380019744594,
+     "dn": "DN 65",
+     "v": 0.7612576018510006
+    }
+   ],
+   "80": [
+    {
+     "num": 1,
+     "side": "L",
+     "load": 40,
+     "V": 10.637380019744594,
+     "dn": "DN 65",
+     "v": 0.7612576018510006
+    }
+   ],
+   "100": [
+    {
+     "num": 1,
+     "side": "L",
+     "load": 40,
+     "V": 10.637380019744594,
+     "dn": "DN 65",
+     "v": 0.7612576018510006
+    }
+   ]
+  },
+  "anlageTable": [
+   [
+    "Größe",
+    "Wert",
+    "",
+    "Herleitung"
+   ],
+   [
+    "WW-Leistung je Station",
+    "34,2",
+    "kW",
+    "aus Zapfmenge 14 l/min: Zapfmenge × 60/1000 × 1,163 × (45−10)"
+   ],
+   [
+    "Versorgungs-VL (Keller)",
+    "55",
+    "°C",
+    "Standard: frei eingestellt 55 °C (Bereich 50–70 °C, unabhängig vom Heizkreis)"
+   ],
+   [
+    "= Netztemperatur an Station",
+    "55",
+    "°C",
+    "was der Puffer liefert, kommt 1:1 an der Station an: 55 °C"
+   ],
+   [
+    "Gleichzeitigkeit (je Zentrale)",
+    "6,5",
+    "–",
+    "bei 40 Wohnungen"
+   ],
+   [
+    "Q theoretisch",
+    "316,0",
+    "kW",
+    "WW-Leistung × GZ + reduzierter Heizanteil"
+   ],
+   [
+    "entnommene Wärmemenge",
+    "1.826",
+    "kWh",
+    "Energie aus dem Puffer während der 8-min-Spitze"
+   ],
+   [
+    "→ Kessel-/FW-Leistung",
+    "173",
+    "kW",
+    "Zusatzleistung für Puffernachladung + Grund-Heizleistung"
+   ],
+   [
+    "→ Pufferspeicher-Volumen (berechnet)",
+    "1.375",
+    "l",
+    "Bereitschaftsvolumen inkl. Totzeit 5 min · Speicherwahl durch den Planer · Expertenmodus: 173 kW Nachladung (statt 48 kW Grundlast) → 1.673 l ohne Expertenmodus"
+   ]
+  ],
+  "dleTable": [],
+  "gesamtPuffer": null
+ },
+ {
+  "name": "experte_eigen_kw",
+  "results": [
+   {
+    "P": {
+     "qhk": 4,
+     "dthk": 7,
+     "tvl": 55,
+     "vlhk": 35,
+     "glz": "din",
+     "mat": "stahl",
+     "vmax": 1,
+     "system": "2",
+     "wwVorrang": true,
+     "maxHeatKW": 15,
+     "qhkMax": 18,
+     "rlhk": 28,
+     "zapfLmin": 14,
+     "zapfTemp": 45,
+     "zapfLminMax": 14,
+     "zapfGekappt": false,
+     "stationKW": 35,
+     "zuheizerOn": false,
+     "zuheizerMaxKW": 11,
+     "zuheizerAllowed": false,
+     "dleStufe": 53,
+     "netzVerlust": 0,
+     "vlKeller": 55,
+     "netzTemp": 55,
+     "vlhkZuHoch": false,
+     "vlhkMax": 55,
+     "vlKellerWW": 45,
+     "vlHeizFuehrt": false,
+     "P_WW": 34.1922,
+     "P_WW_full": 34.1922,
+     "Tziel": 50,
+     "pwtGraedigkeit": 5,
+     "dleAktiv": false,
+     "zuheizerKW": 0,
+     "entlastungKW": 0,
+     "dleLmin": 0,
+     "netzLmin": 14,
+     "zuheizerNeed": 0,
+     "zuheizerRestNetz": 0,
+     "zuheizerErschoepft": false,
+     "zuheizerWirkungslos": false,
+     "mischTemp": 45,
+     "zielErreicht": true,
+     "heatOver": false
+    },
+    "anlage": {
+     "gz": 6.5,
+     "kRed": 0.7,
+     "tTot": 5,
+     "tWied": 30,
+     "tSpitz": 8,
+     "Qtheor": 316.0493,
+     "Qentn": 1826.2465000000002,
+     "pufferVol": 1572.787907716786,
+     "QKzus": 12.87488333333333,
+     "kesselQ": 173,
+     "P_WW": 34.1922,
+     "stationKW": 35,
+     "zapfLmin": 14,
+     "totalHeat": 160,
+     "zuheizerOn": false,
+     "zuheizerKW": 0,
+     "zuheizerMaxKW": 11,
+     "dleStufe": 53,
+     "netzTemp": 55,
+     "netzLmin": 14,
+     "dleLmin": 0,
+     "dleAktiv": false,
+     "dleStufeZuNiedrig": null,
+     "P_WW_full": 34.1922,
+     "entlastungKW": 0,
+     "zapfTemp": 45,
+     "zuheizerNeed": 0,
+     "zuheizerRestNetz": 0,
+     "zuheizerErschoepft": false,
+     "zuheizerWirkungslos": false,
+     "mischTemp": 45,
+     "mischTempSek": null,
+     "zielErreicht": true,
+     "zuheizerLmin": 14,
+     "tvl": 55,
+     "vlKeller": 55,
+     "vlKellerWW": 45,
+     "vlHeizFuehrt": false,
+     "vlhk": 35,
+     "wwmode": "std",
+     "netzVerlust": 0,
+     "pwtGraedigkeit": 5,
+     "Tziel": 50,
+     "zentralMode": "gemeinsam",
+     "nStraenge": 1,
+     "weForZentrale": 40,
+     "four": false,
+     "wwPufferVol": 1572.787907716786,
+     "heizPufferVol": 0,
+     "heizPumpV": 0,
+     "wwPumpV": 0,
+     "heatLoad": 160,
+     "heizTueber": 10,
+     "heizDt": 10,
+     "expertActive": true,
+     "expertKW": 90,
+     "nachlade": 90,
+     "nachladeNorm": 48.00000000000001,
+     "pufferVolNorm": 1673.0265712012729
+    },
+    "hRows": [
+     {
+      "weCum": 1,
+      "gz": 1,
+      "vWWsingle": 0.98,
+      "vWWtot": 0.98,
+      "vHeat": 0,
+      "Vtot": 0.98,
+      "dim": "DN 20",
+      "raw": "DN 20",
+      "di": 22.3,
+      "dCalc": 18.617306418733524,
+      "v": 0.6969858599389018,
+      "Re": 20824.727537733248,
+      "lam": 0.025611118888936562,
+      "dp": 685.6780329168311
+     },
+     {
+      "weCum": 2,
+      "gz": 1.6,
+      "vWWsingle": 0.98,
+      "vWWtot": 1.568,
+      "vHeat": 0.05095379128053246,
+      "Vtot": 1.6189537912805325,
+      "dim": "DN 25",
+      "raw": "DN 25",
+      "di": 28.5,
+      "dCalc": 23.928806374078427,
+      "v": 0.7049403194683118,
+      "Re": 26766.002655568715,
+      "lam": 0.024076292036481043,
+      "dp": 501.50711379416236
+     },
+     {
+      "weCum": 3,
+      "gz": 1.8,
+      "vWWsingle": 0.98,
+      "vWWtot": 1.764,
+      "vHeat": 0.1528613738415974,
+      "Vtot": 1.9168613738415974,
+      "dim": "DN 25",
+      "raw": "DN 25",
+      "di": 28.5,
+      "dCalc": 26.037492747907958,
+      "v": 0.834658083837931,
+      "Re": 29124.712245982057,
+      "lam": 0.023590766283658093,
+      "dp": 451.5973832979707
+     },
+     {
+      "weCum": 4,
+      "gz": 1.9,
+      "vWWsingle": 0.98,
+      "vWWtot": 1.8619999999999999,
+      "vHeat": 0.26750740422279545,
+      "Vtot": 2.1295074042227955,
+      "dim": "DN 25",
+      "raw": "DN 25",
+      "di": 28.5,
+      "dCalc": 27.44374568429223,
+      "v": 0.9272504489801273,
+      "Re": 30697.702107709436,
+      "lam": 0.023295751756846814,
+      "dp": 423.0988787208402
+     },
+     {
+      "weCum": 5,
+      "gz": 2.1,
+      "vWWsingle": 0.98,
+      "vWWtot": 2.058,
+      "vHeat": 0.36941498678386037,
+      "Vtot": 2.42741498678386,
+      "dim": "DN 40",
+      "raw": "DN 32",
+      "di": 37.2,
+      "dCalc": 29.300553429813085,
+      "v": 0.6203913973388044,
+      "Re": 32774.668266010165,
+      "lam": 0.022936236525663005,
+      "dp": 390.1708914834572
+     }
+    ],
+    "vRows": [
+     {
+      "floor": 1,
+      "weFloor": 10,
+      "weCum": 40,
+      "gz": 6.5,
+      "vWWsingle": 0.98,
+      "vWWtot": 6.37,
+      "vHeat": 4.267380019744595,
+      "Vtot": 10.637380019744594,
+      "dim": "DN 65",
+      "raw": "DN 65",
+      "di": 70.3,
+      "dCalc": 61.3368044613657,
+      "v": 0.7612576018510006,
+      "Re": 68609.40096349631,
+      "lam": 0.019396924336548025,
+      "dp": 157.623242139668
+     },
+     {
+      "floor": 2,
+      "weFloor": 10,
+      "weCum": 30,
+      "gz": 5.5,
+      "vWWsingle": 0.98,
+      "vWWtot": 5.39,
+      "vHeat": 3.120919715932614,
+      "Vtot": 8.510919715932614,
+      "dim": "DN 65",
+      "raw": "DN 65",
+      "di": 70.3,
+      "dCalc": 54.864579608927315,
+      "v": 0.6090787694405246,
+      "Re": 61369.77584891199,
+      "lam": 0.019876345515809184,
+      "dp": 180.57308281207202
+     },
+     {
+      "floor": 3,
+      "weFloor": 10,
+      "weCum": 20,
+      "gz": 4.5,
+      "vWWsingle": 0.98,
+      "vWWtot": 4.41,
+      "vHeat": 1.9744594121206331,
+      "Vtot": 6.384459412120633,
+      "dim": "DN 50",
+      "raw": "DN 50",
+      "di": 54.5,
+      "dCalc": 47.5188447860092,
+      "v": 0.7602190420997672,
+      "Re": 53153.07023043535,
+      "lam": 0.020521008574750563,
+      "dp": 215.249107065147
+     },
+     {
+      "floor": 4,
+      "weFloor": 10,
+      "weCum": 10,
+      "gz": 3.1,
+      "vWWsingle": 0.98,
+      "vWWtot": 3.038,
+      "vHeat": 0.8789528995891851,
+      "Vtot": 3.9169528995891847,
+      "dim": "DN 40",
+      "raw": "DN 40",
+      "di": 43.1,
+      "dCalc": 37.22013839092283,
+      "v": 0.74576402034843,
+      "Re": 41633.26441937677,
+      "lam": 0.021690815586041984,
+      "dp": 290.4734408313085
+     }
+    ],
+    "totalWE": 40,
+    "allWE": 40,
+    "govN": 5,
+    "singleStationV": 0.98,
+    "perStationDim": "DN 20",
+    "kpiPuffer": {
+     "liter": 2000,
+     "text": "1500 + 500 l",
+     "anzahl": 2,
+     "combo": [
+      1500,
+      500
+     ]
+    }
+   }
+  ],
+  "headline": {
+   "we": 40,
+   "Vtot": 10.637380019744594,
+   "dim": "DN 65",
+   "v": 0.7612576018510006,
+   "projektweit": false
+  },
+  "topo": {
+   "0": [
+    {
+     "num": 1,
+     "side": "R",
+     "load": 40,
+     "V": 10.637380019744594,
+     "dn": "DN 65",
+     "v": 0.7612576018510006
+    }
+   ],
+   "20": [
+    {
+     "num": 1,
+     "side": "R",
+     "load": 40,
+     "V": 10.637380019744594,
+     "dn": "DN 65",
+     "v": 0.7612576018510006
+    }
+   ],
+   "30": [
+    {
+     "num": 1,
+     "side": "R",
+     "load": 40,
+     "V": 10.637380019744594,
+     "dn": "DN 65",
+     "v": 0.7612576018510006
+    }
+   ],
+   "50": [
+    {
+     "num": 1,
+     "side": "L",
+     "load": 40,
+     "V": 10.637380019744594,
+     "dn": "DN 65",
+     "v": 0.7612576018510006
+    }
+   ],
+   "62": [
+    {
+     "num": 1,
+     "side": "L",
+     "load": 40,
+     "V": 10.637380019744594,
+     "dn": "DN 65",
+     "v": 0.7612576018510006
+    }
+   ],
+   "80": [
+    {
+     "num": 1,
+     "side": "L",
+     "load": 40,
+     "V": 10.637380019744594,
+     "dn": "DN 65",
+     "v": 0.7612576018510006
+    }
+   ],
+   "100": [
+    {
+     "num": 1,
+     "side": "L",
+     "load": 40,
+     "V": 10.637380019744594,
+     "dn": "DN 65",
+     "v": 0.7612576018510006
+    }
+   ]
+  },
+  "anlageTable": [
+   [
+    "Größe",
+    "Wert",
+    "",
+    "Herleitung"
+   ],
+   [
+    "WW-Leistung je Station",
+    "34,2",
+    "kW",
+    "aus Zapfmenge 14 l/min: Zapfmenge × 60/1000 × 1,163 × (45−10)"
+   ],
+   [
+    "Versorgungs-VL (Keller)",
+    "55",
+    "°C",
+    "Standard: frei eingestellt 55 °C (Bereich 50–70 °C, unabhängig vom Heizkreis)"
+   ],
+   [
+    "= Netztemperatur an Station",
+    "55",
+    "°C",
+    "was der Puffer liefert, kommt 1:1 an der Station an: 55 °C"
+   ],
+   [
+    "Gleichzeitigkeit (je Zentrale)",
+    "6,5",
+    "–",
+    "bei 40 Wohnungen"
+   ],
+   [
+    "Q theoretisch",
+    "316,0",
+    "kW",
+    "WW-Leistung × GZ + reduzierter Heizanteil"
+   ],
+   [
+    "entnommene Wärmemenge",
+    "1.826",
+    "kWh",
+    "Energie aus dem Puffer während der 8-min-Spitze"
+   ],
+   [
+    "→ Kessel-/FW-Leistung",
+    "173",
+    "kW",
+    "Zusatzleistung für Puffernachladung + Grund-Heizleistung"
+   ],
+   [
+    "→ Pufferspeicher-Volumen (berechnet)",
+    "1.573",
+    "l",
+    "Bereitschaftsvolumen inkl. Totzeit 5 min · Speicherwahl durch den Planer · Expertenmodus: 90 kW Nachladung (statt 48 kW Grundlast) → 1.673 l ohne Expertenmodus"
+   ]
+  ],
+  "dleTable": [],
+  "gesamtPuffer": null
+ },
+ {
+  "name": "experte_unter_grundlast",
+  "results": [
+   {
+    "P": {
+     "qhk": 4,
+     "dthk": 7,
+     "tvl": 55,
+     "vlhk": 35,
+     "glz": "din",
+     "mat": "stahl",
+     "vmax": 1,
+     "system": "2",
+     "wwVorrang": true,
+     "maxHeatKW": 15,
+     "qhkMax": 18,
+     "rlhk": 28,
+     "zapfLmin": 14,
+     "zapfTemp": 45,
+     "zapfLminMax": 14,
+     "zapfGekappt": false,
+     "stationKW": 35,
+     "zuheizerOn": false,
+     "zuheizerMaxKW": 11,
+     "zuheizerAllowed": false,
+     "dleStufe": 53,
+     "netzVerlust": 0,
+     "vlKeller": 55,
+     "netzTemp": 55,
+     "vlhkZuHoch": false,
+     "vlhkMax": 55,
+     "vlKellerWW": 45,
+     "vlHeizFuehrt": false,
+     "P_WW": 34.1922,
+     "P_WW_full": 34.1922,
+     "Tziel": 50,
+     "pwtGraedigkeit": 5,
+     "dleAktiv": false,
+     "zuheizerKW": 0,
+     "entlastungKW": 0,
+     "dleLmin": 0,
+     "netzLmin": 14,
+     "zuheizerNeed": 0,
+     "zuheizerRestNetz": 0,
+     "zuheizerErschoepft": false,
+     "zuheizerWirkungslos": false,
+     "mischTemp": 45,
+     "zielErreicht": true,
+     "heatOver": false
+    },
+    "anlage": {
+     "gz": 6.5,
+     "kRed": 0.7,
+     "tTot": 5,
+     "tWied": 30,
+     "tSpitz": 8,
+     "Qtheor": 316.0493,
+     "Qentn": 1826.2465000000002,
+     "pufferVol": 1673.0265712012729,
+     "QKzus": 12.87488333333333,
+     "kesselQ": 173,
+     "P_WW": 34.1922,
+     "stationKW": 35,
+     "zapfLmin": 14,
+     "totalHeat": 160,
+     "zuheizerOn": false,
+     "zuheizerKW": 0,
+     "zuheizerMaxKW": 11,
+     "dleStufe": 53,
+     "netzTemp": 55,
+     "netzLmin": 14,
+     "dleLmin": 0,
+     "dleAktiv": false,
+     "dleStufeZuNiedrig": null,
+     "P_WW_full": 34.1922,
+     "entlastungKW": 0,
+     "zapfTemp": 45,
+     "zuheizerNeed": 0,
+     "zuheizerRestNetz": 0,
+     "zuheizerErschoepft": false,
+     "zuheizerWirkungslos": false,
+     "mischTemp": 45,
+     "mischTempSek": null,
+     "zielErreicht": true,
+     "zuheizerLmin": 14,
+     "tvl": 55,
+     "vlKeller": 55,
+     "vlKellerWW": 45,
+     "vlHeizFuehrt": false,
+     "vlhk": 35,
+     "wwmode": "std",
+     "netzVerlust": 0,
+     "pwtGraedigkeit": 5,
+     "Tziel": 50,
+     "zentralMode": "gemeinsam",
+     "nStraenge": 1,
+     "weForZentrale": 40,
+     "four": false,
+     "wwPufferVol": 1673.0265712012729,
+     "heizPufferVol": 0,
+     "heizPumpV": 0,
+     "wwPumpV": 0,
+     "heatLoad": 160,
+     "heizTueber": 10,
+     "heizDt": 10,
+     "expertActive": false,
+     "expertKW": 20,
+     "nachlade": 48.00000000000001,
+     "nachladeNorm": 48.00000000000001,
+     "pufferVolNorm": 1673.0265712012729
+    },
+    "hRows": [
+     {
+      "weCum": 1,
+      "gz": 1,
+      "vWWsingle": 0.98,
+      "vWWtot": 0.98,
+      "vHeat": 0,
+      "Vtot": 0.98,
+      "dim": "DN 20",
+      "raw": "DN 20",
+      "di": 22.3,
+      "dCalc": 18.617306418733524,
+      "v": 0.6969858599389018,
+      "Re": 20824.727537733248,
+      "lam": 0.025611118888936562,
+      "dp": 685.6780329168311
+     },
+     {
+      "weCum": 2,
+      "gz": 1.6,
+      "vWWsingle": 0.98,
+      "vWWtot": 1.568,
+      "vHeat": 0.05095379128053246,
+      "Vtot": 1.6189537912805325,
+      "dim": "DN 25",
+      "raw": "DN 25",
+      "di": 28.5,
+      "dCalc": 23.928806374078427,
+      "v": 0.7049403194683118,
+      "Re": 26766.002655568715,
+      "lam": 0.024076292036481043,
+      "dp": 501.50711379416236
+     },
+     {
+      "weCum": 3,
+      "gz": 1.8,
+      "vWWsingle": 0.98,
+      "vWWtot": 1.764,
+      "vHeat": 0.1528613738415974,
+      "Vtot": 1.9168613738415974,
+      "dim": "DN 25",
+      "raw": "DN 25",
+      "di": 28.5,
+      "dCalc": 26.037492747907958,
+      "v": 0.834658083837931,
+      "Re": 29124.712245982057,
+      "lam": 0.023590766283658093,
+      "dp": 451.5973832979707
+     },
+     {
+      "weCum": 4,
+      "gz": 1.9,
+      "vWWsingle": 0.98,
+      "vWWtot": 1.8619999999999999,
+      "vHeat": 0.26750740422279545,
+      "Vtot": 2.1295074042227955,
+      "dim": "DN 25",
+      "raw": "DN 25",
+      "di": 28.5,
+      "dCalc": 27.44374568429223,
+      "v": 0.9272504489801273,
+      "Re": 30697.702107709436,
+      "lam": 0.023295751756846814,
+      "dp": 423.0988787208402
+     },
+     {
+      "weCum": 5,
+      "gz": 2.1,
+      "vWWsingle": 0.98,
+      "vWWtot": 2.058,
+      "vHeat": 0.36941498678386037,
+      "Vtot": 2.42741498678386,
+      "dim": "DN 40",
+      "raw": "DN 32",
+      "di": 37.2,
+      "dCalc": 29.300553429813085,
+      "v": 0.6203913973388044,
+      "Re": 32774.668266010165,
+      "lam": 0.022936236525663005,
+      "dp": 390.1708914834572
+     }
+    ],
+    "vRows": [
+     {
+      "floor": 1,
+      "weFloor": 10,
+      "weCum": 40,
+      "gz": 6.5,
+      "vWWsingle": 0.98,
+      "vWWtot": 6.37,
+      "vHeat": 4.267380019744595,
+      "Vtot": 10.637380019744594,
+      "dim": "DN 65",
+      "raw": "DN 65",
+      "di": 70.3,
+      "dCalc": 61.3368044613657,
+      "v": 0.7612576018510006,
+      "Re": 68609.40096349631,
+      "lam": 0.019396924336548025,
+      "dp": 157.623242139668
+     },
+     {
+      "floor": 2,
+      "weFloor": 10,
+      "weCum": 30,
+      "gz": 5.5,
+      "vWWsingle": 0.98,
+      "vWWtot": 5.39,
+      "vHeat": 3.120919715932614,
+      "Vtot": 8.510919715932614,
+      "dim": "DN 65",
+      "raw": "DN 65",
+      "di": 70.3,
+      "dCalc": 54.864579608927315,
+      "v": 0.6090787694405246,
+      "Re": 61369.77584891199,
+      "lam": 0.019876345515809184,
+      "dp": 180.57308281207202
+     },
+     {
+      "floor": 3,
+      "weFloor": 10,
+      "weCum": 20,
+      "gz": 4.5,
+      "vWWsingle": 0.98,
+      "vWWtot": 4.41,
+      "vHeat": 1.9744594121206331,
+      "Vtot": 6.384459412120633,
+      "dim": "DN 50",
+      "raw": "DN 50",
+      "di": 54.5,
+      "dCalc": 47.5188447860092,
+      "v": 0.7602190420997672,
+      "Re": 53153.07023043535,
+      "lam": 0.020521008574750563,
+      "dp": 215.249107065147
+     },
+     {
+      "floor": 4,
+      "weFloor": 10,
+      "weCum": 10,
+      "gz": 3.1,
+      "vWWsingle": 0.98,
+      "vWWtot": 3.038,
+      "vHeat": 0.8789528995891851,
+      "Vtot": 3.9169528995891847,
+      "dim": "DN 40",
+      "raw": "DN 40",
+      "di": 43.1,
+      "dCalc": 37.22013839092283,
+      "v": 0.74576402034843,
+      "Re": 41633.26441937677,
+      "lam": 0.021690815586041984,
+      "dp": 290.4734408313085
+     }
+    ],
+    "totalWE": 40,
+    "allWE": 40,
+    "govN": 5,
+    "singleStationV": 0.98,
+    "perStationDim": "DN 20",
+    "kpiPuffer": {
+     "liter": 2000,
+     "text": "1500 + 500 l",
+     "anzahl": 2,
+     "combo": [
+      1500,
+      500
+     ]
+    }
+   }
+  ],
+  "headline": {
+   "we": 40,
+   "Vtot": 10.637380019744594,
+   "dim": "DN 65",
+   "v": 0.7612576018510006,
+   "projektweit": false
+  },
+  "topo": {
+   "0": [
+    {
+     "num": 1,
+     "side": "R",
+     "load": 40,
+     "V": 10.637380019744594,
+     "dn": "DN 65",
+     "v": 0.7612576018510006
+    }
+   ],
+   "20": [
+    {
+     "num": 1,
+     "side": "R",
+     "load": 40,
+     "V": 10.637380019744594,
+     "dn": "DN 65",
+     "v": 0.7612576018510006
+    }
+   ],
+   "30": [
+    {
+     "num": 1,
+     "side": "R",
+     "load": 40,
+     "V": 10.637380019744594,
+     "dn": "DN 65",
+     "v": 0.7612576018510006
+    }
+   ],
+   "50": [
+    {
+     "num": 1,
+     "side": "L",
+     "load": 40,
+     "V": 10.637380019744594,
+     "dn": "DN 65",
+     "v": 0.7612576018510006
+    }
+   ],
+   "62": [
+    {
+     "num": 1,
+     "side": "L",
+     "load": 40,
+     "V": 10.637380019744594,
+     "dn": "DN 65",
+     "v": 0.7612576018510006
+    }
+   ],
+   "80": [
+    {
+     "num": 1,
+     "side": "L",
+     "load": 40,
+     "V": 10.637380019744594,
+     "dn": "DN 65",
+     "v": 0.7612576018510006
+    }
+   ],
+   "100": [
+    {
+     "num": 1,
+     "side": "L",
+     "load": 40,
+     "V": 10.637380019744594,
+     "dn": "DN 65",
+     "v": 0.7612576018510006
+    }
+   ]
+  },
+  "anlageTable": [
+   [
+    "Größe",
+    "Wert",
+    "",
+    "Herleitung"
+   ],
+   [
+    "WW-Leistung je Station",
+    "34,2",
+    "kW",
+    "aus Zapfmenge 14 l/min: Zapfmenge × 60/1000 × 1,163 × (45−10)"
+   ],
+   [
+    "Versorgungs-VL (Keller)",
+    "55",
+    "°C",
+    "Standard: frei eingestellt 55 °C (Bereich 50–70 °C, unabhängig vom Heizkreis)"
+   ],
+   [
+    "= Netztemperatur an Station",
+    "55",
+    "°C",
+    "was der Puffer liefert, kommt 1:1 an der Station an: 55 °C"
+   ],
+   [
+    "Gleichzeitigkeit (je Zentrale)",
+    "6,5",
+    "–",
+    "bei 40 Wohnungen"
+   ],
+   [
+    "Q theoretisch",
+    "316,0",
+    "kW",
+    "WW-Leistung × GZ + reduzierter Heizanteil"
+   ],
+   [
+    "entnommene Wärmemenge",
+    "1.826",
+    "kWh",
+    "Energie aus dem Puffer während der 8-min-Spitze"
+   ],
+   [
+    "→ Kessel-/FW-Leistung",
+    "173",
+    "kW",
+    "Zusatzleistung für Puffernachladung + Grund-Heizleistung"
+   ],
+   [
+    "→ Pufferspeicher-Volumen (berechnet)",
+    "1.673",
+    "l",
+    "Bereitschaftsvolumen inkl. Totzeit 5 min · Speicherwahl durch den Planer"
+   ]
+  ],
+  "dleTable": [],
+  "gesamtPuffer": null
+ },
+ {
+  "name": "experte_vierleiter",
+  "results": [
+   {
+    "P": {
+     "qhk": 4,
+     "dthk": 7,
+     "tvl": 55,
+     "vlhk": 35,
+     "glz": "din",
+     "mat": "stahl",
+     "vmax": 1,
+     "system": "4",
+     "wwVorrang": true,
+     "maxHeatKW": 15,
+     "qhkMax": 18,
+     "rlhk": 28,
+     "zapfLmin": 14,
+     "zapfTemp": 45,
+     "zapfLminMax": 14,
+     "zapfGekappt": false,
+     "stationKW": 35,
+     "zuheizerOn": false,
+     "zuheizerMaxKW": 11,
+     "zuheizerAllowed": false,
+     "dleStufe": 53,
+     "netzVerlust": 0,
+     "vlKeller": 55,
+     "netzTemp": 55,
+     "vlhkZuHoch": false,
+     "vlhkMax": 55,
+     "vlKellerWW": 45,
+     "vlHeizFuehrt": false,
+     "P_WW": 34.1922,
+     "P_WW_full": 34.1922,
+     "Tziel": 50,
+     "pwtGraedigkeit": 5,
+     "dleAktiv": false,
+     "zuheizerKW": 0,
+     "entlastungKW": 0,
+     "dleLmin": 0,
+     "netzLmin": 14,
+     "zuheizerNeed": 0,
+     "zuheizerRestNetz": 0,
+     "zuheizerErschoepft": false,
+     "zuheizerWirkungslos": false,
+     "mischTemp": 45,
+     "zielErreicht": true,
+     "heatOver": false
+    },
+    "anlage": {
+     "gz": 6.5,
+     "kRed": 0.7,
+     "tTot": 5,
+     "tWied": 30,
+     "tSpitz": 8,
+     "Qtheor": 316.0493,
+     "Qentn": 1826.2465000000002,
+     "pufferVol": 1501.1888623707239,
+     "QKzus": 12.87488333333333,
+     "kesselQ": 173,
+     "P_WW": 34.1922,
+     "stationKW": 35,
+     "zapfLmin": 14,
+     "totalHeat": 160,
+     "zuheizerOn": false,
+     "zuheizerKW": 0,
+     "zuheizerMaxKW": 11,
+     "dleStufe": 53,
+     "netzTemp": 55,
+     "netzLmin": 14,
+     "dleLmin": 0,
+     "dleAktiv": false,
+     "dleStufeZuNiedrig": null,
+     "P_WW_full": 34.1922,
+     "entlastungKW": 0,
+     "zapfTemp": 45,
+     "zuheizerNeed": 0,
+     "zuheizerRestNetz": 0,
+     "zuheizerErschoepft": false,
+     "zuheizerWirkungslos": false,
+     "mischTemp": 45,
+     "mischTempSek": null,
+     "zielErreicht": true,
+     "zuheizerLmin": 14,
+     "tvl": 55,
+     "vlKeller": 55,
+     "vlKellerWW": 45,
+     "vlHeizFuehrt": false,
+     "vlhk": 35,
+     "wwmode": "std",
+     "netzVerlust": 0,
+     "pwtGraedigkeit": 5,
+     "Tziel": 50,
+     "zentralMode": "gemeinsam",
+     "nStraenge": 1,
+     "weForZentrale": 40,
+     "four": true,
+     "wwPufferVol": 1501.1888623707239,
+     "heizPufferVol": 2293,
+     "heizPumpV": 19.65360520820538,
+     "wwPumpV": 6.37,
+     "heatLoad": 160,
+     "heizTueber": 10,
+     "heizDt": 10,
+     "expertActive": true,
+     "expertKW": 120,
+     "nachlade": 120,
+     "nachladeNorm": 48.00000000000001,
+     "pufferVolNorm": 1673.0265712012729
+    },
+    "hRows": [
+     {
+      "weCum": 1,
+      "gz": 1,
+      "vWWsingle": 0.98,
+      "vWWtot": 0.98,
+      "vHeat": 0,
+      "Vtot": 0.98,
+      "dim": "DN 20",
+      "raw": "DN 20",
+      "di": 22.3,
+      "dCalc": 18.617306418733524,
+      "v": 0.6969858599389018,
+      "Re": 20824.727537733248,
+      "lam": 0.025611118888936562,
+      "dp": 685.6780329168311
+     },
+     {
+      "weCum": 2,
+      "gz": 1.6,
+      "vWWsingle": 0.98,
+      "vWWtot": 1.568,
+      "vHeat": 0,
+      "Vtot": 1.568,
+      "dim": "DN 25",
+      "raw": "DN 25",
+      "di": 28.5,
+      "dCalc": 23.549236872188164,
+      "v": 0.6827535331024025,
+      "Re": 26341.428268666852,
+      "lam": 0.024169901851127773,
+      "dp": 511.57178020467495
+     },
+     {
+      "weCum": 3,
+      "gz": 1.8,
+      "vWWsingle": 0.98,
+      "vWWtot": 1.764,
+      "vHeat": 0,
+      "Vtot": 1.764,
+      "dim": "DN 25",
+      "raw": "DN 25",
+      "di": 28.5,
+      "dCalc": 24.977737626138797,
+      "v": 0.7680977247402028,
+      "Re": 27939.30383237002,
+      "lam": 0.023827796669579432,
+      "dp": 475.4877327469861
+     },
+     {
+      "weCum": 4,
+      "gz": 1.9,
+      "vWWsingle": 0.98,
+      "vWWtot": 1.8619999999999999,
+      "vHeat": 0,
+      "Vtot": 1.8619999999999999,
+      "dim": "DN 25",
+      "raw": "DN 25",
+      "di": 28.5,
+      "dCalc": 25.66218593084251,
+      "v": 0.8107698205591028,
+      "Re": 28704.90596291109,
+      "lam": 0.023673183986801488,
+      "dp": 459.802742145981
+     },
+     {
+      "weCum": 5,
+      "gz": 2.1,
+      "vWWsingle": 0.98,
+      "vWWtot": 2.058,
+      "vHeat": 0,
+      "Vtot": 2.058,
+      "dim": "DN 25",
+      "raw": "DN 25",
+      "di": 28.5,
+      "dCalc": 26.979040131311837,
+      "v": 0.8961140121969031,
+      "Re": 30177.897238603844,
+      "lam": 0.023390925255642042,
+      "dp": 432.14494559666304
+     }
+    ],
+    "vRows": [
+     {
+      "floor": 1,
+      "weFloor": 10,
+      "weCum": 40,
+      "gz": 6.5,
+      "vWWsingle": 0.98,
+      "vWWtot": 6.37,
+      "vHeat": 0,
+      "Vtot": 6.37,
+      "dim": "DN 50",
+      "raw": "DN 50",
+      "di": 54.5,
+      "dCalc": 47.46500435982922,
+      "v": 0.7584973112965602,
+      "Re": 53092.846040077435,
+      "lam": 0.02052621697735184,
+      "dp": 215.54796206371142
+     },
+     {
+      "floor": 2,
+      "weFloor": 10,
+      "weCum": 30,
+      "gz": 5.5,
+      "vWWsingle": 0.98,
+      "vWWtot": 5.39,
+      "vHeat": 0,
+      "Vtot": 5.39,
+      "dim": "DN 50",
+      "raw": "DN 50",
+      "di": 54.5,
+      "dCalc": 43.66145371594481,
+      "v": 0.6418054172509353,
+      "Re": 48838.3151185065,
+      "lam": 0.020915485793628504,
+      "dp": 238.7691951205027
+     },
+     {
+      "floor": 3,
+      "weFloor": 10,
+      "weCum": 20,
+      "gz": 4.5,
+      "vWWsingle": 0.98,
+      "vWWtot": 4.41,
+      "vHeat": 0,
+      "Vtot": 4.41,
+      "dim": "DN 40",
+      "raw": "DN 40",
+      "di": 43.1,
+      "dCalc": 39.493270848342945,
+      "v": 0.8396371909607367,
+      "Re": 44175.91817488026,
+      "lam": 0.02139790602033723,
+      "dp": 270.05778600113814
+     },
+     {
+      "floor": 4,
+      "weFloor": 10,
+      "weCum": 10,
+      "gz": 3.1,
+      "vWWsingle": 0.98,
+      "vWWtot": 3.038,
+      "vHeat": 0,
+      "Vtot": 3.038,
+      "dim": "DN 40",
+      "raw": "DN 32",
+      "di": 37.2,
+      "dCalc": 32.779150457202995,
+      "v": 0.7764428725112374,
+      "Re": 36665.716395081654,
+      "lam": 0.022339232914284513,
+      "dp": 339.6871304571786
+     }
+    ],
+    "totalWE": 40,
+    "allWE": 40,
+    "govN": 5,
+    "singleStationV": 0.98,
+    "perStationDim": "DN 20",
+    "kpiPuffer": {
+     "liter": 2000,
+     "text": "1500 + 500 l",
+     "anzahl": 2,
+     "combo": [
+      1500,
+      500
+     ]
+    }
+   }
+  ],
+  "headline": {
+   "we": 40,
+   "Vtot": 6.37,
+   "dim": "DN 50",
+   "v": 0.7584973112965602,
+   "projektweit": false
+  },
+  "topo": {
+   "0": [
+    {
+     "num": 1,
+     "side": "R",
+     "load": 40,
+     "V": 6.37,
+     "dn": "DN 50",
+     "v": 0.7584973112965602
+    }
+   ],
+   "20": [
+    {
+     "num": 1,
+     "side": "R",
+     "load": 40,
+     "V": 6.37,
+     "dn": "DN 50",
+     "v": 0.7584973112965602
+    }
+   ],
+   "30": [
+    {
+     "num": 1,
+     "side": "R",
+     "load": 40,
+     "V": 6.37,
+     "dn": "DN 50",
+     "v": 0.7584973112965602
+    }
+   ],
+   "50": [
+    {
+     "num": 1,
+     "side": "L",
+     "load": 40,
+     "V": 6.37,
+     "dn": "DN 50",
+     "v": 0.7584973112965602
+    }
+   ],
+   "62": [
+    {
+     "num": 1,
+     "side": "L",
+     "load": 40,
+     "V": 6.37,
+     "dn": "DN 50",
+     "v": 0.7584973112965602
+    }
+   ],
+   "80": [
+    {
+     "num": 1,
+     "side": "L",
+     "load": 40,
+     "V": 6.37,
+     "dn": "DN 50",
+     "v": 0.7584973112965602
+    }
+   ],
+   "100": [
+    {
+     "num": 1,
+     "side": "L",
+     "load": 40,
+     "V": 6.37,
+     "dn": "DN 50",
+     "v": 0.7584973112965602
+    }
+   ]
+  },
+  "anlageTable": [
+   [
+    "Größe",
+    "Wert",
+    "",
+    "Herleitung"
+   ],
+   [
+    "WW-Leistung je Station",
+    "34,2",
+    "kW",
+    "aus Zapfmenge 14 l/min: Zapfmenge × 60/1000 × 1,163 × (45−10)"
+   ],
+   [
+    "Versorgungs-VL (Keller)",
+    "55",
+    "°C",
+    "Standard: frei eingestellt 55 °C (Bereich 50–70 °C, unabhängig vom Heizkreis)"
+   ],
+   [
+    "= Netztemperatur an Station",
+    "55",
+    "°C",
+    "was der Puffer liefert, kommt 1:1 an der Station an: 55 °C"
+   ],
+   [
+    "Gleichzeitigkeit (je Zentrale)",
+    "6,5",
+    "–",
+    "bei 40 Wohnungen"
+   ],
+   [
+    "Q theoretisch",
+    "316,0",
+    "kW",
+    "WW-Leistung × GZ + reduzierter Heizanteil"
+   ],
+   [
+    "entnommene Wärmemenge",
+    "1.826",
+    "kWh",
+    "Energie aus dem Puffer während der 8-min-Spitze"
+   ],
+   [
+    "→ Kessel-/FW-Leistung",
+    "173",
+    "kW",
+    "Zusatzleistung für Puffernachladung + Grund-Heizleistung"
+   ],
+   [
+    "→ Puffer Trinkwasser (berechnet)",
+    "1.501",
+    "l",
+    "deckt die Warmwasser-Zapfspitzen (GLZ, Totzeit 5 min) · Speicherwahl durch den Planer · Expertenmodus: 120 kW Nachladung (statt 48 kW Grundlast) → 1.673 l ohne Expertenmodus"
+   ],
+   [
+    "→ Puffer Heizung (berechnet)",
+    "2.293",
+    "l",
+    "Taktschutz (VDI 4645): Heizleistung × 10 min Mindestlaufzeit / (1,163 × 10 K) · Speicherwahl durch den Planer"
+   ],
+   [
+    "Netzpumpe Trinkwasser",
+    "6,4",
+    "m³/h",
+    "Volumenstrom TWW-Kreis bei Spitzenlast"
+   ],
+   [
+    "Netzpumpe Heizung",
+    "19,7",
+    "m³/h",
+    "Volumenstrom Heizkreis bei Auslegungslast"
+   ]
+  ],
+  "dleTable": [],
+  "gesamtPuffer": null
+ },
+ {
+  "name": "experte_mehrstrang_gemeinsam",
+  "results": [
+   {
+    "P": {
+     "qhk": 4,
+     "dthk": 7,
+     "tvl": 55,
+     "vlhk": 35,
+     "glz": "din",
+     "mat": "stahl",
+     "vmax": 1,
+     "system": "2",
+     "wwVorrang": true,
+     "maxHeatKW": 15,
+     "qhkMax": 18,
+     "rlhk": 28,
+     "zapfLmin": 14,
+     "zapfTemp": 45,
+     "zapfLminMax": 14,
+     "zapfGekappt": false,
+     "stationKW": 35,
+     "zuheizerOn": false,
+     "zuheizerMaxKW": 11,
+     "zuheizerAllowed": false,
+     "dleStufe": 53,
+     "netzVerlust": 0,
+     "vlKeller": 55,
+     "netzTemp": 55,
+     "vlhkZuHoch": false,
+     "vlhkMax": 55,
+     "vlKellerWW": 45,
+     "vlHeizFuehrt": false,
+     "P_WW": 34.1922,
+     "P_WW_full": 34.1922,
+     "Tziel": 50,
+     "pwtGraedigkeit": 5,
+     "dleAktiv": false,
+     "zuheizerKW": 0,
+     "entlastungKW": 0,
+     "dleLmin": 0,
+     "netzLmin": 14,
+     "zuheizerNeed": 0,
+     "zuheizerRestNetz": 0,
+     "zuheizerErschoepft": false,
+     "zuheizerWirkungslos": false,
+     "mischTemp": 45,
+     "zielErreicht": true,
+     "heatOver": false
+    },
+    "anlage": {
+     "gz": 11.600000000000001,
+     "kRed": 0.7,
+     "tTot": 2,
+     "tWied": 30,
+     "tSpitz": 8,
+     "Qtheor": 618.9495200000001,
+     "Qentn": 1974.6990400000004,
+     "pufferVol": 2162.0335401750203,
+     "QKzus": 0,
+     "kesselQ": 364,
+     "P_WW": 34.1922,
+     "stationKW": 35,
+     "zapfLmin": 14,
+     "totalHeat": 364,
+     "zuheizerOn": false,
+     "zuheizerKW": 0,
+     "zuheizerMaxKW": 11,
+     "dleStufe": 53,
+     "netzTemp": 55,
+     "netzLmin": 14,
+     "dleLmin": 0,
+     "dleAktiv": false,
+     "dleStufeZuNiedrig": null,
+     "P_WW_full": 34.1922,
+     "entlastungKW": 0,
+     "zapfTemp": 45,
+     "zuheizerNeed": 0,
+     "zuheizerRestNetz": 0,
+     "zuheizerErschoepft": false,
+     "zuheizerWirkungslos": false,
+     "mischTemp": 45,
+     "mischTempSek": null,
+     "zielErreicht": true,
+     "zuheizerLmin": 14,
+     "tvl": 55,
+     "vlKeller": 55,
+     "vlKellerWW": 45,
+     "vlHeizFuehrt": false,
+     "vlhk": 35,
+     "wwmode": "std",
+     "netzVerlust": 0,
+     "pwtGraedigkeit": 5,
+     "Tziel": 50,
+     "zentralMode": "gemeinsam",
+     "nStraenge": 3,
+     "weForZentrale": 91,
+     "four": false,
+     "wwPufferVol": 2162.0335401750203,
+     "heizPufferVol": 0,
+     "heizPumpV": 0,
+     "wwPumpV": 0,
+     "heatLoad": 364,
+     "heizTueber": 10,
+     "heizDt": 10,
+     "expertActive": true,
+     "expertKW": 150,
+     "nachlade": 150,
+     "nachladeNorm": 109.20000000000002,
+     "pufferVolNorm": 2356.7829435163085
+    },
+    "hRows": [
+     {
+      "weCum": 1,
+      "gz": 1,
+      "vWWsingle": 0.98,
+      "vWWtot": 0.98,
+      "vHeat": 0,
+      "Vtot": 0.98,
+      "dim": "DN 20",
+      "raw": "DN 20",
+      "di": 22.3,
+      "dCalc": 18.617306418733524,
+      "v": 0.6969858599389018,
+      "Re": 20824.727537733248,
+      "lam": 0.025611118888936562,
+      "dp": 685.6780329168311
+     },
+     {
+      "weCum": 2,
+      "gz": 1.6,
+      "vWWsingle": 0.98,
+      "vWWtot": 1.568,
+      "vHeat": 0.05095379128053246,
+      "Vtot": 1.6189537912805325,
+      "dim": "DN 25",
+      "raw": "DN 25",
+      "di": 28.5,
+      "dCalc": 23.928806374078427,
+      "v": 0.7049403194683118,
+      "Re": 26766.002655568715,
+      "lam": 0.024076292036481043,
+      "dp": 501.50711379416236
+     },
+     {
+      "weCum": 3,
+      "gz": 1.8,
+      "vWWsingle": 0.98,
+      "vWWtot": 1.764,
+      "vHeat": 0.1528613738415974,
+      "Vtot": 1.9168613738415974,
+      "dim": "DN 25",
+      "raw": "DN 25",
+      "di": 28.5,
+      "dCalc": 26.037492747907958,
+      "v": 0.834658083837931,
+      "Re": 29124.712245982057,
+      "lam": 0.023590766283658093,
+      "dp": 451.5973832979707
+     },
+     {
+      "weCum": 4,
+      "gz": 1.9,
+      "vWWsingle": 0.98,
+      "vWWtot": 1.8619999999999999,
+      "vHeat": 0.26750740422279545,
+      "Vtot": 2.1295074042227955,
+      "dim": "DN 25",
+      "raw": "DN 25",
+      "di": 28.5,
+      "dCalc": 27.44374568429223,
+      "v": 0.9272504489801273,
+      "Re": 30697.702107709436,
+      "lam": 0.023295751756846814,
+      "dp": 423.0988787208402
+     },
+     {
+      "weCum": 5,
+      "gz": 2.1,
+      "vWWsingle": 0.98,
+      "vWWtot": 2.058,
+      "vHeat": 0.36941498678386037,
+      "Vtot": 2.42741498678386,
+      "dim": "DN 40",
+      "raw": "DN 32",
+      "di": 37.2,
+      "dCalc": 29.300553429813085,
+      "v": 0.6203913973388044,
+      "Re": 32774.668266010165,
+      "lam": 0.022936236525663005,
+      "dp": 390.1708914834572
+     }
+    ],
+    "vRows": [
+     {
+      "floor": 1,
+      "weFloor": 10,
+      "weCum": 40,
+      "gz": 6.5,
+      "vWWsingle": 0.98,
+      "vWWtot": 6.37,
+      "vHeat": 4.267380019744595,
+      "Vtot": 10.637380019744594,
+      "dim": "DN 65",
+      "raw": "DN 65",
+      "di": 70.3,
+      "dCalc": 61.3368044613657,
+      "v": 0.7612576018510006,
+      "Re": 68609.40096349631,
+      "lam": 0.019396924336548025,
+      "dp": 157.623242139668
+     },
+     {
+      "floor": 2,
+      "weFloor": 10,
+      "weCum": 30,
+      "gz": 5.5,
+      "vWWsingle": 0.98,
+      "vWWtot": 5.39,
+      "vHeat": 3.120919715932614,
+      "Vtot": 8.510919715932614,
+      "dim": "DN 65",
+      "raw": "DN 65",
+      "di": 70.3,
+      "dCalc": 54.864579608927315,
+      "v": 0.6090787694405246,
+      "Re": 61369.77584891199,
+      "lam": 0.019876345515809184,
+      "dp": 180.57308281207202
+     },
+     {
+      "floor": 3,
+      "weFloor": 10,
+      "weCum": 20,
+      "gz": 4.5,
+      "vWWsingle": 0.98,
+      "vWWtot": 4.41,
+      "vHeat": 1.9744594121206331,
+      "Vtot": 6.384459412120633,
+      "dim": "DN 50",
+      "raw": "DN 50",
+      "di": 54.5,
+      "dCalc": 47.5188447860092,
+      "v": 0.7602190420997672,
+      "Re": 53153.07023043535,
+      "lam": 0.020521008574750563,
+      "dp": 215.249107065147
+     },
+     {
+      "floor": 4,
+      "weFloor": 10,
+      "weCum": 10,
+      "gz": 3.1,
+      "vWWsingle": 0.98,
+      "vWWtot": 3.038,
+      "vHeat": 0.8789528995891851,
+      "Vtot": 3.9169528995891847,
+      "dim": "DN 40",
+      "raw": "DN 40",
+      "di": 43.1,
+      "dCalc": 37.22013839092283,
+      "v": 0.74576402034843,
+      "Re": 41633.26441937677,
+      "lam": 0.021690815586041984,
+      "dp": 290.4734408313085
+     }
+    ],
+    "totalWE": 40,
+    "allWE": 91,
+    "govN": 5,
+    "singleStationV": 0.98,
+    "perStationDim": "DN 20",
+    "kpiPuffer": {
+     "liter": 2250,
+     "text": "1500 + 750 l",
+     "anzahl": 2,
+     "combo": [
+      1500,
+      750
+     ]
+    }
+   },
+   {
+    "P": {
+     "qhk": 4,
+     "dthk": 7,
+     "tvl": 55,
+     "vlhk": 35,
+     "glz": "din",
+     "mat": "stahl",
+     "vmax": 1,
+     "system": "2",
+     "wwVorrang": true,
+     "maxHeatKW": 15,
+     "qhkMax": 18,
+     "rlhk": 28,
+     "zapfLmin": 14,
+     "zapfTemp": 45,
+     "zapfLminMax": 14,
+     "zapfGekappt": false,
+     "stationKW": 35,
+     "zuheizerOn": false,
+     "zuheizerMaxKW": 11,
+     "zuheizerAllowed": false,
+     "dleStufe": 53,
+     "netzVerlust": 0,
+     "vlKeller": 55,
+     "netzTemp": 55,
+     "vlhkZuHoch": false,
+     "vlhkMax": 55,
+     "vlKellerWW": 45,
+     "vlHeizFuehrt": false,
+     "P_WW": 34.1922,
+     "P_WW_full": 34.1922,
+     "Tziel": 50,
+     "pwtGraedigkeit": 5,
+     "dleAktiv": false,
+     "zuheizerKW": 0,
+     "entlastungKW": 0,
+     "dleLmin": 0,
+     "netzLmin": 14,
+     "zuheizerNeed": 0,
+     "zuheizerRestNetz": 0,
+     "zuheizerErschoepft": false,
+     "zuheizerWirkungslos": false,
+     "mischTemp": 45,
+     "zielErreicht": true,
+     "heatOver": false
+    },
+    "anlage": {
+     "gz": 11.600000000000001,
+     "kRed": 0.7,
+     "tTot": 2,
+     "tWied": 30,
+     "tSpitz": 8,
+     "Qtheor": 618.9495200000001,
+     "Qentn": 1974.6990400000004,
+     "pufferVol": 2162.0335401750203,
+     "QKzus": 0,
+     "kesselQ": 364,
+     "P_WW": 34.1922,
+     "stationKW": 35,
+     "zapfLmin": 14,
+     "totalHeat": 364,
+     "zuheizerOn": false,
+     "zuheizerKW": 0,
+     "zuheizerMaxKW": 11,
+     "dleStufe": 53,
+     "netzTemp": 55,
+     "netzLmin": 14,
+     "dleLmin": 0,
+     "dleAktiv": false,
+     "dleStufeZuNiedrig": null,
+     "P_WW_full": 34.1922,
+     "entlastungKW": 0,
+     "zapfTemp": 45,
+     "zuheizerNeed": 0,
+     "zuheizerRestNetz": 0,
+     "zuheizerErschoepft": false,
+     "zuheizerWirkungslos": false,
+     "mischTemp": 45,
+     "mischTempSek": null,
+     "zielErreicht": true,
+     "zuheizerLmin": 14,
+     "tvl": 55,
+     "vlKeller": 55,
+     "vlKellerWW": 45,
+     "vlHeizFuehrt": false,
+     "vlhk": 35,
+     "wwmode": "std",
+     "netzVerlust": 0,
+     "pwtGraedigkeit": 5,
+     "Tziel": 50,
+     "zentralMode": "gemeinsam",
+     "nStraenge": 3,
+     "weForZentrale": 91,
+     "four": false,
+     "wwPufferVol": 2162.0335401750203,
+     "heizPufferVol": 0,
+     "heizPumpV": 0,
+     "wwPumpV": 0,
+     "heatLoad": 364,
+     "heizTueber": 10,
+     "heizDt": 10,
+     "expertActive": true,
+     "expertKW": 150,
+     "nachlade": 150,
+     "nachladeNorm": 109.20000000000002,
+     "pufferVolNorm": 2356.7829435163085
+    },
+    "hRows": [
+     {
+      "weCum": 1,
+      "gz": 1,
+      "vWWsingle": 0.98,
+      "vWWtot": 0.98,
+      "vHeat": 0,
+      "Vtot": 0.98,
+      "dim": "DN 20",
+      "raw": "DN 20",
+      "di": 22.3,
+      "dCalc": 18.617306418733524,
+      "v": 0.6969858599389018,
+      "Re": 20824.727537733248,
+      "lam": 0.025611118888936562,
+      "dp": 685.6780329168311
+     },
+     {
+      "weCum": 2,
+      "gz": 1.6,
+      "vWWsingle": 0.98,
+      "vWWtot": 1.568,
+      "vHeat": 0.05095379128053246,
+      "Vtot": 1.6189537912805325,
+      "dim": "DN 25",
+      "raw": "DN 25",
+      "di": 28.5,
+      "dCalc": 23.928806374078427,
+      "v": 0.7049403194683118,
+      "Re": 26766.002655568715,
+      "lam": 0.024076292036481043,
+      "dp": 501.50711379416236
+     },
+     {
+      "weCum": 3,
+      "gz": 1.8,
+      "vWWsingle": 0.98,
+      "vWWtot": 1.764,
+      "vHeat": 0.1528613738415974,
+      "Vtot": 1.9168613738415974,
+      "dim": "DN 25",
+      "raw": "DN 25",
+      "di": 28.5,
+      "dCalc": 26.037492747907958,
+      "v": 0.834658083837931,
+      "Re": 29124.712245982057,
+      "lam": 0.023590766283658093,
+      "dp": 451.5973832979707
+     },
+     {
+      "weCum": 4,
+      "gz": 1.9,
+      "vWWsingle": 0.98,
+      "vWWtot": 1.8619999999999999,
+      "vHeat": 0.26750740422279545,
+      "Vtot": 2.1295074042227955,
+      "dim": "DN 25",
+      "raw": "DN 25",
+      "di": 28.5,
+      "dCalc": 27.44374568429223,
+      "v": 0.9272504489801273,
+      "Re": 30697.702107709436,
+      "lam": 0.023295751756846814,
+      "dp": 423.0988787208402
+     }
+    ],
+    "vRows": [
+     {
+      "floor": 1,
+      "weFloor": 4,
+      "weCum": 11,
+      "gz": 3.3,
+      "vWWsingle": 0.98,
+      "vWWtot": 3.234,
+      "vHeat": 0.98086048215025,
+      "Vtot": 4.21486048215025,
+      "dim": "DN 40",
+      "raw": "DN 40",
+      "di": 43.1,
+      "dCalc": 38.6096096321715,
+      "v": 0.802483813044003,
+      "Re": 43187.48281003524,
+      "lam": 0.021509014330013822,
+      "dp": 277.67298503446364
+     },
+     {
+      "floor": 2,
+      "weFloor": 4,
+      "weCum": 7,
+      "gz": 2.5,
+      "vWWsingle": 0.98,
+      "vWWtot": 2.45,
+      "vHeat": 0.5732301519059902,
+      "Vtot": 3.0232301519059903,
+      "dim": "DN 40",
+      "raw": "DN 32",
+      "di": 37.2,
+      "dCalc": 32.699372157761346,
+      "v": 0.7726680393049611,
+      "Re": 36576.47892367041,
+      "lam": 0.022351951504122183,
+      "dp": 340.7097510681952
+     },
+     {
+      "floor": 3,
+      "weFloor": 3,
+      "weCum": 3,
+      "gz": 1.8,
+      "vWWsingle": 0.98,
+      "vWWtot": 1.764,
+      "vHeat": 0.1528613738415974,
+      "Vtot": 1.9168613738415974,
+      "dim": "DN 25",
+      "raw": "DN 25",
+      "di": 28.5,
+      "dCalc": 26.037492747907958,
+      "v": 0.834658083837931,
+      "Re": 29124.712245982057,
+      "lam": 0.023590766283658093,
+      "dp": 451.5973832979707
+     }
+    ],
+    "totalWE": 11,
+    "allWE": 91,
+    "govN": 4,
+    "singleStationV": 0.98,
+    "perStationDim": "DN 20",
+    "kpiPuffer": {
+     "liter": 2250,
+     "text": "1500 + 750 l",
+     "anzahl": 2,
+     "combo": [
+      1500,
+      750
+     ]
+    }
+   },
+   {
+    "P": {
+     "qhk": 4,
+     "dthk": 7,
+     "tvl": 55,
+     "vlhk": 35,
+     "glz": "din",
+     "mat": "stahl",
+     "vmax": 1,
+     "system": "2",
+     "wwVorrang": true,
+     "maxHeatKW": 15,
+     "qhkMax": 18,
+     "rlhk": 28,
+     "zapfLmin": 14,
+     "zapfTemp": 45,
+     "zapfLminMax": 14,
+     "zapfGekappt": false,
+     "stationKW": 35,
+     "zuheizerOn": false,
+     "zuheizerMaxKW": 11,
+     "zuheizerAllowed": false,
+     "dleStufe": 53,
+     "netzVerlust": 0,
+     "vlKeller": 55,
+     "netzTemp": 55,
+     "vlhkZuHoch": false,
+     "vlhkMax": 55,
+     "vlKellerWW": 45,
+     "vlHeizFuehrt": false,
+     "P_WW": 34.1922,
+     "P_WW_full": 34.1922,
+     "Tziel": 50,
+     "pwtGraedigkeit": 5,
+     "dleAktiv": false,
+     "zuheizerKW": 0,
+     "entlastungKW": 0,
+     "dleLmin": 0,
+     "netzLmin": 14,
+     "zuheizerNeed": 0,
+     "zuheizerRestNetz": 0,
+     "zuheizerErschoepft": false,
+     "zuheizerWirkungslos": false,
+     "mischTemp": 45,
+     "zielErreicht": true,
+     "heatOver": false
+    },
+    "anlage": {
+     "gz": 11.600000000000001,
+     "kRed": 0.7,
+     "tTot": 2,
+     "tWied": 30,
+     "tSpitz": 8,
+     "Qtheor": 618.9495200000001,
+     "Qentn": 1974.6990400000004,
+     "pufferVol": 2162.0335401750203,
+     "QKzus": 0,
+     "kesselQ": 364,
+     "P_WW": 34.1922,
+     "stationKW": 35,
+     "zapfLmin": 14,
+     "totalHeat": 364,
+     "zuheizerOn": false,
+     "zuheizerKW": 0,
+     "zuheizerMaxKW": 11,
+     "dleStufe": 53,
+     "netzTemp": 55,
+     "netzLmin": 14,
+     "dleLmin": 0,
+     "dleAktiv": false,
+     "dleStufeZuNiedrig": null,
+     "P_WW_full": 34.1922,
+     "entlastungKW": 0,
+     "zapfTemp": 45,
+     "zuheizerNeed": 0,
+     "zuheizerRestNetz": 0,
+     "zuheizerErschoepft": false,
+     "zuheizerWirkungslos": false,
+     "mischTemp": 45,
+     "mischTempSek": null,
+     "zielErreicht": true,
+     "zuheizerLmin": 14,
+     "tvl": 55,
+     "vlKeller": 55,
+     "vlKellerWW": 45,
+     "vlHeizFuehrt": false,
+     "vlhk": 35,
+     "wwmode": "std",
+     "netzVerlust": 0,
+     "pwtGraedigkeit": 5,
+     "Tziel": 50,
+     "zentralMode": "gemeinsam",
+     "nStraenge": 3,
+     "weForZentrale": 91,
+     "four": false,
+     "wwPufferVol": 2162.0335401750203,
+     "heizPufferVol": 0,
+     "heizPumpV": 0,
+     "wwPumpV": 0,
+     "heatLoad": 364,
+     "heizTueber": 10,
+     "heizDt": 10,
+     "expertActive": true,
+     "expertKW": 150,
+     "nachlade": 150,
+     "nachladeNorm": 109.20000000000002,
+     "pufferVolNorm": 2356.7829435163085
+    },
+    "hRows": [
+     {
+      "weCum": 1,
+      "gz": 1,
+      "vWWsingle": 0.98,
+      "vWWtot": 0.98,
+      "vHeat": 0,
+      "Vtot": 0.98,
+      "dim": "DN 20",
+      "raw": "DN 20",
+      "di": 22.3,
+      "dCalc": 18.617306418733524,
+      "v": 0.6969858599389018,
+      "Re": 20824.727537733248,
+      "lam": 0.025611118888936562,
+      "dp": 685.6780329168311
+     },
+     {
+      "weCum": 2,
+      "gz": 1.6,
+      "vWWsingle": 0.98,
+      "vWWtot": 1.568,
+      "vHeat": 0.05095379128053246,
+      "Vtot": 1.6189537912805325,
+      "dim": "DN 25",
+      "raw": "DN 25",
+      "di": 28.5,
+      "dCalc": 23.928806374078427,
+      "v": 0.7049403194683118,
+      "Re": 26766.002655568715,
+      "lam": 0.024076292036481043,
+      "dp": 501.50711379416236
+     },
+     {
+      "weCum": 3,
+      "gz": 1.8,
+      "vWWsingle": 0.98,
+      "vWWtot": 1.764,
+      "vHeat": 0.1528613738415974,
+      "Vtot": 1.9168613738415974,
+      "dim": "DN 25",
+      "raw": "DN 25",
+      "di": 28.5,
+      "dCalc": 26.037492747907958,
+      "v": 0.834658083837931,
+      "Re": 29124.712245982057,
+      "lam": 0.023590766283658093,
+      "dp": 451.5973832979707
+     }
+    ],
+    "vRows": [
+     {
+      "floor": 1,
+      "weFloor": 5,
+      "weCum": 40,
+      "gz": 6.5,
+      "vWWsingle": 0.98,
+      "vWWtot": 6.37,
+      "vHeat": 4.267380019744595,
+      "Vtot": 10.637380019744594,
+      "dim": "DN 65",
+      "raw": "DN 65",
+      "di": 70.3,
+      "dCalc": 61.3368044613657,
+      "v": 0.7612576018510006,
+      "Re": 68609.40096349631,
+      "lam": 0.019396924336548025,
+      "dp": 157.623242139668
+     },
+     {
+      "floor": 2,
+      "weFloor": 5,
+      "weCum": 35,
+      "gz": 6,
+      "vWWsingle": 0.98,
+      "vWWtot": 5.88,
+      "vHeat": 3.694149867838604,
+      "Vtot": 9.574149867838603,
+      "dim": "DN 65",
+      "raw": "DN 65",
+      "di": 70.3,
+      "dCalc": 58.1907453002457,
+      "v": 0.6851681856457625,
+      "Re": 65090.31912779161,
+      "lam": 0.019621110281816224,
+      "dp": 168.06535219399873
+     },
+     {
+      "floor": 3,
+      "weFloor": 5,
+      "weCum": 30,
+      "gz": 5.5,
+      "vWWsingle": 0.98,
+      "vWWtot": 5.39,
+      "vHeat": 3.120919715932614,
+      "Vtot": 8.510919715932614,
+      "dim": "DN 65",
+      "raw": "DN 65",
+      "di": 70.3,
+      "dCalc": 54.864579608927315,
+      "v": 0.6090787694405246,
+      "Re": 61369.77584891199,
+      "lam": 0.019876345515809184,
+      "dp": 180.57308281207202
+     },
+     {
+      "floor": 4,
+      "weFloor": 5,
+      "weCum": 25,
+      "gz": 5,
+      "vWWsingle": 0.98,
+      "vWWtot": 4.9,
+      "vHeat": 2.5476895640266233,
+      "Vtot": 7.447689564026623,
+      "dim": "DN 50",
+      "raw": "DN 50",
+      "di": 54.5,
+      "dCalc": 51.323302239144525,
+      "v": 0.8868214300919378,
+      "Re": 57408.61548002744,
+      "lam": 0.020171754873239866,
+      "dp": 195.90143661050016
+     },
+     {
+      "floor": 5,
+      "weFloor": 5,
+      "weCum": 20,
+      "gz": 4.5,
+      "vWWsingle": 0.98,
+      "vWWtot": 4.41,
+      "vHeat": 1.9744594121206331,
+      "Vtot": 6.384459412120633,
+      "dim": "DN 50",
+      "raw": "DN 50",
+      "di": 54.5,
+      "dCalc": 47.5188447860092,
+      "v": 0.7602190420997672,
+      "Re": 53153.07023043535,
+      "lam": 0.020521008574750563,
+      "dp": 215.249107065147
+     },
+     {
+      "floor": 6,
+      "weFloor": 5,
+      "weCum": 15,
+      "gz": 3.9,
+      "vWWsingle": 0.98,
+      "vWWtot": 3.822,
+      "vHeat": 1.413967708034776,
+      "Vtot": 5.235967708034776,
+      "dim": "DN 40",
+      "raw": "DN 40",
+      "di": 43.1,
+      "dCalc": 43.03306590681885,
+      "v": 0.9968964213912578,
+      "Re": 48135.420477426014,
+      "lam": 0.02098417346432258,
+      "dp": 243.05139037356602
+     },
+     {
+      "floor": 7,
+      "weFloor": 5,
+      "weCum": 10,
+      "gz": 3.1,
+      "vWWsingle": 0.98,
+      "vWWtot": 3.038,
+      "vHeat": 0.8789528995891851,
+      "Vtot": 3.9169528995891847,
+      "dim": "DN 40",
+      "raw": "DN 40",
+      "di": 43.1,
+      "dCalc": 37.22013839092283,
+      "v": 0.74576402034843,
+      "Re": 41633.26441937677,
+      "lam": 0.021690815586041984,
+      "dp": 290.4734408313085
+     },
+     {
+      "floor": 8,
+      "weFloor": 5,
+      "weCum": 5,
+      "gz": 2.1,
+      "vWWsingle": 0.98,
+      "vWWtot": 2.058,
+      "vHeat": 0.36941498678386037,
+      "Vtot": 2.42741498678386,
+      "dim": "DN 40",
+      "raw": "DN 32",
+      "di": 37.2,
+      "dCalc": 29.300553429813085,
+      "v": 0.6203913973388044,
+      "Re": 32774.668266010165,
+      "lam": 0.022936236525663005,
+      "dp": 390.1708914834572
+     }
+    ],
+    "totalWE": 40,
+    "allWE": 91,
+    "govN": 3,
+    "singleStationV": 0.98,
+    "perStationDim": "DN 20",
+    "kpiPuffer": {
+     "liter": 2250,
+     "text": "1500 + 750 l",
+     "anzahl": 2,
+     "combo": [
+      1500,
+      750
+     ]
+    }
+   }
+  ],
+  "headline": {
+   "we": 91,
+   "Vtot": 21.482327569185696,
+   "dim": "DN 100",
+   "v": 0.6623842704363669,
+   "projektweit": true
+  },
+  "topo": {
+   "0": [
+    {
+     "num": 1,
+     "side": "R",
+     "load": 91,
+     "V": 21.482327569185696,
+     "dn": "DN 100",
+     "v": 0.6623842704363669
+    },
+    {
+     "num": 2,
+     "side": "R",
+     "load": 51,
+     "V": 12.976486353937773,
+     "dn": "DN 65",
+     "v": 0.9286543175025243
+    },
+    {
+     "num": 3,
+     "side": "R",
+     "load": 40,
+     "V": 10.637380019744594,
+     "dn": "DN 65",
+     "v": 0.7612576018510006
+    }
+   ],
+   "20": [
+    {
+     "num": 1,
+     "side": "L",
+     "load": 40,
+     "V": 10.637380019744594,
+     "dn": "DN 65",
+     "v": 0.7612576018510006
+    },
+    {
+     "num": 2,
+     "side": "R",
+     "load": 51,
+     "V": 12.976486353937773,
+     "dn": "DN 65",
+     "v": 0.9286543175025243
+    },
+    {
+     "num": 3,
+     "side": "R",
+     "load": 40,
+     "V": 10.637380019744594,
+     "dn": "DN 65",
+     "v": 0.7612576018510006
+    }
+   ],
+   "30": [
+    {
+     "num": 1,
+     "side": "L",
+     "load": 40,
+     "V": 10.637380019744594,
+     "dn": "DN 65",
+     "v": 0.7612576018510006
+    },
+    {
+     "num": 2,
+     "side": "R",
+     "load": 51,
+     "V": 12.976486353937773,
+     "dn": "DN 65",
+     "v": 0.9286543175025243
+    },
+    {
+     "num": 3,
+     "side": "R",
+     "load": 40,
+     "V": 10.637380019744594,
+     "dn": "DN 65",
+     "v": 0.7612576018510006
+    }
+   ],
+   "50": [
+    {
+     "num": 1,
+     "side": "L",
+     "load": 40,
+     "V": 10.637380019744594,
+     "dn": "DN 65",
+     "v": 0.7612576018510006
+    },
+    {
+     "num": 2,
+     "side": "L",
+     "load": 51,
+     "V": 12.976486353937773,
+     "dn": "DN 65",
+     "v": 0.9286543175025243
+    },
+    {
+     "num": 3,
+     "side": "R",
+     "load": 40,
+     "V": 10.637380019744594,
+     "dn": "DN 65",
+     "v": 0.7612576018510006
+    }
+   ],
+   "62": [
+    {
+     "num": 1,
+     "side": "L",
+     "load": 40,
+     "V": 10.637380019744594,
+     "dn": "DN 65",
+     "v": 0.7612576018510006
+    },
+    {
+     "num": 2,
+     "side": "L",
+     "load": 51,
+     "V": 12.976486353937773,
+     "dn": "DN 65",
+     "v": 0.9286543175025243
+    },
+    {
+     "num": 3,
+     "side": "R",
+     "load": 40,
+     "V": 10.637380019744594,
+     "dn": "DN 65",
+     "v": 0.7612576018510006
+    }
+   ],
+   "80": [
+    {
+     "num": 1,
+     "side": "L",
+     "load": 40,
+     "V": 10.637380019744594,
+     "dn": "DN 65",
+     "v": 0.7612576018510006
+    },
+    {
+     "num": 2,
+     "side": "L",
+     "load": 51,
+     "V": 12.976486353937773,
+     "dn": "DN 65",
+     "v": 0.9286543175025243
+    },
+    {
+     "num": 3,
+     "side": "R",
+     "load": 40,
+     "V": 10.637380019744594,
+     "dn": "DN 65",
+     "v": 0.7612576018510006
+    }
+   ],
+   "100": [
+    {
+     "num": 1,
+     "side": "L",
+     "load": 40,
+     "V": 10.637380019744594,
+     "dn": "DN 65",
+     "v": 0.7612576018510006
+    },
+    {
+     "num": 2,
+     "side": "L",
+     "load": 51,
+     "V": 12.976486353937773,
+     "dn": "DN 65",
+     "v": 0.9286543175025243
+    },
+    {
+     "num": 3,
+     "side": "L",
+     "load": 91,
+     "V": 21.482327569185696,
+     "dn": "DN 100",
+     "v": 0.6623842704363669
+    }
+   ]
+  },
+  "anlageTable": [
+   [
+    "Größe",
+    "Wert",
+    "",
+    "Herleitung"
+   ],
+   [
+    "WW-Leistung je Station",
+    "34,2",
+    "kW",
+    "aus Zapfmenge 14 l/min: Zapfmenge × 60/1000 × 1,163 × (45−10)"
+   ],
+   [
+    "Versorgungs-VL (Keller)",
+    "55",
+    "°C",
+    "Standard: frei eingestellt 55 °C (Bereich 50–70 °C, unabhängig vom Heizkreis)"
+   ],
+   [
+    "= Netztemperatur an Station",
+    "55",
+    "°C",
+    "was der Puffer liefert, kommt 1:1 an der Station an: 55 °C"
+   ],
+   [
+    "Gleichzeitigkeit (Gesamtanlage)",
+    "11,6",
+    "–",
+    "über alle 91 Wohnungen der gemeinsamen Zentrale"
+   ],
+   [
+    "Q theoretisch",
+    "618,9",
+    "kW",
+    "WW-Leistung × GZ + reduzierter Heizanteil"
+   ],
+   [
+    "entnommene Wärmemenge",
+    "1.975",
+    "kWh",
+    "Energie aus dem Puffer während der 8-min-Spitze"
+   ],
+   [
+    "→ Kessel-/FW-Leistung",
+    "364",
+    "kW",
+    "Zusatzleistung für Puffernachladung + Grund-Heizleistung"
+   ],
+   [
+    "→ Pufferspeicher-Volumen (berechnet)",
+    "2.162",
+    "l",
+    "Bereitschaftsvolumen inkl. Totzeit 2 min · Speicherwahl durch den Planer · Expertenmodus: 150 kW Nachladung (statt 109 kW Grundlast) → 2.357 l ohne Expertenmodus"
+   ]
+  ],
+  "dleTable": [],
+  "gesamtPuffer": "2.162 l"
+ },
+ {
+  "name": "hps_dle_pwt_reicht",
+  "results": [
+   {
+    "P": {
+     "qhk": 4,
+     "dthk": 7,
+     "tvl": 50,
+     "vlhk": 35,
+     "glz": "din",
+     "mat": "stahl",
+     "vmax": 1,
+     "system": "2",
+     "wwVorrang": false,
+     "maxHeatKW": 6,
+     "qhkMax": 9,
+     "rlhk": 28,
+     "zapfLmin": 15,
+     "zapfTemp": 45,
+     "zapfLminMax": 15,
+     "zapfGekappt": false,
+     "stationKW": 35,
+     "zuheizerOn": true,
+     "zuheizerMaxKW": 11,
+     "zuheizerAllowed": true,
+     "dleStufe": 53,
+     "netzVerlust": 0,
+     "vlKeller": 50,
+     "netzTemp": 50,
+     "vlhkZuHoch": false,
+     "vlhkMax": 50,
+     "vlKellerWW": 45,
+     "vlHeizFuehrt": false,
+     "P_WW": 36.634499999999996,
+     "P_WW_full": 36.634499999999996,
+     "Tziel": 50,
+     "pwtGraedigkeit": 5,
+     "dleAktiv": false,
+     "zuheizerKW": 0,
+     "dleLmin": 0,
+     "netzLmin": 15,
+     "mischTemp": 45,
+     "zielErreicht": true,
+     "entlastungKW": 0,
+     "zuheizerNeed": 0,
+     "zuheizerRestNetz": 0,
+     "zuheizerErschoepft": false,
+     "zuheizerWirkungslos": true,
+     "heatOver": false
+    },
+    "anlage": {
+     "gz": 2.7,
+     "kRed": 0.7,
+     "tTot": 5,
+     "tWied": 30,
+     "tSpitz": 8,
+     "Qtheor": 113.75315,
+     "Qentn": 701.9657500000001,
+     "pufferVol": 665.6365950676212,
+     "QKzus": 13.798858333333335,
+     "kesselQ": 46,
+     "P_WW": 36.634499999999996,
+     "stationKW": 35,
+     "zapfLmin": 15,
+     "totalHeat": 32,
+     "zuheizerOn": true,
+     "zuheizerKW": 0,
+     "zuheizerMaxKW": 11,
+     "dleStufe": 53,
+     "netzTemp": 50,
+     "netzLmin": 15,
+     "dleLmin": 0,
+     "dleAktiv": false,
+     "dleStufeZuNiedrig": null,
+     "P_WW_full": 36.634499999999996,
+     "entlastungKW": 0,
+     "zapfTemp": 45,
+     "zuheizerNeed": 0,
+     "zuheizerRestNetz": 0,
+     "zuheizerErschoepft": false,
+     "zuheizerWirkungslos": true,
+     "mischTemp": 45,
+     "mischTempSek": null,
+     "zielErreicht": true,
+     "zuheizerLmin": 15,
+     "tvl": 50,
+     "vlKeller": 50,
+     "vlKellerWW": 45,
+     "vlHeizFuehrt": false,
+     "vlhk": 35,
+     "wwmode": "std",
+     "netzVerlust": 0,
+     "pwtGraedigkeit": 5,
+     "Tziel": 50,
+     "zentralMode": "gemeinsam",
+     "nStraenge": 1,
+     "weForZentrale": 8,
+     "four": false,
+     "wwPufferVol": 665.6365950676212,
+     "heizPufferVol": 0,
+     "heizPumpV": 0,
+     "wwPumpV": 0,
+     "heatLoad": 32,
+     "heizTueber": 10,
+     "heizDt": 10,
+     "expertActive": false,
+     "expertKW": 0,
+     "nachlade": 9.600000000000001,
+     "nachladeNorm": 9.600000000000001,
+     "pufferVolNorm": 665.6365950676212
+    },
+    "hRows": [
+     {
+      "weCum": 1,
+      "gz": 1,
+      "vWWsingle": 1.2599999999999998,
+      "vWWtot": 1.2599999999999998,
+      "vHeat": 0.15633549597436097,
+      "Vtot": 1.4163354959743608,
+      "dim": "DN 25",
+      "raw": "DN 25",
+      "di": 28.5,
+      "dCalc": 22.38138091563465,
+      "v": 0.6167143264890551,
+      "Re": 25035.101695340774,
+      "lam": 0.024471339315734364,
+      "dp": 544.9785273668037
+     },
+     {
+      "weCum": 2,
+      "gz": 1.6,
+      "vWWsingle": 1.2599999999999998,
+      "vWWtot": 2.0159999999999996,
+      "vHeat": 0.31267099194872194,
+      "Vtot": 2.3286709919487216,
+      "dim": "DN 40",
+      "raw": "DN 32",
+      "di": 37.2,
+      "dCalc": 28.69841262367219,
+      "v": 0.5951547051093674,
+      "Re": 32101.132688671354,
+      "lam": 0.023049357866906733,
+      "dp": 400.32202613586924
+     }
+    ],
+    "vRows": [
+     {
+      "floor": 1,
+      "weFloor": 4,
+      "weCum": 8,
+      "gz": 2.7,
+      "vWWsingle": 1.2599999999999998,
+      "vWWtot": 3.4019999999999997,
+      "vHeat": 1.2506839677948878,
+      "Vtot": 4.6526839677948875,
+      "dim": "DN 40",
+      "raw": "DN 40",
+      "di": 43.1,
+      "dCalc": 40.565383494331144,
+      "v": 0.885842743117314,
+      "Re": 45375.14932251806,
+      "lam": 0.02126750244719425,
+      "dp": 261.3180665171979
+     },
+     {
+      "floor": 2,
+      "weFloor": 4,
+      "weCum": 4,
+      "gz": 1.9,
+      "vWWsingle": 1.2599999999999998,
+      "vWWtot": 2.3939999999999997,
+      "vHeat": 0.6253419838974439,
+      "Vtot": 3.0193419838974433,
+      "dim": "DN 40",
+      "raw": "DN 32",
+      "di": 37.2,
+      "dCalc": 32.67833810619193,
+      "v": 0.771674313058298,
+      "Re": 36552.950901780685,
+      "lam": 0.022355311822601767,
+      "dp": 340.9803097112575
+     }
+    ],
+    "totalWE": 8,
+    "allWE": 8,
+    "govN": 2,
+    "singleStationV": 1.4163354959743608,
+    "perStationDim": "DN 25",
+    "kpiPuffer": {
+     "liter": 750,
+     "text": "750 l",
+     "anzahl": 1,
+     "combo": [
+      750
+     ]
+    }
+   }
+  ],
+  "headline": {
+   "we": 8,
+   "Vtot": 4.6526839677948875,
+   "dim": "DN 40",
+   "v": 0.885842743117314,
+   "projektweit": false
+  },
+  "topo": {
+   "0": [
+    {
+     "num": 1,
+     "side": "R",
+     "load": 8,
+     "V": 4.6526839677948875,
+     "dn": "DN 40",
+     "v": 0.885842743117314
+    }
+   ],
+   "20": [
+    {
+     "num": 1,
+     "side": "R",
+     "load": 8,
+     "V": 4.6526839677948875,
+     "dn": "DN 40",
+     "v": 0.885842743117314
+    }
+   ],
+   "30": [
+    {
+     "num": 1,
+     "side": "R",
+     "load": 8,
+     "V": 4.6526839677948875,
+     "dn": "DN 40",
+     "v": 0.885842743117314
+    }
+   ],
+   "50": [
+    {
+     "num": 1,
+     "side": "L",
+     "load": 8,
+     "V": 4.6526839677948875,
+     "dn": "DN 40",
+     "v": 0.885842743117314
+    }
+   ],
+   "62": [
+    {
+     "num": 1,
+     "side": "L",
+     "load": 8,
+     "V": 4.6526839677948875,
+     "dn": "DN 40",
+     "v": 0.885842743117314
+    }
+   ],
+   "80": [
+    {
+     "num": 1,
+     "side": "L",
+     "load": 8,
+     "V": 4.6526839677948875,
+     "dn": "DN 40",
+     "v": 0.885842743117314
+    }
+   ],
+   "100": [
+    {
+     "num": 1,
+     "side": "L",
+     "load": 8,
+     "V": 4.6526839677948875,
+     "dn": "DN 40",
+     "v": 0.885842743117314
+    }
+   ]
+  },
+  "anlageTable": [
+   [
+    "Größe",
+    "Wert",
+    "",
+    "Herleitung"
+   ],
+   [
+    "WW-Leistung je Station",
+    "36,6",
+    "kW",
+    "aus Zapfmenge 15 l/min: Zapfmenge × 60/1000 × 1,163 × (45−10)"
+   ],
+   [
+    "DLE nicht erforderlich",
+    "—",
+    "",
+    "Die Netztemperatur (50 °C) liegt bereits ≥ Zapftemperatur + 5 K PWT-Grädigkeit (50 °C) – sekundär kommt die Zapftemperatur (45 °C) an. Der Booster wird erst bei niedrigerer Netztemperatur aktiv."
+   ],
+   [
+    "Versorgungs-VL (Keller)",
+    "50",
+    "°C",
+    "Standard mit HPS: frei eingestellt 50 °C (Bereich 40–50 °C)"
+   ],
+   [
+    "= Netztemperatur an Station",
+    "50",
+    "°C",
+    "was der Puffer liefert, kommt 1:1 an der Station an: 50 °C"
+   ],
+   [
+    "Gleichzeitigkeit (je Zentrale)",
+    "2,7",
+    "–",
+    "bei 8 Wohnungen"
+   ],
+   [
+    "Q theoretisch",
+    "113,8",
+    "kW",
+    "WW-Leistung × GZ + reduzierter Heizanteil"
+   ],
+   [
+    "entnommene Wärmemenge",
+    "702",
+    "kWh",
+    "Energie aus dem Puffer während der 8-min-Spitze"
+   ],
+   [
+    "→ Kessel-/FW-Leistung",
+    "46",
+    "kW",
+    "Zusatzleistung für Puffernachladung + Grund-Heizleistung"
+   ],
+   [
+    "→ Pufferspeicher-Volumen (berechnet)",
+    "666",
+    "l",
+    "Bereitschaftsvolumen inkl. Totzeit 5 min · Speicherwahl durch den Planer"
+   ]
+  ],
+  "dleTable": [
+   [
+    "35 °C",
+    "7,3 kW",
+    "10,0 kW",
+    "14,0 kW"
+   ],
+   [
+    "40 °C",
+    "4,5 kW",
+    "7,3 kW",
+    "11,2 kW"
+   ],
+   [
+    "45 °C",
+    "1,7 kW",
+    "4,5 kW",
+    "8,4 kW"
+   ],
+   [
+    "50 °C ◄ aktuell",
+    "nicht nötig",
+    "nicht nötig",
+    "nicht nötig"
+   ]
+  ],
+  "gesamtPuffer": null
+ },
+ {
+  "name": "hps_dle_stufe_unter_netz",
+  "results": [
+   {
+    "P": {
+     "qhk": 4,
+     "dthk": 7,
+     "tvl": 50,
+     "vlhk": 35,
+     "glz": "din",
+     "mat": "stahl",
+     "vmax": 1,
+     "system": "2",
+     "wwVorrang": false,
+     "maxHeatKW": 6,
+     "qhkMax": 9,
+     "rlhk": 28,
+     "zapfTemp": 55,
+     "zapfLmin": 10,
+     "zapfLminMax": 11.146141842616478,
+     "zapfGekappt": false,
+     "stationKW": 35,
+     "zuheizerOn": true,
+     "zuheizerMaxKW": 11,
+     "zuheizerAllowed": true,
+     "dleStufe": 48,
+     "netzVerlust": 0,
+     "vlKeller": 50,
+     "netzTemp": 50,
+     "vlhkZuHoch": false,
+     "vlhkMax": 50,
+     "vlKellerWW": 55,
+     "vlHeizFuehrt": false,
+     "P_WW": 31.401,
+     "P_WW_full": 31.401,
+     "Tziel": 60,
+     "pwtGraedigkeit": 5,
+     "dleAktiv": true,
+     "zuheizerKW": 0,
+     "dleLmin": 0,
+     "netzLmin": 10,
+     "mischTemp": 50,
+     "zielErreicht": false,
+     "entlastungKW": 0,
+     "zuheizerNeed": 0,
+     "zuheizerRestNetz": 0,
+     "zuheizerErschoepft": false,
+     "zuheizerWirkungslos": true,
+     "dleStufeZuNiedrig": true,
+     "heatOver": false
+    },
+    "anlage": {
+     "gz": 2.7,
+     "kRed": 0.7,
+     "tTot": 5,
+     "tWied": 30,
+     "tSpitz": 8,
+     "Qtheor": 99.62270000000001,
+     "Qentn": 631.3135,
+     "pufferVol": 575.7053301511536,
+     "QKzus": 11.443783333333332,
+     "kesselQ": 43,
+     "P_WW": 31.401,
+     "stationKW": 35,
+     "zapfLmin": 10,
+     "totalHeat": 32,
+     "zuheizerOn": true,
+     "zuheizerKW": 0,
+     "zuheizerMaxKW": 11,
+     "dleStufe": 48,
+     "netzTemp": 50,
+     "netzLmin": 10,
+     "dleLmin": 0,
+     "dleAktiv": true,
+     "dleStufeZuNiedrig": true,
+     "P_WW_full": 31.401,
+     "entlastungKW": 0,
+     "zapfTemp": 55,
+     "zuheizerNeed": 0,
+     "zuheizerRestNetz": 0,
+     "zuheizerErschoepft": false,
+     "zuheizerWirkungslos": true,
+     "mischTemp": 50,
+     "mischTempSek": null,
+     "zielErreicht": false,
+     "zuheizerLmin": 10,
+     "tvl": 50,
+     "vlKeller": 50,
+     "vlKellerWW": 55,
+     "vlHeizFuehrt": false,
+     "vlhk": 35,
+     "wwmode": "man",
+     "netzVerlust": 0,
+     "pwtGraedigkeit": 5,
+     "Tziel": 60,
+     "zentralMode": "gemeinsam",
+     "nStraenge": 1,
+     "weForZentrale": 8,
+     "four": false,
+     "wwPufferVol": 575.7053301511536,
+     "heizPufferVol": 0,
+     "heizPumpV": 0,
+     "wwPumpV": 0,
+     "heatLoad": 32,
+     "heizTueber": 10,
+     "heizDt": 10,
+     "expertActive": false,
+     "expertKW": 0,
+     "nachlade": 9.600000000000001,
+     "nachladeNorm": 9.600000000000001,
+     "pufferVolNorm": 575.7053301511536
+    },
+    "hRows": [
+     {
+      "weCum": 1,
+      "gz": 1,
+      "vWWsingle": 1.08,
+      "vWWtot": 1.08,
+      "vHeat": 0.15633549597436097,
+      "Vtot": 1.236335495974361,
+      "dim": "DN 20",
+      "raw": "DN 20",
+      "di": 22.3,
+      "dCalc": 20.910864029350318,
+      "v": 0.8792942437088559,
+      "Re": 23390.2282207498,
+      "lam": 0.02488297775723127,
+      "dp": 593.1149952014156
+     },
+     {
+      "weCum": 2,
+      "gz": 1.6,
+      "vWWsingle": 1.08,
+      "vWWtot": 1.7280000000000002,
+      "vHeat": 0.31267099194872194,
+      "Vtot": 2.0406709919487223,
+      "dim": "DN 25",
+      "raw": "DN 25",
+      "di": 28.5,
+      "dCalc": 26.865214005098387,
+      "v": 0.8885684500335297,
+      "Re": 30050.574949774487,
+      "lam": 0.02341457729573965,
+      "dp": 434.4147354339771
+     }
+    ],
+    "vRows": [
+     {
+      "floor": 1,
+      "weFloor": 4,
+      "weCum": 8,
+      "gz": 2.7,
+      "vWWsingle": 1.08,
+      "vWWtot": 2.9160000000000004,
+      "vHeat": 1.2506839677948878,
+      "Vtot": 4.166683967794889,
+      "dim": "DN 40",
+      "raw": "DN 40",
+      "di": 43.1,
+      "dCalc": 38.38831852924672,
+      "v": 0.7933112975828657,
+      "Re": 42939.9536121328,
+      "lam": 0.021537374651520294,
+      "dp": 279.6418740313387
+     },
+     {
+      "floor": 2,
+      "weFloor": 4,
+      "weCum": 4,
+      "gz": 1.9,
+      "vWWsingle": 1.08,
+      "vWWtot": 2.052,
+      "vHeat": 0.6253419838974439,
+      "Vtot": 2.6773419838974437,
+      "dim": "DN 40",
+      "raw": "DN 32",
+      "di": 37.2,
+      "dCalc": 30.772000660222844,
+      "v": 0.6842669850797454,
+      "Re": 34420.582393985285,
+      "lam": 0.02267257930678324,
+      "dp": 367.2431699049192
+     }
+    ],
+    "totalWE": 8,
+    "allWE": 8,
+    "govN": 2,
+    "singleStationV": 1.236335495974361,
+    "perStationDim": "DN 20",
+    "kpiPuffer": {
+     "liter": 750,
+     "text": "750 l",
+     "anzahl": 1,
+     "combo": [
+      750
+     ]
+    }
+   }
+  ],
+  "headline": {
+   "we": 8,
+   "Vtot": 4.166683967794889,
+   "dim": "DN 40",
+   "v": 0.7933112975828657,
+   "projektweit": false
+  },
+  "topo": {
+   "0": [
+    {
+     "num": 1,
+     "side": "R",
+     "load": 8,
+     "V": 4.166683967794889,
+     "dn": "DN 40",
+     "v": 0.7933112975828657
+    }
+   ],
+   "20": [
+    {
+     "num": 1,
+     "side": "R",
+     "load": 8,
+     "V": 4.166683967794889,
+     "dn": "DN 40",
+     "v": 0.7933112975828657
+    }
+   ],
+   "30": [
+    {
+     "num": 1,
+     "side": "R",
+     "load": 8,
+     "V": 4.166683967794889,
+     "dn": "DN 40",
+     "v": 0.7933112975828657
+    }
+   ],
+   "50": [
+    {
+     "num": 1,
+     "side": "L",
+     "load": 8,
+     "V": 4.166683967794889,
+     "dn": "DN 40",
+     "v": 0.7933112975828657
+    }
+   ],
+   "62": [
+    {
+     "num": 1,
+     "side": "L",
+     "load": 8,
+     "V": 4.166683967794889,
+     "dn": "DN 40",
+     "v": 0.7933112975828657
+    }
+   ],
+   "80": [
+    {
+     "num": 1,
+     "side": "L",
+     "load": 8,
+     "V": 4.166683967794889,
+     "dn": "DN 40",
+     "v": 0.7933112975828657
+    }
+   ],
+   "100": [
+    {
+     "num": 1,
+     "side": "L",
+     "load": 8,
+     "V": 4.166683967794889,
+     "dn": "DN 40",
+     "v": 0.7933112975828657
+    }
+   ]
+  },
+  "anlageTable": [
+   [
+    "Größe",
+    "Wert",
+    "",
+    "Herleitung"
+   ],
+   [
+    "WW-Leistung je Station",
+    "31,4",
+    "kW",
+    "aus Zapfmenge 10 l/min: Zapfmenge × 60/1000 × 1,163 × (55−10)"
+   ],
+   [
+    "⚠ DLE-Stufe zu niedrig",
+    "—",
+    "",
+    "Die gewählte DLE-Stufe (48 °C) liegt nicht über Zapftemperatur + 5 K PWT-Grädigkeit (60 °C) – es lässt sich nicht genug hochmischen. Höhere Stufe (53/60 °C) wählen."
+   ],
+   [
+    "Versorgungs-VL (Keller)",
+    "50",
+    "°C",
+    "Manuelle Eingabe: Versorgungs-VL 50 °C – kommt 1:1 an der Station an"
+   ],
+   [
+    "= Netztemperatur an Station",
+    "50",
+    "°C",
+    "was der Puffer liefert, kommt 1:1 an der Station an: 50 °C · der DLE hebt von hier auf 55 °C"
+   ],
+   [
+    "Gleichzeitigkeit (je Zentrale)",
+    "2,7",
+    "–",
+    "bei 8 Wohnungen"
+   ],
+   [
+    "Q theoretisch",
+    "99,6",
+    "kW",
+    "WW-Leistung × GZ + reduzierter Heizanteil"
+   ],
+   [
+    "entnommene Wärmemenge",
+    "631",
+    "kWh",
+    "Energie aus dem Puffer während der 8-min-Spitze"
+   ],
+   [
+    "→ Kessel-/FW-Leistung",
+    "43",
+    "kW",
+    "Zusatzleistung für Puffernachladung + Grund-Heizleistung"
+   ],
+   [
+    "→ Pufferspeicher-Volumen (berechnet)",
+    "576",
+    "l",
+    "Bereitschaftsvolumen inkl. Totzeit 5 min · Speicherwahl durch den Planer"
+   ]
+  ],
+  "dleTable": [
+   [
+    "35 °C",
+    "7,3 kW",
+    "10,0 kW",
+    "14,0 kW"
+   ],
+   [
+    "40 °C",
+    "4,5 kW",
+    "7,3 kW",
+    "11,2 kW"
+   ],
+   [
+    "45 °C",
+    "1,7 kW",
+    "4,5 kW",
+    "8,4 kW"
+   ],
+   [
+    "50 °C ◄ aktuell",
+    "—",
+    "1,7 kW",
+    "5,6 kW"
+   ]
+  ],
+  "gesamtPuffer": null
  }
 ]

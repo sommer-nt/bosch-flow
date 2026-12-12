@@ -17,12 +17,17 @@ CHROMIUM = "/opt/pw-browsers/chromium"
 
 JS = """
 (sc) => {
-  const set=(id,v)=>{const el=document.getElementById(id); if(el) el.value=v;};
+  const set=(id,v)=>{const el=document.getElementById(id); if(!el) return;
+    if((el.type||'').toLowerCase()==='checkbox') el.checked=(v==='1'); else el.value=v;};
   STRAENGE = JSON.parse(JSON.stringify(sc.straenge)); ACTIVE_STRANG = 0;
   set('floors', String(STRAENGE[0].floors)); set('split', STRAENGE[0].split);
   for(const [k,v] of Object.entries(sc.fields)) set(k,v);
   fillStationDropdowns();
   if('wwstage' in sc.fields) set('wwstage', sc.fields.wwstage);
+  // V56-Expertenmodus wie in der Oberfläche: ohne eigene kW-Eingabe folgt das Feld der Erzeugerleistung
+  if(typeof syncExpertKW==='function' && document.getElementById('expertMode') && document.getElementById('expertMode').checked){
+    expertUserEdited = !!sc.fields.expertKW; syncExpertKW();
+  }
   const results = STRAENGE.map(s=>compute(s));
   const head = projectHeadline(results[0]);
   render();
@@ -37,7 +42,10 @@ JS = """
     drawTopoT(all.results, cv, pos, 'fit'); topo[pos] = cv.__segInfo; cv.remove();
   }
   return {name:sc.name, results:results.map(strip), headline:head, topo,
-          anlageTable:rowsOf('#anlageBody'), dleTable:rowsOf('#dleHelpTbl tbody')};
+          anlageTable:rowsOf('#anlageBody'), dleTable:rowsOf('#dleHelpTbl tbody'),
+          gesamtPuffer:(() => { if(STRAENGE.length<2) return null; renderAllStraenge(); const k=[...document.querySelectorAll('.gesamtcard div')]
+              .find(d => /^Pufferspeicher \(/.test(d.textContent.trim()) && d.children.length===0);
+              return k && k.nextElementSibling ? k.nextElementSibling.textContent.trim() : null; })()};
 }
 """
 

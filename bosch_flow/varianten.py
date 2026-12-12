@@ -11,7 +11,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
 
-from .calc import (Inputs, compute_all, gesamt_anlage, puffer_produkt, seg, topologie, tvl_bounds)
+from .calc import (Inputs, compute_all, gesamt_anlage, seg, topologie, tvl_bounds)
+from .report import fmt
 from .data import MATNAME, STATIONS
 
 # Gewichte der Bewertung (kleiner = besser, aktuelle Planung = 1,0)
@@ -60,7 +61,7 @@ def kennzahlen(inp: Inputs, straenge: list, pos: float = 50) -> dict:
         "dnSumme": sum(_dn(s["dim"]) for s in abschnitte), "abschnitte": len(abschnitte),
         "vMax": max(s["v"] for s in abschnitte), "auslastung": max(s["v"] for s in abschnitte) / vmax,
         "dpMax": max(s["dp"] for s in abschnitte), "ueber": ueber, "zuSchnell": zu_schnell,
-        "kessel": G["kesselQ"], "puffer": G["pufferVol"], "pufferText": puffer_produkt(G["pufferVol"])["text"],
+        "kessel": G["kesselQ"], "puffer": G["pufferVol"], "pufferText": f"{fmt(G['pufferVol'])} l",
         "heizPuffer": heiz_puffer, "tvl": P["tvl"], "vmax": vmax, "getrennt": G["getrennt"],
     }
 

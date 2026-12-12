@@ -64,6 +64,8 @@
   [data-theme="dark"] .field input,[data-theme="dark"] .field select{background:#111820;color:var(--ink)}
   [data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(.8)}
   .tagpill{font-size:11px;color:var(--ink-soft);background:var(--panel);border:1px solid var(--line);padding:4px 10px;border-radius:20px}
+  .feedbackpill{font-size:12px;font-weight:600;color:var(--accent);background:var(--panel);border:1px solid var(--accent);padding:5px 13px;border-radius:20px;text-decoration:none;cursor:pointer;transition:.18s;white-space:nowrap}
+  .feedbackpill:hover{background:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(0,86,145,.2)}
   .grid{display:grid;grid-template-columns:340px 1fr;gap:22px;align-items:start}
   @media(max-width:980px){.grid{grid-template-columns:1fr}}
   .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;transition:box-shadow .2s ease}
@@ -351,6 +353,7 @@
     <div class="subtitle">Netz- &amp; Anlagenrechner für Wohnungsstationen</div>
     <button id="themeToggle" class="themebtn" onclick="toggleTheme()" title="Hell / Dunkel umschalten" aria-label="Farbschema umschalten"><span class="ic-sun">☀</span><span class="ic-moon">☾</span></button>
     <div class="devbadge">Entwickelt von <b>Daniel Sommer</b> · HC/SDE3-PSD</div>
+    <a class="feedbackpill" href="https://bosch.sharepoint.com/sites/msteams_9956431/Shared%20Documents/General/HIU-Tool-Browser/Bosch_Flow_Feedbackliste_Sommer.xlsx?web=1" target="_blank" rel="noopener" title="Feedback, Fehler oder Verbesserungswünsche in der SharePoint-Liste erfassen">💬 Feedback &amp; Bugs</a>
     <div class="tagpill">läuft offline im Browser</div>
   </div>
 </header>
@@ -464,6 +467,16 @@
         <div class="two">
           <label class="field"><span class="lab">Kesseltotzeit <span class="unit">min</span><span class="q tip" data-tip="Zeit, bis der Wärmeerzeuger nach Entnahme reagiert – abhängig vom Kessel-Eigenvolumen. Empfehlung (Bosch): Wandgeräte 2–3 min, bodenstehende Kessel 5–7 min. Längere Totzeit wird durch größeres Puffervolumen kompensiert.">?</span></span><input id="tTot" type="number" min="1" max="10" step="1" value="5"></label>
           <label class="field"><span class="lab">Wiederaufheizzeit <span class="unit">min</span><span class="q tip" data-tip="Zeit, um den Speicher nach einer Entnahme wieder aufzuheizen. Empfehlung (Bosch): 20–30 min, sollte 30 min nicht überschreiten. Bei Wärmepumpen ca. 45 min.">?</span></span><input id="tWied" type="number" min="10" max="60" step="1" value="30"></label>
+        </div>
+        <div class="two" id="expertRow">
+          <label class="field" style="justify-content:center">
+            <span class="lab" style="display:flex;align-items:center;gap:8px">
+              <input id="expertMode" type="checkbox" style="width:16px;height:16px;accent-color:var(--accent);cursor:pointer">
+              Expertenmodus
+              <span class="q tip" data-tip="Analog zur Excel-Auslegung: Statt der aus GLZ/WW-Spitze berechneten Grundlast-Nachladung wird die TATSÄCHLICHE Nachladeleistung des gewählten Erzeugers angesetzt. Liefert der Erzeuger während der Zapfspitze mehr nach (z. B. 68 kW statt der rechnerischen 55 kW), muss der Puffer weniger vorhalten → kleineres Puffervolumen. Nur das Trinkwasser-/Bereitschaftsvolumen ist betroffen.">?</span>
+            </span>
+          </label>
+          <label class="field" id="expertKWField" style="display:none"><span class="lab">Tatsächliche Nachladeleistung <span class="unit">kW</span><span class="q tip" data-tip="Voreingestellt auf die berechnete Erzeugerleistung (folgt ihr automatisch). Hier die TATSÄCHLICH verfügbare Nachladeleistung des gewählten Erzeugers eintragen (z. B. die Nennleistung des Kessels/der Fernwärme-Übergabe). Höher als der rechnerische Grundlast-Anteil → kleinerer Puffer. Kleiner als die Grundlast = keine Reduzierung.">?</span></span><input id="expertKW" type="number" min="0" step="1"></label>
         </div>
         <div class="two" id="heizPufBox" style="display:none">
           <label class="field"><span class="lab">Puffer-Mindestlaufzeit <span class="unit">min</span><span class="q tip" data-tip="Nur 4-Leiter: Mindestlaufzeit des Erzeugers für den Heizungs-Pufferspeicher (Taktschutz nach VDI 4645). Verhindert häufiges Takten. State of the Art für Wärmepumpen: 10 min (Bereich 10–20 min). WW hat Vorrang – dies betrifft rein die Heizung.">?</span></span><input id="heizTueber" type="number" min="5" max="30" step="1" value="10"></label>
@@ -758,6 +771,12 @@ function compute(strangOverride){
   // Was der Puffer/das Netz im Keller liefert, kommt 1:1 an der Wohnungsstation an –
   // für 2-Leiter UND 4-Leiter. Damit gilt überall: Netztemperatur = Versorgungs-VL.
   const NETZ_VERLUST = 0;  // kein pauschaler Netz-/Verteilverlust mehr (Station = Keller-VL)
+  // V56 (Stephan, 03.12.2026): Grädigkeit über den Platten-Wärmetauscher (PWT) der Station.
+  // Primär → Sekundär gehen ~5 K verloren. Betrifft AUSSCHLIESSLICH die DLE-Logik:
+  // der DLE muss die Primärtemperatur auf Zapftemp + 5 K heben, damit sekundär die
+  // Zapftemperatur ankommt. Die angezeigte Netztemperatur (= Versorgungs-VL) bleibt
+  // davon unberührt (Matthias-Vorgabe aus V53 gilt weiter).
+  const PWT_GRAEDIGKEIT = 5;
   const DLE_RESERVE  = 0.15; // 15 % Leistungsreserve beim DLE (nicht am Anschlag fahren)
   const zuheizerAllowed = st.zuheizerFaehig===true && P.system==='2';
   const zuheizerOn = zuheizerAllowed && val('zuheizer')==='on';
@@ -799,21 +818,29 @@ function compute(strangOverride){
   // Volle WW-Leistung (immer aus dem Netz gedeckt – der DLE entlastet die Auslegung nicht)
   P.P_WW      = P.zapfLmin*60/1000*1.163*(P.zapfTemp-KW_KALT);
   P.P_WW_full = P.P_WW;
+  // Primärseitige Zieltemperatur = Zapftemperatur + PWT-Grädigkeit. Der DLE muss die
+  // Primärseite auf diesen Wert heben, damit nach ~5 K Verlust über den PWT sekundär
+  // die Zapftemperatur ankommt (V56, Stephan). netzTemp/Puffer/Anzeige bleiben unberührt.
+  P.Tziel = P.zapfTemp + PWT_GRAEDIGKEIT;
+  P.pwtGraedigkeit = PWT_GRAEDIGKEIT;
   if(zuheizerOn){
     const Vges = P.zapfLmin;                    // gewünschter Zapf-Gesamtstrom [l/min]
-    if(P.netzTemp >= P.zapfTemp - 0.1){
-      // Netz allein reicht -> DLE liefert 0 kW (nur bei niedriger Netztemperatur nötig)
+    if(P.netzTemp >= P.Tziel - 0.1){
+      // Netz allein reicht (inkl. PWT-Verlust) -> DLE liefert 0 kW
       P.dleAktiv = false; P.zuheizerKW = 0; P.dleLmin = 0; P.netzLmin = Vges;
       P.mischTemp = P.zapfTemp; P.zielErreicht = true; P.entlastungKW = 0;
       P.zuheizerNeed = 0; P.zuheizerRestNetz = 0; P.zuheizerErschoepft = false;
-      P.zuheizerWirkungslos = true;   // an, aber ohne Wirkung (Netz reicht bereits)
-    } else if(dleStufe <= P.zapfTemp + 0.1){
-      // DLE-Stufe zu niedrig, um auf Zapftemp zu mischen -> Stufe höher wählen
+      P.zuheizerWirkungslos = true;   // an, aber ohne Wirkung (Netz reicht bereits inkl. PWT)
+    } else if(dleStufe <= P.netzTemp + 0.1){
+      // Stufe nicht über der Netztemperatur -> der DLE kann physikalisch nicht heizen.
       P.dleAktiv = true; P.zuheizerKW = 0; P.dleLmin = 0; P.netzLmin = Vges;
       P.mischTemp = P.netzTemp; P.zielErreicht = false; P.entlastungKW = 0;
       P.zuheizerNeed = 0; P.zuheizerRestNetz = 0; P.zuheizerErschoepft = false;
       P.zuheizerWirkungslos = true; P.dleStufeZuNiedrig = true;
     } else {
+      // Der DLE hebt seinen Teilstrom (max. 8 l/min) IMMER auf die Stufe – auch wenn die
+      // resultierende Mischung das Primärziel (Zapftemp + PWT) nicht ganz erreicht. Die
+      // dann nicht ganz erreichte Zapftemperatur wird über zielErreicht ausgewiesen.
       // ===== Reale Bosch-DLE-Physik (Bild 17) =====
       // Über den DLE laufen IMMER die ersten 8 l/min (feste Gerätekonstante:
       // Druckverlust DLE = Druckverlust Bypass bei 8 l/min). Erst darüber geht
@@ -836,7 +863,10 @@ function compute(strangOverride){
       P.zuheizerErschoepft = pDLEneed > zuheizerKW + 0.05;
       P.dleLmin  = dleLmin;
       P.netzLmin = bypassLmin;
-      P.zielErreicht = P.mischTemp >= P.zapfTemp - 0.5;
+      // Ziel ist die PRIMÄRE Mischtemperatur Zapftemp + PWT-Grädigkeit (sekundär kommt dann
+      // die Zapftemperatur an). mischTempSek = was nach dem PWT sekundär ankommt (für Anzeige).
+      P.mischTempSek = Math.max(P.netzTemp, P.mischTemp - PWT_GRAEDIGKEIT);
+      P.zielErreicht = P.mischTemp >= P.Tziel - 0.5;
       P.zuheizerRestNetz = 0;         // Netz liefert ohnehin die volle Auslegungsleistung
       P.entlastungKW = 0;             // DLE entlastet die zentrale Auslegung NICHT
       P.zuheizerWirkungslos = false;
@@ -889,9 +919,20 @@ function compute(strangOverride){
   const kRed=0.7, tTot=Math.max(1,+val('tTot')||5), tWied=Math.max(10,+val('tWied')||30), tSpitz=+val('tsp')||8;
   const Qtheor=P.P_WW*gz + P.qhk*Math.max(weForZentrale-gz,0)*kRed;
   const Qentn=(Qtheor*tTot)+(tSpitz-tTot)*(20*gz-(1-kRed)*P.qhk*weForZentrale);
-  const pufferVol=(((Qtheor*tTot)+(tSpitz-tTot)*(P.P_WW*gz-(1-kRed)*P.qhk*weForZentrale))/(4.19*20*1000)*60000)/0.9;
+  // Nachladeleistung während der WW-Spitze (kW), die den Puffer entlastet.
+  // Normal: die rechnerische Grundlast-Nachlieferung (1−kRed)·qhk·WE.
+  // Expertenmodus (Michael/Team, analog Excel): stattdessen die TATSÄCHLICHE Nachlade-
+  // leistung des gewählten Erzeugers. Mehr Nachladung während der Spitze → kleinerer Puffer.
+  const nachladeNorm = (1-kRed)*P.qhk*weForZentrale;
+  const expertOn = !!(document.getElementById('expertMode')&&document.getElementById('expertMode').checked);
+  const expertKW = Math.max(0,+val('expertKW')||0);
+  // Die Expertenleistung wird nur wirksam, wenn sie über der rechnerischen Grundlast liegt,
+  // und wird auf die WW-Spitzenleistung gedeckelt (mehr als die Spitze zu liefern bringt nichts).
+  const nachlade = (expertOn && expertKW>nachladeNorm) ? Math.min(expertKW, P.P_WW*gz) : nachladeNorm;
+  const pufferVol=(((Qtheor*tTot)+(tSpitz-tTot)*(P.P_WW*gz-nachlade))/(4.19*20*1000)*60000)/0.9;
   const QKzus=Math.max((Qentn/tWied)-(1-kRed)*P.qhk*weForZentrale,0);
   const kesselQ=Math.round(QKzus+weForZentrale*P.qhk);
+  const expertActive = expertOn && expertKW>nachladeNorm;
   // ===== 4-Leiter: getrennte Kreise (Heizung / Trinkwasser) =====
   // Trinkwasser-Kreis: deckt die WW-Zapfspitzen -> bisheriger Puffer (P_WW, GLZ, Totzeit)
   // Heizungs-Kreis: reiner Bereitschafts-/Heizungspuffer nach Heizleistung
@@ -914,9 +955,10 @@ function compute(strangOverride){
   const wwPumpV   = four ? (P.P_WW*gz)/(1.163*Math.max(5,P.tvl-25)) : 0; // TWW-Netzpumpe (Spitzenlast)
   const anlage={gz,kRed,tTot,tWied,tSpitz,Qtheor,Qentn,pufferVol:Math.max(0,pufferVol),QKzus,kesselQ,
                 P_WW:P.P_WW,stationKW:P.stationKW,zapfLmin:P.zapfLmin,totalHeat:weForZentrale*P.qhk,
-                zuheizerOn:P.zuheizerOn,zuheizerKW:P.zuheizerKW,zuheizerMaxKW:P.zuheizerMaxKW,dleStufe:P.dleStufe,netzTemp:P.netzTemp,netzLmin:P.netzLmin,dleLmin:P.dleLmin,dleAktiv:P.dleAktiv,dleStufeZuNiedrig:P.dleStufeZuNiedrig,P_WW_full:P.P_WW_full,entlastungKW:P.entlastungKW,zapfTemp:P.zapfTemp,zuheizerNeed:P.zuheizerNeed,zuheizerRestNetz:P.zuheizerRestNetz,zuheizerErschoepft:P.zuheizerErschoepft,zuheizerWirkungslos:P.zuheizerWirkungslos,mischTemp:P.mischTemp,zielErreicht:P.zielErreicht,zuheizerLmin:P.zapfLmin,tvl:P.tvl,vlKeller:P.vlKeller,vlKellerWW:P.vlKellerWW,vlHeizFuehrt:P.vlHeizFuehrt,vlhk:P.vlhk,wwmode:wwMode,netzVerlust:P.netzVerlust,
+                zuheizerOn:P.zuheizerOn,zuheizerKW:P.zuheizerKW,zuheizerMaxKW:P.zuheizerMaxKW,dleStufe:P.dleStufe,netzTemp:P.netzTemp,netzLmin:P.netzLmin,dleLmin:P.dleLmin,dleAktiv:P.dleAktiv,dleStufeZuNiedrig:P.dleStufeZuNiedrig,P_WW_full:P.P_WW_full,entlastungKW:P.entlastungKW,zapfTemp:P.zapfTemp,zuheizerNeed:P.zuheizerNeed,zuheizerRestNetz:P.zuheizerRestNetz,zuheizerErschoepft:P.zuheizerErschoepft,zuheizerWirkungslos:P.zuheizerWirkungslos,mischTemp:P.mischTemp,mischTempSek:P.mischTempSek,zielErreicht:P.zielErreicht,zuheizerLmin:P.zapfLmin,tvl:P.tvl,vlKeller:P.vlKeller,vlKellerWW:P.vlKellerWW,vlHeizFuehrt:P.vlHeizFuehrt,vlhk:P.vlhk,wwmode:wwMode,netzVerlust:P.netzVerlust,pwtGraedigkeit:P.pwtGraedigkeit,Tziel:P.Tziel,
                 zentralMode,nStraenge,weForZentrale,
-                four,wwPufferVol,heizPufferVol,heizPumpV,wwPumpV,heatLoad,heizTueber,heizDt};
+                four,wwPufferVol,heizPufferVol,heizPumpV,wwPumpV,heatLoad,heizTueber,heizDt,
+                expertActive,expertKW,nachlade,nachladeNorm,pufferVolNorm:(((Qtheor*tTot)+(tSpitz-tTot)*(P.P_WW*gz-nachladeNorm))/(4.19*20*1000)*60000)/0.9};
   return {P,floors,split,sides,cfg,floorWE,maxLeft,maxRight,perFloorRows,govN,hRows,vRows,totalWE,anlage,st,stage,
           nStraenge,activeStrang:ACTIVE_STRANG,allWE:allStraengeWE(),singleStationV,perStationDim};
 }
@@ -970,6 +1012,7 @@ function fillStationDropdowns(){
 
 function render(){
   fillStationDropdowns();
+  if(typeof syncExpertKW==='function') syncExpertKW();   // Experten-Feld an Erzeugerleistung koppeln (Autofolge)
   const R=compute(), P=R.P, A=R.anlage;
   const foot=R.vRows[0]; // Strangfuß = unterste Etage, trägt alle Wohnungen (größter Volumenstrom)
 
@@ -994,7 +1037,7 @@ function render(){
     kpi('Spitzen-Volumenstrom'+kpiScope,fmt(HL.Vtot,2),'m³/h')+
     kpi('Strangfuß'+(HL.projektweit?' gesamt':' unten'),HL.dim,'')+
     kpi('Kessel-/FW-Leistung',fmt(A.kesselQ,0),'kW')+
-    kpi('Pufferspeicher',pufferProdukt(A.pufferVol).text,'',pufferProdukt(A.pufferVol).liter>0?('berechnet '+fmt(A.pufferVol,0)+' l → Auswahl'):'');
+    kpi('Pufferspeicher (berechnet)',fmt(A.pufferVol,0),'l',A.expertActive?('Expertenmodus · '+fmt(A.expertKW,0)+' kW Nachladung · statt '+fmt(A.pufferVolNorm,0)+' l'):'Speicherwahl durch den Planer');
 
   drawSchema(R); drawPlant(R); renderFloorList(R); renderStrangTabs();
   const strangInfo = R.nStraenge>1
@@ -1227,11 +1270,14 @@ function drawSchema(R, canvasEl, opts){
         }
       }
     };
-    // beidseitig: links (+ optional rechts). einseitig: nur links (dir=-1),
-    // damit der Stationsblock in der reservierten leftW-Breite liegt und cx rechts davon sitzt.
+    // beidseitig: L-Daten nach LINKS (dir=-1), R-Daten nach RECHTS (dir=+1).
+    // V56 (T. Wohlhaupter, 03.12.2026): zuvor waren die Seiten vertauscht –
+    // die L-Eingabe wurde rechts und die R-Eingabe links gezeichnet.
+    // Einseitig: nur links (dir=-1), damit der Stationsblock in der reservierten
+    // leftW-Breite liegt und cx rechts davon sitzt.
     if(sides===2){
-      drawSide(+1, pf.l);
-      drawSide(-1, pf.r);
+      drawSide(-1, pf.l);
+      drawSide(+1, pf.r);
     }else{
       drawSide(-1, pf.l);
     }
@@ -1374,7 +1420,7 @@ function drawPlant(R){
     });
     lbl(X_PUF, midY+iconBox/2+22, 'Bereitschaftspuffer', INK, 12, true);
     lbl(X_PUF, midY+iconBox/2+40, fmt(A.pufferVol,0)+' l', NAVY, 15, true);
-    lbl(X_PUF, midY+iconBox/2+56, 'nächste Normgröße', SOFT, 9);
+    lbl(X_PUF, midY+iconBox/2+56, A.expertActive?('Expertenmodus · '+fmt(A.expertKW,0)+' kW'):'berechnet', SOFT, 9);
     // Temperatur, mit der der Puffer das Netz speist = VL im Keller (kommt 1:1 an der Station an)
     (function(){
       const t = Math.round(A.vlKeller!=null ? A.vlKeller : (A.netzTemp!=null?A.netzTemp:50));
@@ -1809,7 +1855,11 @@ function renderAllStraenge(){
     gz = P.glz==='tud'?gzTUD(gtot):gzDIN(gtot);
     const Qtheor=P.P_WW*gz+P.qhk*Math.max(gtot-gz,0)*kRed;
     const Qentn=(Qtheor*tTot)+(tSpitz-tTot)*(20*gz-(1-kRed)*P.qhk*gtot);
-    pufferVol=Math.max(0,(((Qtheor*tTot)+(tSpitz-tTot)*(P.P_WW*gz-(1-kRed)*P.qhk*gtot))/(4.19*20*1000)*60000)/0.9);
+    const nachladeNormG=(1-kRed)*P.qhk*gtot;
+    const expOnG=document.getElementById('expertMode')&&document.getElementById('expertMode').checked;
+    const expKWG=Math.max(0,+val('expertKW')||0);
+    const nachladeG=(expOnG&&expKWG>nachladeNormG)?Math.min(expKWG,P.P_WW*gz):nachladeNormG;
+    pufferVol=Math.max(0,(((Qtheor*tTot)+(tSpitz-tTot)*(P.P_WW*gz-nachladeG))/(4.19*20*1000)*60000)/0.9);
     kesselQ=Math.round(Math.max((Qentn/tWied)-(1-kRed)*P.qhk*gtot,0)+gtot*P.qhk);
   }
   const g=document.createElement('div'); g.className='gesamtcard gesamt-start';
@@ -1855,7 +1905,7 @@ function renderAllStraenge(){
   vt+=`<div style="margin-top:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
     <div><div style="color:var(--ink-soft);font-size:11px">Wohnungen gesamt</div><div style="font-size:20px;font-weight:800;color:var(--accent)">${gtot}</div></div>
     <div><div style="color:var(--ink-soft);font-size:11px">Kessel-/FW-Leistung ${getrennt?'(Σ getrennte Anlagen)':'(gesamt)'}</div><div style="font-size:20px;font-weight:800;color:var(--accent)">${fmt(kesselQ,0)} kW</div></div>
-    <div><div style="color:var(--ink-soft);font-size:11px">Pufferspeicher ${getrennt?'(Σ getrennte Anlagen)':'(gesamt)'}</div><div style="font-size:20px;font-weight:800;color:var(--accent)">${fmt(pufferVol,0)} l</div></div>
+    <div><div style="color:var(--ink-soft);font-size:11px">Pufferspeicher ${getrennt?'(Σ getrennt, berechnet)':'(gesamt, berechnet)'}</div><div style="font-size:20px;font-weight:800;color:var(--accent)">${fmt(pufferVol,0)} l</div></div>
   </div>`;
   vt+= getrennt
     ? `<div class="note" style="margin-top:10px"><b>Getrennte Ausführung:</b> Jeder Strang ist eine <b>eigene Anlage</b> mit eigenem Kessel und Puffer. Die Gesamtwerte sind die <b>Summe der ${all.nStraenge} Einzelanlagen</b> (je Strang siehe Tabellen oben) – NICHT eine gemeinsame Zentrale über ${gtot} Wohnungen. Deshalb liegt die Summe höher als bei gemeinsamer Ausführung (ungünstigere Gleichzeitigkeit kleiner Einzelanlagen).</div>`
@@ -2396,16 +2446,17 @@ function renderAnlage(R){
     if(A.zuheizerWirkungslos && !A.dleStufeZuNiedrig){
       // Netztemperatur reicht bereits -> DLE nicht nötig
       rows.splice(1,0,
-        ['DLE nicht erforderlich','—','','Die Netztemperatur ('+fmt(A.netzTemp,0)+' °C) erreicht bereits die Zapftemperatur ('+A.zapfTemp+' °C). Der Booster wird erst bei niedrigerer Netztemperatur aktiv.']
+        ['DLE nicht erforderlich','—','','Die Netztemperatur ('+fmt(A.netzTemp,0)+' °C) liegt bereits ≥ Zapftemperatur + '+fmt(A.pwtGraedigkeit,0)+' K PWT-Grädigkeit ('+fmt(A.Tziel,0)+' °C) – sekundär kommt die Zapftemperatur ('+A.zapfTemp+' °C) an. Der Booster wird erst bei niedrigerer Netztemperatur aktiv.']
       );
     }else if(A.dleStufeZuNiedrig){
       rows.splice(1,0,
-        ['⚠ DLE-Stufe zu niedrig','—','','Die gewählte DLE-Stufe ('+A.dleStufe+' °C) liegt nicht über der Zapftemperatur ('+A.zapfTemp+' °C) – es lässt sich nichts hochmischen. Höhere Stufe (53/60 °C) wählen.']
+        ['⚠ DLE-Stufe zu niedrig','—','','Die gewählte DLE-Stufe ('+A.dleStufe+' °C) liegt nicht über Zapftemperatur + '+fmt(A.pwtGraedigkeit,0)+' K PWT-Grädigkeit ('+fmt(A.Tziel,0)+' °C) – es lässt sich nicht genug hochmischen. Höhere Stufe (53/60 °C) wählen.']
       );
     }else{
       rows.splice(1,0,
         ['Netztemperatur an Station',fmt(A.netzTemp,0),'°C','eingestellte Versorgungstemperatur · VL am Erzeuger im Keller = '+fmt(A.vlKeller,0)+' °C (kommt 1:1 an der Station an)'],
-        ['Mischung DLE / Bypass',fmt(A.dleLmin,1)+' / '+fmt(A.netzLmin,1),'l/min','erste '+fmt(A.dleLmin,1)+' l/min über DLE auf '+A.dleStufe+' °C, '+fmt(A.netzLmin,1)+' l/min über Bypass mit '+fmt(A.netzTemp,0)+' °C → Mischung '+fmt(A.mischTemp,0)+' °C'],
+        ['DLE-Ziel primär (inkl. PWT)',fmt(A.Tziel,0),'°C','Zapftemperatur '+A.zapfTemp+' °C + '+fmt(A.pwtGraedigkeit,0)+' K Grädigkeit über den Plattenwärmetauscher – sekundär kommt die Zapftemperatur an'],
+        ['Mischung DLE / Bypass',fmt(A.dleLmin,1)+' / '+fmt(A.netzLmin,1),'l/min','erste '+fmt(A.dleLmin,1)+' l/min über DLE auf '+A.dleStufe+' °C, '+fmt(A.netzLmin,1)+' l/min über Bypass mit '+fmt(A.netzTemp,0)+' °C → Mischung '+fmt(A.mischTemp,0)+' °C (primär)'],
         ['DLE-Leistung (Boost)',fmt(A.zuheizerKW,1)+' / '+fmt(A.zuheizerMaxKW,0),'kW',
           (A.zuheizerErschoepft
             ? '⚠ '+fmt(A.zuheizerMaxKW,0)+'-kW-Klasse ausgeschöpft – Mischtemperatur wird nicht ganz erreicht. Größere Klasse (13 kW) oder kleinere Stufe prüfen.'
@@ -2417,20 +2468,15 @@ function renderAnlage(R){
       );
     }
   }
+  const expHint = A.expertActive ? (' · Expertenmodus: '+fmt(A.expertKW,0)+' kW Nachladung (statt '+fmt(A.nachladeNorm,0)+' kW Grundlast) → '+fmt(A.pufferVolNorm,0)+' l ohne Expertenmodus') : '';
   if(A.four){
     // 4-Leiter: getrennte Kreise
-    rows.push(['→ Puffer Trinkwasser',fmt(A.wwPufferVol,0),'l','deckt die Warmwasser-Zapfspitzen (GLZ, Totzeit '+A.tTot+' min)']);
-    { const pp=pufferProdukt(A.wwPufferVol);
-      rows.push(['→ Auswahl Puffer Trinkwasser (Bosch)',pp.text,'',(pp.anzahl>1?'Kombination '+pp.liter+' l · ':'nächste lieferbare Baugröße · ')+'aufgerundet aus '+fmt(A.wwPufferVol,0)+' l']); }
-    rows.push(['→ Puffer Heizung',fmt(A.heizPufferVol,0),'l','Taktschutz (VDI 4645): Heizleistung × '+A.heizTueber+' min Mindestlaufzeit / (1,163 × '+A.heizDt+' K)']);
-    { const pp=pufferProdukt(A.heizPufferVol);
-      rows.push(['→ Auswahl Puffer Heizung (Bosch)',pp.text,'',(pp.anzahl>1?'Kombination '+pp.liter+' l · ':'nächste lieferbare Baugröße · ')+'aufgerundet aus '+fmt(A.heizPufferVol,0)+' l']); }
+    rows.push(['→ Puffer Trinkwasser (berechnet)',fmt(A.wwPufferVol,0),'l','deckt die Warmwasser-Zapfspitzen (GLZ, Totzeit '+A.tTot+' min) · Speicherwahl durch den Planer'+expHint]);
+    rows.push(['→ Puffer Heizung (berechnet)',fmt(A.heizPufferVol,0),'l','Taktschutz (VDI 4645): Heizleistung × '+A.heizTueber+' min Mindestlaufzeit / (1,163 × '+A.heizDt+' K) · Speicherwahl durch den Planer']);
     rows.push(['Netzpumpe Trinkwasser',fmt(A.wwPumpV,1),'m³/h','Volumenstrom TWW-Kreis bei Spitzenlast']);
     rows.push(['Netzpumpe Heizung',fmt(A.heizPumpV,1),'m³/h','Volumenstrom Heizkreis bei Auslegungslast']);
   }else{
-    rows.push(['→ Pufferspeicher-Volumen',fmt(A.pufferVol,0),'l','Bereitschaftsvolumen inkl. Totzeit '+A.tTot+' min']);
-    { const pp=pufferProdukt(A.pufferVol);
-      rows.push(['→ Auswahl Pufferspeicher (Bosch)',pp.text,'',(pp.anzahl>1?'Kombination '+pp.liter+' l (min. Überschuss) · ':'nächste lieferbare Baugröße · ')+'aufgerundet aus '+fmt(A.pufferVol,0)+' l (Reihe 500/750/1000/1500)']); }
+    rows.push(['→ Pufferspeicher-Volumen (berechnet)',fmt(A.pufferVol,0),'l','Bereitschaftsvolumen inkl. Totzeit '+A.tTot+' min · Speicherwahl durch den Planer'+expHint]);
   }
   document.getElementById('anlageBody').innerHTML=
     `<tr><th class="name" style="text-align:left">Größe</th><th style="text-align:right">Wert</th><th></th><th class="name" style="text-align:left">Herleitung</th></tr>`+
@@ -2440,10 +2486,10 @@ function renderAnlage(R){
     : `Kessel richtet sich nach der HEIZUNG; Warmwasserspitzen deckt der Puffer. Kennwerte: Reduktionsfaktor ${A.kRed}, Totzeit ${A.tTot} min, Wiederaufheizzeit ${A.tWied} min. „entnommene Wärmemenge" in <b>kWh</b>. Rechenweg 1:1 aus dem Bosch-HIU-Tool.`)
     + (A.zuheizerOn
       ? (A.dleStufeZuNiedrig
-          ? ` <br><b>⚠ DLE-Stufe zu niedrig:</b> Die gewählte Stufe (${A.dleStufe} °C) liegt nicht über der Zapftemperatur (${A.zapfTemp} °C). Der Booster kann nichts hochmischen – wähle eine höhere Stufe (53 oder 60 °C).`
+          ? ` <br><b>⚠ DLE-Stufe zu niedrig:</b> Die gewählte Stufe (${A.dleStufe} °C) liegt nicht über Zapftemperatur + ${fmt(A.pwtGraedigkeit,0)} K PWT-Grädigkeit (${fmt(A.Tziel,0)} °C). Der Booster kann nicht genug hochmischen – wähle eine höhere Stufe (53 oder 60 °C).`
           : (A.zuheizerWirkungslos
-            ? ` <br><b>DLE nicht erforderlich:</b> Die Netztemperatur an der Station (${fmt(A.netzTemp,0)} °C) erreicht bereits die Zapftemperatur (${A.zapfTemp} °C). Der elektrische Booster wird erst nötig, wenn die Netztemperatur darunter liegt.`
-            : ` <br><b>DLE-Booster (Flow 7000 HPS):</b> Das Netz liefert ${fmt(A.netzTemp,0)} °C an die Station. Der Durchlauferhitzer erwärmt die ersten ${fmt(A.dleLmin,1)} l/min auf Stufe ${A.dleStufe} °C; ${A.netzLmin>0.05?`die restlichen ${fmt(A.netzLmin,1)} l/min laufen über den Bypass (${fmt(A.netzTemp,0)} °C)`:`bei ≤ 8 l/min läuft die ganze Menge über den DLE`}. Ergebnis: Mischtemperatur ${fmt(A.mischTemp,0)} °C. Er liefert ${fmt(A.zuheizerKW,1)} kW von ${fmt(A.zuheizerMaxKW,0)} kW.${A.zuheizerErschoepft?' <b>Klasse ausgeschöpft</b> – Mischtemperatur wird nicht ganz erreicht.':''} <b>Der DLE ist ein lokaler Spitzen-Booster und entlastet die zentrale Auslegung (Kessel/Puffer) nicht</b> – der Erzeuger wird auf die volle Netzleistung ausgelegt.`))
+            ? ` <br><b>DLE nicht erforderlich:</b> Die Netztemperatur an der Station (${fmt(A.netzTemp,0)} °C) liegt bereits ≥ Zapftemperatur ${A.zapfTemp} °C + ${fmt(A.pwtGraedigkeit,0)} K PWT-Grädigkeit (${fmt(A.Tziel,0)} °C) – sekundär kommt die Zapftemperatur an. Der Booster wird erst bei niedrigerer Netztemperatur nötig.`
+            : ` <br><b>DLE-Booster (Flow 7000 HPS):</b> Das Netz liefert ${fmt(A.netzTemp,0)} °C an die Station. Wegen ~${fmt(A.pwtGraedigkeit,0)} K Grädigkeit über den Plattenwärmetauscher muss der DLE primär auf ${fmt(A.Tziel,0)} °C heben (Zapftemp ${A.zapfTemp} °C + ${fmt(A.pwtGraedigkeit,0)} K). Er erwärmt die ersten ${fmt(A.dleLmin,1)} l/min auf Stufe ${A.dleStufe} °C; ${A.netzLmin>0.05?`die restlichen ${fmt(A.netzLmin,1)} l/min laufen über den Bypass (${fmt(A.netzTemp,0)} °C)`:`bei ≤ 8 l/min läuft die ganze Menge über den DLE`}. Ergebnis: Mischtemperatur ${fmt(A.mischTemp,0)} °C primär (${fmt(A.mischTempSek!=null?A.mischTempSek:A.zapfTemp,0)} °C sekundär). Er liefert ${fmt(A.zuheizerKW,1)} kW von ${fmt(A.zuheizerMaxKW,0)} kW.${A.zuheizerErschoepft?' <b>Klasse ausgeschöpft</b> – Mischtemperatur wird nicht ganz erreicht.':''} <b>Der DLE ist ein lokaler Spitzen-Booster und entlastet die zentrale Auslegung (Kessel/Puffer) nicht</b> – der Erzeuger wird auf die volle Netzleistung ausgelegt.`))
       : '');
 }
 
@@ -2515,6 +2561,8 @@ function renderDleHelp(R){
   if(!A.zuheizerOn){ card.style.display='none'; return; }
   card.style.display='';
   const c=1.163, Vges=A.zapfLmin, Tn=A.netzTemp, Tz=A.zapfTemp, maxKW=A.zuheizerMaxKW;
+  const PWT = (A.pwtGraedigkeit!=null?A.pwtGraedigkeit:5);   // PWT-Grädigkeit (K)
+  const Tziel = Tz + PWT;   // primärseitige Zieltemperatur (V56, Stephan)
   const stufen=[48,53,60];
   // Auslegungshilfe wie Bosch Tab. 7: Zeilen = mögliche Netztemperaturen (aus dem Erzeuger),
   // Spalten = DLE-Stufen. Zelle = benötigte elektrische Leistung, um die aktuelle Zapfmenge
@@ -2537,30 +2585,39 @@ function renderDleHelp(R){
   // Die DLE-Stufe ist nur die OBERGRENZE, auf die der Booster seinen Teilstrom (max. 8 l/min)
   // heben kann. Sie entscheidet, OB die Zapftemperatur überhaupt erreichbar ist – eine höhere
   // Stufe erlaubt dasselbe Ziel mit kleinerem Teilstrom, erhöht die nötige Leistung aber nicht.
+  // V56 (korrigiert nach Tim/Michael): Der DLE hebt seinen Teilstrom (max. 8 l/min) IMMER auf
+  // die jeweilige Stufe – das ergibt für JEDE Stufe über der Netztemperatur eine konkrete
+  // elektrische Leistung. Diese wird angezeigt. Ob die anschließende MISCHUNG (DLE-Teilstrom
+  // + Bypass) das primäre Ziel (Zapftemp + PWT-Grädigkeit) erreicht, ist eine Zusatzinfo
+  // (Farbe/Status), aber NIE ein Grund, die Zelle leer zu lassen.
   const cellFor=(Tnet,Td)=>{
-    if(Tnet>=Tz-0.1) return {txt:'nicht nötig', state:'none'};
-    if(Td<=Tnet+0.1) return {txt:'—', state:'none'};   // Stufe nicht über Netztemp -> kein Boost möglich
+    // Netz reicht bereits (inkl. PWT) -> kein DLE nötig.
+    if(Tnet>=Tziel-0.1) return {txt:'nicht nötig', state:'none'};
+    // Stufe nicht über der Netztemperatur -> der DLE kann physikalisch nicht heizen.
+    if(Td<=Tnet+0.1) return {txt:'—', state:'none'};
     const DLE_MAX_LMIN=8;
-    const dleLmin=Math.min(Vges, DLE_MAX_LMIN);          // Teilstrom durch den DLE
+    const dleLmin=Math.min(Vges, DLE_MAX_LMIN);          // Teilstrom durch den DLE (max. 8 l/min)
     const bypassLmin=Math.max(0, Vges-DLE_MAX_LMIN);     // Rest über Bypass (bleibt Netztemp)
-    // Höchste erreichbare Mischtemperatur, wenn der DLE-Teilstrom voll auf die Stufe geht:
-    const mischMax = (dleLmin*Td + bypassLmin*Tnet)/Vges;
-    if(mischMax < Tz-0.05){
-      // Selbst bei voller Stufe reicht der 8-l/min-Teilstrom nicht, um auf Zapftemp zu mischen.
-      const pAtStufe = dleLmin*60/1000*c*(Td-Tnet);
-      return {txt:'Stufe zu niedrig', state:'over', warn:true, kw:pAtStufe};
-    }
-    // Nötige DLE-Leistung, um GENAU die Zapftemperatur zu erreichen (stufenunabhängig):
-    const need = Vges*60/1000*c*(Tz-Tnet);
-    return {txt:fmt(need,1)+' kW', state: need<=maxKW+0.05 ? 'ok' : 'over', kw:need};
+    // Elektrische Leistung, um den DLE-Teilstrom von Netztemp auf die Stufe zu heben:
+    const pStufe = dleLmin*60/1000*c*(Td-Tnet);
+    // Resultierende Mischtemperatur (primär) und ob sie das Ziel erreicht:
+    const misch = (dleLmin*Td + bypassLmin*Tnet)/Vges;
+    const zielOk = misch >= Tziel-0.05;
+    // Farbe: grün, wenn Ziel erreicht UND Leistung passt in die Klasse; sonst gelb/orange
+    // (Leistung wird geliefert, Ziel aber nicht ganz erreicht); rot, wenn über der kW-Klasse.
+    let state;
+    if(pStufe > maxKW+0.05)      state='over';           // über der Leistungsklasse
+    else if(!zielOk)             state='warn';           // Leistung ok, Ziel aber nicht ganz
+    else                         state='ok';             // passt
+    return {txt:fmt(pStufe,1)+' kW', state, kw:pStufe, misch, zielOk};
   };
   const isDark = document.documentElement.getAttribute('data-theme')==='dark';
   const BG = isDark
-    ? {none:'#1a2129', ok:'#15301b', over:'#3a1618'}
-    : {none:'#f4f6f8', ok:'#e7f4e8', over:'#fbe7e7'};
+    ? {none:'#1a2129', ok:'#15301b', warn:'#3a3015', over:'#3a1618'}
+    : {none:'#f4f6f8', ok:'#e7f4e8', warn:'#fdf3df', over:'#fbe7e7'};
   const FG = isDark
-    ? {none:'#7a8894', ok:'#6cd67a', over:'#ff7a72'}
-    : {none:'#8a94a0', ok:'#1f7d24', over:'#c0161d'};
+    ? {none:'#7a8894', ok:'#6cd67a', warn:'#e0b347', over:'#ff7a72'}
+    : {none:'#8a94a0', ok:'#1f7d24', warn:'#9a6a12', over:'#c0161d'};
   const rowsHtml = netzTemps.map(Tnet=>{
     const aktivRow = (Tnet===TnReal);   // exakte Übereinstimmung statt ±2,5-Rundung
     const cells = stufen.map(Td=>{
@@ -2579,23 +2636,27 @@ function renderDleHelp(R){
   const aktZelle = cellFor(Tn, A.dleStufe);
   let fazit;
   if(aktZelle.state==='none'){
-    fazit = `<b>In dieser Konfiguration wird der DLE nicht gebraucht:</b> Die Netztemperatur an der Station (${fmt(Tn,0)} °C${A.netzVerlust?` = Versorgungs-VL ${fmt(A.vlKeller,0)} °C − ${fmt(A.netzVerlust,0)} K Netzverlust`:` = Versorgungs-VL, kommt 1:1 an der Station an`}) erreicht bereits die Zapftemperatur ${fmt(Tz,0)} °C – es muss nichts beigemischt werden. Der DLE arbeitet erst, wenn die Netztemperatur <b>unter</b> der Zapftemperatur liegt – dann eine niedrigere Versorgungs-VL wählen (mit HPS 40–50 °C).`;
+    if(Tn>=Tziel-0.1){
+      fazit = `<b>In dieser Konfiguration wird der DLE nicht gebraucht:</b> Die Netztemperatur an der Station (${fmt(Tn,0)} °C) liegt bereits ≥ Zapftemperatur ${fmt(Tz,0)} °C + ${fmt(PWT,0)} K PWT-Grädigkeit = ${fmt(Tziel,0)} °C – sekundär kommt die Zapftemperatur an, es muss nichts nachgeheizt werden.`;
+    } else {
+      fazit = `<b>Stufe nicht nutzbar:</b> Die gewählte Stufe ${A.dleStufe} °C liegt nicht über der Netztemperatur ${fmt(Tn,0)} °C – der DLE kann nichts hochheizen. Höhere Stufe wählen.`;
+    }
   } else if(aktZelle.state==='ok'){
-    fazit = `<b>Passt:</b> Für ${fmt(Vges,0)} l/min von ${fmt(Tn,0)} °C auf ${fmt(Tz,0)} °C braucht der DLE ${aktZelle.txt} – das liegt innerhalb deiner ${fmt(maxKW,0)}-kW-Klasse.`;
-  } else if(aktZelle.warn){
-    // Stufe reicht nicht, um die Zapftemperatur zu erreichen (Mischtemperatur bleibt darunter)
-    fazit = `<b>Achtung:</b> Mit Stufe ${A.dleStufe} °C erreicht der DLE bei ${fmt(Vges,0)} l/min die Zapftemperatur ${fmt(Tz,0)} °C nicht – der 8-l/min-Teilstrom ist zu klein. Höhere DLE-Stufe wählen oder Netztemperatur anheben.`;
+    fazit = `<b>Passt:</b> Der DLE hebt die ersten ${fmt(Math.min(Vges,8),0)} l/min auf Stufe ${A.dleStufe} °C und liefert ${aktZelle.txt} (in der ${fmt(maxKW,0)}-kW-Klasse). Mischtemperatur ${fmt(aktZelle.misch,0)} °C primär → ${fmt(aktZelle.misch-PWT,0)} °C sekundär (Ziel ${fmt(Tz,0)} °C erreicht).`;
+  } else if(aktZelle.state==='warn'){
+    fazit = `<b>Leistung wird geliefert, Ziel knapp verfehlt:</b> Der DLE liefert auf Stufe ${A.dleStufe} °C ${aktZelle.txt}, die Mischung erreicht aber nur ${fmt(aktZelle.misch,0)} °C primär (${fmt(aktZelle.misch-PWT,0)} °C sekundär statt ${fmt(Tz,0)} °C). Für die volle Zapftemperatur eine höhere Stufe wählen oder die Netztemperatur anheben.`;
   } else {
-    fazit = `<b>Achtung:</b> Für ${fmt(Vges,0)} l/min von ${fmt(Tn,0)} °C auf ${fmt(Tz,0)} °C bräuchte der DLE ${aktZelle.txt} – das übersteigt deine ${fmt(maxKW,0)}-kW-Klasse. Größere Klasse (13 kW) wählen oder Netztemperatur anheben.`;
+    fazit = `<b>Über der Klasse:</b> Auf Stufe ${A.dleStufe} °C bräuchte der DLE ${aktZelle.txt} – das übersteigt deine ${fmt(maxKW,0)}-kW-Klasse. Größere Klasse (13 kW) wählen oder die Zapfmenge/Netztemperatur anpassen.`;
   }
   document.getElementById('dleHelpNote').innerHTML =
     `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:9px;font-size:11.5px;font-weight:600">`+
-      `<span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:20px;background:var(--dn);border:1px solid var(--ok)"><span style="width:13px;height:13px;border-radius:3px;background:var(--ok);border:2px solid var(--ok);box-shadow:0 0 0 1px #fff inset"></span>passt in die ${fmt(maxKW,0)}-kW-Klasse</span>`+
+      `<span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:20px;background:var(--dn);border:1px solid var(--ok)"><span style="width:13px;height:13px;border-radius:3px;background:var(--ok);border:2px solid var(--ok);box-shadow:0 0 0 1px #fff inset"></span>Ziel erreicht, passt in die ${fmt(maxKW,0)}-kW-Klasse</span>`+
+      `<span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:20px;background:#fdf3df;border:1px solid #d9a93a"><span style="width:13px;height:13px;border-radius:3px;background:#d9a93a;border:2px solid #d9a93a;box-shadow:0 0 0 1px #fff inset"></span>Leistung ok, Zapftemp knapp verfehlt</span>`+
       `<span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:20px;background:rgba(192,22,29,.10);border:1px solid var(--bad)"><span style="width:13px;height:13px;border-radius:3px;background:var(--bad);border:2px solid var(--bad);box-shadow:0 0 0 1px #fff inset"></span>über der Klasse</span>`+
       `<span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:20px;background:var(--panel);border:1px solid var(--line)"><span style="width:13px;height:13px;border-radius:3px;background:var(--ink-faint);opacity:.5"></span>DLE nicht nötig (Netz reicht)</span>`+
     `</div>`+
     fazit+
-    ` <br><span style="color:var(--ink-soft)">Die Tabelle zeigt die nötige DLE-Leistung, um ${fmt(Vges,0)} l/min von der jeweiligen Netztemperatur auf ${fmt(Tz,0)} °C zu mischen. Der blaue Rahmen markiert deine aktuelle Kombination. Referenz für energieeffiziente Betriebsweisen mit abgesenkter Netztemperatur.</span>`+
+    ` <br><span style="color:var(--ink-soft)">Die Tabelle zeigt die DLE-Leistung, um den Teilstrom (max. 8 l/min) von der jeweiligen Netztemperatur auf die Stufe zu heben. Der Rest läuft über den Bypass; die Mischung soll primär ${fmt(Tziel,0)} °C erreichen (Zapftemp ${fmt(Tz,0)} °C + ${fmt(PWT,0)} K Grädigkeit über den Plattenwärmetauscher) – sekundär kommt dann die Zapftemperatur ${fmt(Tz,0)} °C an. Gelb = Leistung wird geliefert, die Mischung erreicht die Zapftemperatur aber nicht ganz. Der blaue Rahmen markiert deine aktuelle Kombination.</span>`+
     // Wichtiger elektrotechnischer/rechtlicher Hinweis (Stephan) – erscheint im Tool UND im PDF-Export.
     `<div style="margin-top:12px;padding:11px 13px;border:1px solid var(--warn);border-left:4px solid var(--warn);border-radius:8px;background:var(--panel);font-size:11.5px;line-height:1.5;color:var(--ink)">`+
       `<b>⚡ Elektrische Anmeldung &amp; Leitungsbemessung (DLE 11 kW / 13 kW):</b><br>`+
@@ -2688,7 +2749,11 @@ function fillPrintParams(){
     gz=P.glz==='tud'?gzTUD(gtot):gzDIN(gtot);
     const Qtheor=P.P_WW*gz+P.qhk*Math.max(gtot-gz,0)*kRed;
     const Qentn=(Qtheor*tTot)+(tSpitz-tTot)*(20*gz-(1-kRed)*P.qhk*gtot);
-    pufferVol=Math.max(0,(((Qtheor*tTot)+(tSpitz-tTot)*(P.P_WW*gz-(1-kRed)*P.qhk*gtot))/(4.19*20*1000)*60000)/0.9);
+    const nachladeNormG=(1-kRed)*P.qhk*gtot;
+    const expOnG=document.getElementById('expertMode')&&document.getElementById('expertMode').checked;
+    const expKWG=Math.max(0,+val('expertKW')||0);
+    const nachladeG=(expOnG&&expKWG>nachladeNormG)?Math.min(expKWG,P.P_WW*gz):nachladeNormG;
+    pufferVol=Math.max(0,(((Qtheor*tTot)+(tSpitz-tTot)*(P.P_WW*gz-nachladeG))/(4.19*20*1000)*60000)/0.9);
     kesselQ=Math.round(Math.max((Qentn/tWied)-(1-kRed)*P.qhk*gtot,0)+gtot*P.qhk);
   }
   const quelleTxt={kessel:'Konventioneller Wärmeerzeuger (Brennwertkessel)',fernwaerme:'Nah-/Fernwärmeanschluss',wp:'Wärmepumpe / Hybridsystem'}[val('waermequelle')||'kessel'];
@@ -2715,7 +2780,7 @@ function fillPrintParams(){
   let vGesamt='–'; try{ vGesamt=fmt(seg(gtot,P).Vtot,2)+' m³/h'; }catch(e){}
   h+=`<div class="pp-kpibox"><div class="pp-kpik">Gesamt-Volumenstrom</div><div class="pp-kpiv">${vGesamt}</div></div>`;
   h+=`<div class="pp-kpibox"><div class="pp-kpik">Kessel-/FW-Leistung${getrenntP?' (Σ getrennt)':''}</div><div class="pp-kpiv">${fmt(kesselQ,0)} kW</div></div>`;
-  { const pp=pufferProdukt(pufferVol); h+=`<div class="pp-kpibox"><div class="pp-kpik">Pufferspeicher${getrenntP?' (Σ getrennt)':' (Auswahl)'}</div><div class="pp-kpiv">${getrenntP?fmt(pufferVol,0)+' l':pp.text}</div></div>`; }
+  h+=`<div class="pp-kpibox"><div class="pp-kpik">Pufferspeicher${getrenntP?' (Σ getrennt, berechnet)':' (berechnet)'}</div><div class="pp-kpiv">${fmt(pufferVol,0)} l</div></div>`;
   h+=`<div class="pp-kpibox"><div class="pp-kpik">Gleichzeitigkeit (GZ)</div><div class="pp-kpiv">${fmt(gz,1)}</div></div>`;
   h+=`</div>`;
   box.innerHTML=h;
@@ -2800,6 +2865,39 @@ function clampZapf(){
 // (Die frühere HIU-Soll-Automatik entfällt – der DLE nutzt jetzt feste Stufen 48/53/60 °C
 //  statt einer gradgenauen Vorwärmtemperatur.)
 ['floors','split','system','station','wwstage','wwmode','zapfMenge','zapfTemp','zuheizer','zuheizerKW','dleStufe','qhk','dthk','tvl','vlhk','glz','mat','vmax','tsp','tTot','tWied','heizTueber','heizDt','zentral','waermequelle'].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('input',render);});
+// Expertenmodus (V56, überarbeitet nach Tim/Michael):
+// Das kW-Feld FOLGT automatisch der berechneten Erzeugerleistung (kesselQ), solange der
+// Planer es nicht selbst eingetippt hat. So kann kein unpassender Altwert (z. B. 202/400 kW)
+// stehenbleiben. Sobald der Planer manuell eintippt, bleibt sein Wert (geklemmt auf einen
+// plausiblen Bereich). syncExpertKW() hält das Feld im Autofolge-Modus aktuell.
+var expertUserEdited = false;   // true, sobald der Planer das Feld selbst verändert hat
+function expertAutoKW(){
+  try{ const R=compute(); if(R&&R.anlage) return Math.round(R.anlage.kesselQ); }catch(e){}
+  return 0;
+}
+function syncExpertKW(){
+  const kwEl=document.getElementById('expertKW'); if(!kwEl) return;
+  const on=document.getElementById('expertMode').checked;
+  if(!on) return;
+  if(!expertUserEdited){
+    // Autofolge: Feld = berechnete Erzeugerleistung
+    kwEl.value = expertAutoKW();
+  } else {
+    // vom Planer gesetzt -> auf plausiblen Bereich klemmen (0 .. 3× berechnete Leistung, min 999)
+    const auto = expertAutoKW();
+    const cap = Math.max(50, auto*3);
+    let v=+kwEl.value||0; if(v<0)v=0; if(v>cap) kwEl.value=cap;
+  }
+}
+function updateExpertMode(){
+  const on=document.getElementById('expertMode').checked;
+  const fld=document.getElementById('expertKWField'); if(fld) fld.style.display = on?'':'none';
+  if(on){ expertUserEdited=false; syncExpertKW(); }   // beim Einschalten auf Erzeugerleistung setzen
+  render();
+}
+document.getElementById('expertMode').addEventListener('change',updateExpertMode);
+// Planer verändert das Feld selbst -> Flag ZUERST setzen, DANN rendern (kein Autofolge mehr).
+document.getElementById('expertKW').addEventListener('input',()=>{ expertUserEdited=true; render(); });
 // Versorgungs-VL im Standardmodus beim Verlassen in die Grenzen klemmen (50–70 / 40–50).
 document.getElementById('tvl').addEventListener('change',()=>{ unlockTvlField(true); render(); });
 // Zapfmenge / Zapftemperatur / Station / Stufe -> Zapfmengen-Anschlag neu berechnen,
@@ -2843,6 +2941,7 @@ function resetAll(){
     wrap.querySelectorAll('input').forEach(inp=>{
       const t=(inp.type||'').toLowerCase();
       if(t==='button') return;
+      if(t==='checkbox'){ inp.checked = inp.defaultChecked; return; }   // Expertenmodus zurück auf aus
       if(t==='date'){ inp.value=''; return; }        // Datum unten neu auf heute gesetzt
       inp.value = inp.defaultValue;                   // im HTML gesetzter value=""
     });
@@ -2861,6 +2960,8 @@ function resetAll(){
   if(typeof setViewMode==='function') setViewMode('single');
   const host=document.getElementById('floorList'); if(host) host.dataset.sig='';   // Etagenliste neu aufbauen
   fillStationDropdowns(); updateWWmode(); syncVersorgungsVL(); clampZapf(); syncProject();
+  const exF=document.getElementById('expertKWField'); if(exF) exF.style.display='none';   // Expertenfeld ausblenden
+  expertUserEdited=false;                                                                 // Autofolge zurücksetzen
   renderStrangTabs(); render();
   // Auto-Sicherung auf den frischen Zustand setzen (sonst käme beim nächsten Öffnen der alte Stand zurück)
   try{ if(typeof autoSave==='function') autoSave(); }catch(e){}
@@ -2962,7 +3063,7 @@ function collectState(){
       const t=(el.type||'').toLowerCase();
       if(t==='button'||t==='file') return;
       if(!el.id) return;
-      fields[el.id]=el.value;
+      fields[el.id] = (t==='checkbox') ? (el.checked?'1':'0') : el.value;
     });
   }
   // Position der Wärmezentrale aus der globalen Merk-Variable (nicht aus dem DOM,
@@ -3008,7 +3109,8 @@ function applyState(state){
   const setField=(id)=>{
     if(!(id in f)) return;
     const el=document.getElementById(id); if(!el) return;
-    el.value=f[id];
+    if((el.type||'').toLowerCase()==='checkbox'){ el.checked = (f[id]==='1'||f[id]===true||f[id]==='on'); }
+    else el.value=f[id];
   };
   priority.forEach(setField);
   fillStationDropdowns();  // nach Stationwahl Stufen etc. neu, dann Werte erneut anwenden
@@ -3023,6 +3125,19 @@ function applyState(state){
   const host=document.getElementById('floorList'); if(host) host.dataset.sig='';
   if(typeof setViewMode==='function') setViewMode('single');
   updateWWmode(); syncVersorgungsVL(); clampZapf(); syncProject();
+  // Expertenmodus beim Laden: Feld-Sichtbarkeit setzen. Einen gespeicherten kW-Wert nur dann
+  // als "vom Planer gesetzt" behandeln, wenn er plausibel ist (<= 3× berechnete Erzeugerleistung) –
+  // sonst Autofolge (kein Altwert wie 202/400 kW bleibt hängen).
+  if(typeof updateExpertMode==='function'){
+    const exOn=document.getElementById('expertMode').checked;
+    const ex=document.getElementById('expertKWField'); if(ex) ex.style.display=exOn?'':'none';
+    if(exOn){
+      const auto=(typeof expertAutoKW==='function')?expertAutoKW():0;
+      const saved=+((f.expertKW)||0);
+      expertUserEdited = (saved>0 && saved<=Math.max(50,auto*3));  // plausibel -> Nutzerwert behalten
+      if(typeof syncExpertKW==='function') syncExpertKW();          // sonst auf Erzeugerleistung setzen
+    } else { expertUserEdited=false; }
+  }
   renderStrangTabs(); render();
   return true;
 }

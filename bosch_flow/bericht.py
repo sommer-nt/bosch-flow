@@ -1,4 +1,4 @@
-"""PDF-Auslegungsbericht (A4 quer) – Inhalt wie „Planung als PDF exportieren“ der HTML-Version V55.
+"""PDF-Auslegungsbericht (A4 quer) – Inhalt wie „Planung als PDF exportieren“ der HTML-Version V56.
 
 Deckblatt mit Eingabeparametern und Gesamt-Kennzahlen, je Strang Netzschema und Steigstrang-Tabelle,
 Gesamtübersicht mit Netztopologie (Position der Wärmezentrale), Diagramme, Anlagenschema,
@@ -17,14 +17,14 @@ from . import schemata as SC
 from . import hydraulik as HY
 from . import katalog as KA
 from . import varianten as VA
-from .calc import Inputs, din18015, dle_table, gesamt_anlage, gz, project_headline, puffer_produkt, seg, topologie
+from .calc import Inputs, din18015, dle_table, gesamt_anlage, gz, project_headline, seg, topologie
 from .data import MATNAME, WAERMEQUELLEN
 from .zeichnung import in_pdf
 
 BOSCH_ROT = (226, 0, 21)
 BOSCH_BLAU = (0, 86, 145)
 GRAU = (90, 98, 108)
-VERSION = "Rechenkern V55"
+VERSION = "Rechenkern V56"
 ENTWICKLER = "Entwickelt von Daniel Sommer · HC/SDE3-PSD"
 
 SCHRIFTEN = [  # (normal, fett) – erste vorhandene wird genutzt
@@ -229,12 +229,11 @@ def pdf_bericht(inp: Inputs, straenge: list, meta: dict, results: list, bestaeti
     pdf.parameter(parameter_liste(inp, R, len(results)))
     pdf.abschnitt("Gesamt-Kennzahlen der Anlage")
     gs = seg(G["we"], P)
-    pp = puffer_produkt(G["pufferVol"])
     gz_ges = G["gz"] if G["gz"] is not None else gz(G["we"], P["glz"])   # getrennt: nur informativ (wie V54)
     pdf.kacheln([("Wohnungen gesamt", str(G["we"])), ("Gesamt-Volumenstrom", f"{RP.fmt(gs['Vtot'], 2)} m³/h"),
                  ("Kessel-/FW-Leistung" + (" (Σ getrennt)" if G["getrennt"] else ""), f"{RP.fmt(G['kesselQ'])} kW"),
-                 ("Pufferspeicher" + (" (Σ getrennt)" if G["getrennt"] else " (Auswahl)"),
-                  f"{RP.fmt(G['pufferVol'])} l" if G["getrennt"] else pp["text"]),
+                 ("Pufferspeicher" + (" (Σ getrennt, berechnet)" if G["getrennt"] else " (berechnet)"),
+                  f"{RP.fmt(G['pufferVol'])} l"),
                  ("Gleichzeitigkeit (GZ)", RP.fmt(gz_ges, 1))])
     h0 = HY.berechne(inp, straenge, meta)
     d0 = din18015(A["weForZentrale"])
@@ -355,7 +354,7 @@ def pdf_bericht(inp: Inputs, straenge: list, meta: dict, results: list, bestaeti
 
     # ------------------------------------------------------------ Druckverlust, Pumpe, Rohrmengen (Erweiterung)
     h = HY.berechne(inp, straenge, meta)
-    pdf.abschnitt("Druckverlust, Förderhöhe & Rohrmengen (Erweiterung über V55)", platz=110)
+    pdf.abschnitt("Druckverlust, Förderhöhe & Rohrmengen (Erweiterung über V56)", platz=110)
     pdf.kacheln([("Netzpumpe – erforderliche Förderhöhe", f"{RP.fmt(h['bar'], 2)} bar ≈ {RP.fmt(h['H'], 1)} m"),
                  ("Netzpumpe – Volumenstrom" + (f" (je Anlage, {h['pumpen']}×)" if h["pumpen"] > 1 else ""),
                   f"{RP.fmt(h['V'], 2)} m³/h"),

@@ -3,7 +3,7 @@
 Start:  streamlit run app.py
 Kachel-Dashboard: oben die vier Kennzahlen, darunter 3D-Gebäude, Prüfungen, Variantenempfehlung, Rohrnetz, Gerät
 und Stückliste. Jede Kachel öffnet per Klick ihre Details (Schemata, Tabellen, Herleitungen). Die Eingaben stehen im
-Panel links (ein-/ausblendbar). Rechenkern wie die HTML-Version V55 (index.html). Auto-Sicherung im Browser, Hell/Dunkel,
+Panel links (ein-/ausblendbar). Rechenkern wie die HTML-Version V56 (index.html). Auto-Sicherung im Browser, Hell/Dunkel,
 PDF- und Excel-Export.
 """
 from __future__ import annotations
@@ -30,7 +30,8 @@ from bosch_flow import report as RP  # noqa: E402
 from bosch_flow import varianten as VA  # noqa: E402
 from bosch_flow.bericht import pdf_bericht  # noqa: E402
 from bosch_flow.calc import (Inputs, Strang, compute_all, din18015, dle_table, etage_label,  # noqa: E402
-                             gesamt_anlage, project_headline, puffer_produkt, topo_label, topologie, tvl_bounds,
+                             experte_an, experte_kw, gesamt_anlage, project_headline, topo_label,
+                             topologie, tvl_bounds,
                              zapf_max_lmin)
 from bosch_flow.data import MATNAME, STATIONS, WAERMEQUELLEN  # noqa: E402
 from bosch_flow.modell3d import STUFEN, modell  # noqa: E402
@@ -585,6 +586,35 @@ def eingaben() -> None:
         tWied = b.number_input("Wiederaufheizzeit min", 10.0, 60.0, float(ss.inp.tWied), 1.0, format="%.0f",
                                key=k("tWied"), help="Empfehlung: 20–30 min, Wärmepumpen ca. 45 min.")
         setze(qhk=qhk, dthk=dthk, tvl=tvl, vlhk=vlhk, glz=glz, mat=mat, vmax=vmax, tsp=tsp, tTot=tTot, tWied=tWied)
+        # V56-Expertenmodus: tatsächliche Nachladeleistung des Erzeugers statt rechnerischer Grundlast
+        ex_alt = experte_an(ss.inp)
+        ex = st.toggle("Expertenmodus Puffer", value=ex_alt, key=k("expertMode"),
+                       help="Analog zur Excel-Auslegung: Statt der aus GLZ/WW-Spitze berechneten Grundlast-Nachladung "
+                            "wird die TATSÄCHLICHE Nachladeleistung des gewählten Erzeugers angesetzt. Liefert der Erzeuger "
+                            "während der Zapfspitze mehr nach, muss der Puffer weniger vorhalten → kleineres Puffervolumen. "
+                            "Nur das Trinkwasser-/Bereitschaftsvolumen ist betroffen.")
+        if ex != ex_alt:
+            setze(expertMode="1" if ex else "0", expertKW=0.0)          # beim Einschalten: folgt der Erzeugerleistung
+        if ex:
+            auto = experte_kw(replace(ss.inp, expertKW=0.0), ss.straenge, ss.meta["activeStrang"])
+            wert = experte_kw(ss.inp, ss.straenge, ss.meta["activeStrang"])
+            eigen = bool(ss.inp.expertKW)
+            a, b = st.columns(2, vertical_alignment="bottom")
+            kw = a.number_input("Tatsächliche Nachladeleistung kW", 0.0, float(max(50, auto * 3)), float(wert), 1.0,
+                                format="%.0f", key=k(f"expertKW_{'eigen' if eigen else auto}"),
+                                help="Voreingestellt auf die berechnete Erzeugerleistung (folgt ihr automatisch). Hier die "
+                                     "TATSÄCHLICH verfügbare Nachladeleistung des gewählten Erzeugers eintragen (z. B. die "
+                                     "Nennleistung des Kessels/der Fernwärme-Übergabe). Höher als der rechnerische "
+                                     "Grundlast-Anteil → kleinerer Puffer. Kleiner als die Grundlast = keine Reduzierung.")
+            if float(kw) != float(wert):
+                setze(expertKW=float(kw))
+            if eigen:
+                if b.button(f"Auf Erzeugerleistung ({auto:g} kW)", key=k("expertAuto"), width="stretch",
+                            help="Wert wieder automatisch an die berechnete Erzeugerleistung koppeln"):
+                    setze(expertKW=0.0)
+                    st.rerun()
+            else:
+                b.caption("folgt der berechneten Erzeugerleistung")
         if ss.inp.system == "4":
             hT = a.number_input("Puffer-Mindestlaufzeit min", 5.0, 30.0, float(ss.inp.heizTueber), 1.0, format="%.0f",
                                 key=k("heizTueber"), help="Nur 4-Leiter: Taktschutz nach VDI 4645 (10–20 min).")
@@ -679,8 +709,9 @@ def pruefungen() -> list[tuple[str, str, str]]:
             out.append(("warn", "Katalog-Hinweis", text))
     if A["zuheizerOn"]:
         zst, ztext = RP.dle_fazit(A)
-        out.append(({"none": "info", "ok": "ok", "over": "err"}[zst],
-                    {"none": "DLE wird nicht gebraucht", "ok": "DLE-Leistung passt", "over": "DLE reicht nicht"}[zst],
+        out.append(({"none": "info", "ok": "ok", "warn": "warn", "over": "err"}[zst],
+                    {"none": "DLE wird nicht gebraucht", "ok": "DLE-Leistung passt", "warn": "Zapftemperatur knapp verfehlt",
+                     "over": "DLE über der kW-Klasse"}[zst],
                     ztext.replace("**", "")[:140] + ("…" if len(ztext) > 140 else "")))
     if not any(s in ("warn", "err") for s, _, _ in out):
         out.append(("ok", f"{GERAET['typ']} im Katalogbereich", f"Primär-VL {GERAET['vlMin']}–{GERAET['vlMax']} °C"))
@@ -752,6 +783,9 @@ with kopf_menue.popover("", icon=":material/more_horiz:", width="stretch", help=
         ss.angemeldet = False
         ss.abgemeldet = True
         st.rerun()
+    st.link_button("Feedback & Bugs", "https://bosch.sharepoint.com/sites/msteams_9956431/Shared%20Documents/General/"
+                   "HIU-Tool-Browser/Bosch_Flow_Feedbackliste_Sommer.xlsx?web=1", icon=":material/chat:", width="stretch",
+                   help="Feedback, Fehler oder Verbesserungswünsche in der SharePoint-Liste erfassen")
     if st.button("Alles zurücksetzen", icon=":material/restart_alt:", width="stretch"):
         neues_projekt()
         ss.meldung = ("success", "Alle Eingaben zurückgesetzt.")
@@ -938,7 +972,7 @@ def dialog_zentrale() -> None:
                                                                   "Stufe 53 °C", "Stufe 60 °C"]),
                      hide_index=True, width="stretch")
         zst, ztext = RP.dle_fazit(a_)
-        {"none": st.info, "ok": st.success, "over": st.error}[zst](ztext)
+        {"none": st.info, "ok": st.success, "warn": st.warning, "over": st.error}[zst](ztext)
     with st.expander("Systemprinzip aus dem Katalog", icon=":material/image:"):
         st.image(str(KA.BILDER / "systemprinzip.jpg"), width="stretch")
     schliessen()
@@ -949,17 +983,19 @@ def dialog_puffer() -> None:
     res = compute_all(ss.inp, ss.straenge)
     a_ = res[ss.meta["activeStrang"]]["anlage"]
     gesamt = a_["heizPufferVol"] + a_["wwPufferVol"] if a_["four"] else a_["pufferVol"]
-    auswahl = (puffer_produkt(a_["heizPufferVol"])["liter"] + puffer_produkt(a_["wwPufferVol"])["liter"] if a_["four"]
-               else puffer_produkt(a_["pufferVol"])["liter"])
     m = st.columns(4)
-    m[0].metric("Bedarf", f"{fmt(gesamt)} l")
-    m[1].metric("Gewählt (Bosch)", f"{fmt(auswahl)} l")
+    m[0].metric("Berechnet", f"{fmt(gesamt)} l", help="Speicherwahl durch den Planer")
+    if a_["expertActive"]:
+        m[1].metric("Expertenmodus", f"{fmt(a_['expertKW'])} kW", help=f"statt {fmt(a_['pufferVolNorm'])} l ohne Expertenmodus "
+                    f"({fmt(a_['nachladeNorm'])} kW Grundlast-Nachladung)")
+    else:
+        m[1].metric("Nachladung (Grundlast)", f"{fmt(a_['nachladeNorm'])} kW", help="(1 − kRed) · Heizlast · Wohnungen")
     m[2].metric("Entnommene Wärme", f"{fmt(a_['Qentn'])} kWh", help=f"während der {fmt(a_['tSpitz'])}-min-Spitze")
     m[3].metric("Totzeit", f"{fmt(a_['tTot'])} min")
     schema(schemata.puffer_szene(a_, DUNKEL), "d_puffer", breite_px=1150)
     _anlage_tabelle([z for z in RP.anlage_rows(a_) if _ist_puffer_zeile(z)])
-    st.caption("Puffer-Reihe 500 / 750 / 1000 / 1500 l – gewählt wird die Kombination mit dem kleinsten Überschuss. "
-               "Der Füllstand zeigt, welcher Anteil des gewählten Volumens rechnerisch gebraucht wird.")
+    st.caption("Die Speicherwahl trifft der Planer. Das Bild zeigt zur Orientierung eine mögliche Kombination lieferbarer "
+               "Bosch-Puffer (Reihe 500 / 750 / 1000 / 1500 l); der Füllstand ist der rechnerisch nötige Anteil.")
     schliessen()
 
 
@@ -1013,7 +1049,7 @@ def dialog_strom() -> None:
 @st.dialog("Druckverlust, Pumpe & Rohrmengen", width="large")
 def dialog_hydraulik() -> None:
     h = HY.berechne(ss.inp, ss.straenge, ss.meta)
-    st.caption("Erweiterung über den Rechenkern V55 hinaus: vereinfachtes Vorplanungsmodell mit "
+    st.caption("Erweiterung über den Rechenkern V56 hinaus: vereinfachtes Vorplanungsmodell mit "
                "Standardlängen (anpassbar unter Auslegung → Experteneinstellungen). Ersetzt keine Rohrnetzberechnung.")
     a, b, c, d = st.columns(4)
     a.metric("Förderhöhe Netzpumpe", f"{fmt(h['bar'], 2)} bar", help="Erforderlich am ungünstigsten Fließweg")
@@ -1194,7 +1230,6 @@ def delta(key: str, d: int = 0) -> str:
 
 with haupt:
     # ---------------------------------------------------------------- Reihe 1: Kennzahlen
-    pp = puffer_produkt(kpi["puffer"])
     kach = st.container(key="kpireihe").columns(4, gap="medium")
     with kach[0]:
         with kachel("v", "Volumenstrom", "pumpe", dialog_volumenstrom, "Diagramme"):
@@ -1211,9 +1246,11 @@ with haupt:
                         f'{WAERMEQUELLEN[inp.waermequelle]["name"].split(" (")[0]} {delta("kessel")}</div>',
                         unsafe_allow_html=True)
     with kach[3]:
-        with kachel("puffer", "Pufferspeicher", "puffer", dialog_puffer, "Speicher"):
+        with kachel("puffer", "Pufferspeicher (berechnet)", "puffer", dialog_puffer, "Speicher"):
+            unter = (f"Expertenmodus · {fmt(A['expertKW'])} kW Nachladung" if A["expertActive"] or G.get("expertActive")
+                     else "Speicherwahl durch den Planer")
             st.markdown(f'<div class="k-wert">{fmt(kpi["puffer"])}<span>l</span></div><div class="k-unter">'
-                        f'Auswahl {pp["text"]} {delta("puffer")}</div>', unsafe_allow_html=True)
+                        f'{unter} {delta("puffer")}</div>', unsafe_allow_html=True)
 
     # ---------------------------------------------------------------- Reihe 2: 3D | Prüfungen + Empfehlung
     links, rechts = st.columns([1.85, 1], gap="medium")

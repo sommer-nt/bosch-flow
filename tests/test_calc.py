@@ -285,3 +285,43 @@ def test_puffer_szene(name):
     A = compute_all(inp, straenge)[0]["anlage"]
     vols = [A["heizPufferVol"], A["wwPufferVol"]] if A["four"] else [A["pufferVol"]]
     assert len(SC.puffer_szene(A).hover) == sum(len(puffer_produkt(v)["combo"]) for v in vols)
+
+
+@pytest.mark.parametrize("sc", [s for s in SCENARIOS if GOLDEN[s["name"]].get("gesamtPuffer")], ids=lambda s: s["name"])
+def test_gesamtuebersicht_puffer_wie_html(sc):
+    """Gesamt-Puffer aller Stränge (gemeinsam: eine Zentrale, getrennt: Summe) – inkl. V56-Expertenmodus."""
+    from bosch_flow.calc import gesamt_anlage
+    from bosch_flow.report import fmt
+    inp, straenge, _ = build(sc)
+    G = gesamt_anlage(inp, compute_all(inp, straenge))
+    assert f"{fmt(G['pufferVol'])} l" == GOLDEN[sc["name"]]["gesamtPuffer"]
+
+
+def test_expertenmodus_nachladeleistung():
+    """V56: ohne Eingabe folgt die Nachladeleistung der Erzeugerleistung; eigene Werte werden begrenzt;
+    unter der Grundlast keine Reduzierung, über der WW-Spitze gedeckelt."""
+    from dataclasses import replace
+    from bosch_flow.calc import experte_kw
+    s = [Strang.new(4, "both", 5)]
+    basis = compute(Inputs(), s[0])["anlage"]
+    assert experte_kw(Inputs(expertMode="1"), s) == basis["kesselQ"] == 173
+    assert experte_kw(Inputs(expertMode="1", expertKW=5000), s) == 3 * 173          # Obergrenze 3 × Erzeuger
+    assert experte_kw(Inputs(expertMode="0", expertKW=90), s) == 90                # aus: nur durchgereicht
+    aus = compute(Inputs(expertMode="0", expertKW=500), s[0])["anlage"]
+    assert not aus["expertActive"] and aus["pufferVol"] == basis["pufferVol"]
+    unter = compute(Inputs(expertMode="1", expertKW=20), s[0])["anlage"]
+    assert not unter["expertActive"] and unter["pufferVol"] == basis["pufferVol"]
+    voll = compute(replace(Inputs(expertMode="1"), expertKW=500), s[0])["anlage"]
+    assert voll["expertActive"] and voll["nachlade"] <= basis["P_WW"] * basis["gz"] + 1e-9
+    assert voll["pufferVol"] < basis["pufferVol"] and math.isclose(voll["pufferVolNorm"], basis["pufferVol"])
+
+
+def test_expertenmodus_projektdatei():
+    """Expertenmodus wird wie in der HTML-Version als '1'/'0' gespeichert und geladen."""
+    from bosch_flow.project import dumps, loads
+    inp = Inputs(expertMode="1", expertKW=120)
+    text = dumps(inp, [Strang.new()], {"projName": "", "projLoc": "", "projPlanner": "", "projDate": "",
+                                         "activeStrang": 0, "topoPos": 50})
+    assert '"expertMode": "1"' in text
+    inp2, _, _ = loads(text)
+    assert inp2.expertMode == "1" and inp2.expertKW == 120

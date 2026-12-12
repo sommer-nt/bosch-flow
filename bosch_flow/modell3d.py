@@ -182,7 +182,8 @@ def _waermezentrale(ax: float, A: dict, quelle: str, dunkel: bool, pumpe_info: s
         teile.append(_zylinder(cx, ym, boden, boden + h, r, "#aab5c0" if dunkel else "#d9dfe5"))
         teile.append(_zylinder(cx, ym, boden + h, boden + h + 0.06, r * 0.98, "#8996a3" if dunkel else "#b9c3cc"))
         hover["x"].append(cx), hover["y"].append(ym), hover["z"].append(boden + h / 2)
-        hover["t"].append(f"<b>Pufferspeicher</b> {liter} l<br>Auswahl {pp['text']} · Bedarf {fmt(A['pufferVol'])} l")
+        hover["t"].append(f"<b>Pufferspeicher</b> (Darstellung {liter} l)<br>berechnet {fmt(A['pufferVol'])} l · "
+                          "Speicherwahl durch den Planer")
     # Verrohrung wie im Bosch-Systemprinzip: Erzeuger → Puffer (Vorlauf oben, Rücklauf unten); vom Puffer führen
     # Vorlauf (rot) und Rücklauf (blau) senkrecht durch die Netzpumpen-Gruppe (Pumpe im Rücklauf) zum Hauptstrang
     # (x = ax, y = 0, z = 0).

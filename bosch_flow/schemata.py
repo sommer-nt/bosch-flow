@@ -263,10 +263,11 @@ def anlagenschema(R: dict, headline: dict, dunkel: bool = False, quelle: str = "
                       f"Wiederaufheizzeit {fmt(A['tWied'])} min")
     for r in reihen:
         y = r["y"]
-        _komponente(s, X_PUF, y, KW, KH, "puffer", r["titel"], f"{fmt(r['vol'])} l",
-                    f"Auswahl {r['prod']['text']}" if r["prod"]["liter"] else "nächste Normgröße", F)
+        unter = (f"Expertenmodus · {fmt(A['expertKW'])} kW" if A.get("expertActive") and "Heizung" not in r["titel"]
+                 else "berechnet")
+        _komponente(s, X_PUF, y, KW, KH, "puffer", r["titel"], f"{fmt(r['vol'])} l", unter, F)
         _temperatur(s, X_PUF, y - KH / 2, r["temp"], r["farbe"], r["temp_txt"], F)
-        s.info(X_PUF, y, f"<b>{r['titel']}</b><br>berechnet {fmt(r['vol'])} l<br>Auswahl <b>{r['prod']['text']}</b>"
+        s.info(X_PUF, y, f"<b>{r['titel']}</b><br>berechnet <b>{fmt(r['vol'])} l</b> · Speicherwahl durch den Planer"
                          f"<br>{r['temp_txt']} {fmt(r['temp'])} °C")
         # Netzpumpe im Rücklauf (wie im 3D-Modell); der Vorlauf läuft über der Pumpe durch
         g = 26
@@ -336,8 +337,8 @@ def puffer_szene(A: dict, dunkel: bool = False) -> Szene:
         anteil = min(1.0, bedarf / pp["liter"]) if pp["liter"] else 0
         cx = breite_gr * (g + 0.5)
         s.text(cx, 24, titel, 12.5, F["ink"], fett=True)
-        s.text(cx, 44, f"Bedarf {fmt(bedarf)} l · Auswahl {pp['text']} = {fmt(pp['liter'])} l · "
-                       f"Reserve {fmt(pp['liter'] - bedarf)} l", 9.5, F["soft"])
+        s.text(cx, 44, f"Berechnet {fmt(bedarf)} l · zur Orientierung z. B. {pp['text']} = {fmt(pp['liter'])} l · "
+                       "Speicherwahl durch den Planer", 9.5, F["soft"])
         formen = [PUFFER_FORM.get(l, (90, 190)) for l in combo]
         luecke = 26
         gesamt = sum(w for w, _ in formen) + luecke * (len(formen) - 1)
@@ -358,7 +359,7 @@ def puffer_szene(A: dict, dunkel: bool = False) -> Szene:
             s.info((x0 + x1) / 2, (y0 + boden) / 2, f"<b>Bosch-Puffer {liter} l</b><br>{titel}<br>"
                                                      f"Füllung nach Bedarf {fmt(anteil * 100)} %")
             x = x1 + luecke * skala
-        s.text(cx, boden + 40, f"{fmt(anteil * 100)} % des gewählten Volumens werden gebraucht", 9.5, farbe, fett=True)
+        s.text(cx, boden + 40, f"{fmt(anteil * 100)} % der Beispiel-Kombination werden gebraucht", 9.5, farbe, fett=True)
     return s
 
 

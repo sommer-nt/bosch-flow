@@ -6,7 +6,7 @@ import math
 
 import pandas as pd
 
-from .calc import Inputs, dle_cell, etage_label, puffer_produkt
+from .calc import Inputs, dle_cell, etage_label
 from .data import MATNAME, STATIONS, WAERMEQUELLEN
 
 
@@ -41,6 +41,11 @@ def strang_table(R: dict, mode: str = "H") -> pd.DataFrame:
     return pd.DataFrame(out)
 
 
+def _js(v) -> str:
+    """Zahl wie JavaScript ``String(v)`` (ganzzahlig ohne Nachkommastellen)."""
+    return str(int(v)) if float(v).is_integer() else str(v)
+
+
 def anlage_rows(A: dict) -> list[tuple]:
     """Wärmezentrale – Kessel & Pufferspeicher: (Größe, Wert, Einheit, Herleitung)."""
     if A["wwmode"] == "man":
@@ -72,12 +77,14 @@ def anlage_rows(A: dict) -> list[tuple]:
     if A["zuheizerOn"]:
         if A["zuheizerWirkungslos"] and not A["dleStufeZuNiedrig"]:
             ins = [("DLE nicht erforderlich", "—", "",
-                    f"Die Netztemperatur ({fmt(A['netzTemp'])} °C) erreicht bereits die Zapftemperatur "
-                    f"({fmt(A['zapfTemp'])} °C). Der Booster wird erst bei niedrigerer Netztemperatur aktiv.")]
+                    f"Die Netztemperatur ({fmt(A['netzTemp'])} °C) liegt bereits ≥ Zapftemperatur + "
+                    f"{fmt(A['pwtGraedigkeit'])} K PWT-Grädigkeit ({fmt(A['Tziel'])} °C) – sekundär kommt die "
+                    f"Zapftemperatur ({_js(A['zapfTemp'])} °C) an. Der Booster wird erst bei niedrigerer Netztemperatur aktiv.")]
         elif A["dleStufeZuNiedrig"]:
             ins = [("⚠ DLE-Stufe zu niedrig", "—", "",
-                    f"Die gewählte DLE-Stufe ({fmt(A['dleStufe'])} °C) liegt nicht über der Zapftemperatur "
-                    f"({fmt(A['zapfTemp'])} °C) – es lässt sich nichts hochmischen. Höhere Stufe (53/60 °C) wählen.")]
+                    f"Die gewählte DLE-Stufe ({_js(A['dleStufe'])} °C) liegt nicht über Zapftemperatur + "
+                    f"{fmt(A['pwtGraedigkeit'])} K PWT-Grädigkeit ({fmt(A['Tziel'])} °C) – es lässt sich nicht genug "
+                    "hochmischen. Höhere Stufe (53/60 °C) wählen.")]
         else:
             leistung = (f"⚠ {fmt(A['zuheizerMaxKW'])}-kW-Klasse ausgeschöpft – Mischtemperatur wird nicht ganz erreicht. "
                         "Größere Klasse (13 kW) oder kleinere Stufe prüfen." if A["zuheizerErschoepft"] else
@@ -88,47 +95,65 @@ def anlage_rows(A: dict) -> list[tuple]:
             ins = [
                 ("Netztemperatur an Station", fmt(A["netzTemp"]), "°C",
                  f"eingestellte Versorgungstemperatur · VL am Erzeuger im Keller = {fmt(A['vlKeller'])} °C (kommt 1:1 an der Station an)"),
+                ("DLE-Ziel primär (inkl. PWT)", fmt(A["Tziel"]), "°C",
+                 f"Zapftemperatur {_js(A['zapfTemp'])} °C + {fmt(A['pwtGraedigkeit'])} K Grädigkeit über den "
+                 "Plattenwärmetauscher – sekundär kommt die Zapftemperatur an"),
                 ("Mischung DLE / Bypass", f"{fmt(A['dleLmin'], 1)} / {fmt(A['netzLmin'], 1)}", "l/min",
-                 f"erste {fmt(A['dleLmin'], 1)} l/min über DLE auf {fmt(A['dleStufe'])} °C, {fmt(A['netzLmin'], 1)} l/min über "
-                 f"Bypass mit {fmt(A['netzTemp'])} °C → Mischung {fmt(A['mischTemp'])} °C"),
+                 f"erste {fmt(A['dleLmin'], 1)} l/min über DLE auf {_js(A['dleStufe'])} °C, {fmt(A['netzLmin'], 1)} l/min über "
+                 f"Bypass mit {fmt(A['netzTemp'])} °C → Mischung {fmt(A['mischTemp'])} °C (primär)"),
                 ("DLE-Leistung (Boost)", f"{fmt(A['zuheizerKW'], 1)} / {fmt(A['zuheizerMaxKW'])}", "kW", leistung),
                 ("Mischtemperatur (Zapf)", fmt(A["mischTemp"]), "°C", ziel),
             ]
         rows[1:1] = ins
+    exp = (f" · Expertenmodus: {fmt(A['expertKW'])} kW Nachladung (statt {fmt(A['nachladeNorm'])} kW Grundlast) → "
+           f"{fmt(A['pufferVolNorm'])} l ohne Expertenmodus") if A.get("expertActive") else ""
     if A["four"]:
-        ww, hz = puffer_produkt(A["wwPufferVol"]), puffer_produkt(A["heizPufferVol"])
         rows += [
-            ("→ Puffer Trinkwasser", fmt(A["wwPufferVol"]), "l", f"deckt die Warmwasser-Zapfspitzen (GLZ, Totzeit {fmt(A['tTot'])} min)"),
-            ("→ Auswahl Puffer Trinkwasser (Bosch)", ww["text"], "",
-             (f"Kombination {ww['liter']} l · " if ww["anzahl"] > 1 else "nächste lieferbare Baugröße · ")
-             + f"aufgerundet aus {fmt(A['wwPufferVol'])} l"),
-            ("→ Puffer Heizung", fmt(A["heizPufferVol"]), "l",
-             f"Taktschutz (VDI 4645): Heizleistung × {fmt(A['heizTueber'])} min Mindestlaufzeit / (1,163 × {fmt(A['heizDt'])} K)"),
-            ("→ Auswahl Puffer Heizung (Bosch)", hz["text"], "",
-             (f"Kombination {hz['liter']} l · " if hz["anzahl"] > 1 else "nächste lieferbare Baugröße · ")
-             + f"aufgerundet aus {fmt(A['heizPufferVol'])} l"),
+            ("→ Puffer Trinkwasser (berechnet)", fmt(A["wwPufferVol"]), "l",
+             f"deckt die Warmwasser-Zapfspitzen (GLZ, Totzeit {fmt(A['tTot'])} min) · Speicherwahl durch den Planer{exp}"),
+            ("→ Puffer Heizung (berechnet)", fmt(A["heizPufferVol"]), "l",
+             f"Taktschutz (VDI 4645): Heizleistung × {fmt(A['heizTueber'])} min Mindestlaufzeit / (1,163 × "
+             f"{fmt(A['heizDt'])} K) · Speicherwahl durch den Planer"),
             ("Netzpumpe Trinkwasser", fmt(A["wwPumpV"], 1), "m³/h", "Volumenstrom TWW-Kreis bei Spitzenlast"),
             ("Netzpumpe Heizung", fmt(A["heizPumpV"], 1), "m³/h", "Volumenstrom Heizkreis bei Auslegungslast"),
         ]
     else:
-        pp = puffer_produkt(A["pufferVol"])
-        rows += [
-            ("→ Pufferspeicher-Volumen", fmt(A["pufferVol"]), "l", f"Bereitschaftsvolumen inkl. Totzeit {fmt(A['tTot'])} min"),
-            ("→ Auswahl Pufferspeicher (Bosch)", pp["text"], "",
-             (f"Kombination {pp['liter']} l (min. Überschuss) · " if pp["anzahl"] > 1 else "nächste lieferbare Baugröße · ")
-             + f"aufgerundet aus {fmt(A['pufferVol'])} l (Reihe 500/750/1000/1500)"),
-        ]
+        rows.append(("→ Pufferspeicher-Volumen (berechnet)", fmt(A["pufferVol"]), "l",
+                     f"Bereitschaftsvolumen inkl. Totzeit {fmt(A['tTot'])} min · Speicherwahl durch den Planer{exp}"))
     return rows
 
 
 def anlage_note(A: dict) -> str:
     if A["four"]:
-        return ("4-Leiter: Heizung und Trinkwasser hydraulisch getrennt – je eigener Puffer und eigene Netzpumpe. "
-                "Der Trinkwasser-Puffer deckt die Zapfspitzen, der Heizungs-Puffer dient als Bereitschaftsvolumen. "
-                f"Kennwerte: Reduktionsfaktor {A['kRed']}, Totzeit {fmt(A['tTot'])} min, Wiederaufheizzeit {fmt(A['tWied'])} min.")
-    return ("Kessel richtet sich nach der HEIZUNG; Warmwasserspitzen deckt der Puffer. "
-            f"Kennwerte: Reduktionsfaktor {A['kRed']}, Totzeit {fmt(A['tTot'])} min, Wiederaufheizzeit {fmt(A['tWied'])} min. "
-            "„entnommene Wärmemenge“ in **kWh**. Rechenweg 1:1 aus dem Bosch-HIU-Tool.")
+        txt = ("4-Leiter: Heizung und Trinkwasser hydraulisch getrennt – je eigener Puffer und eigene Netzpumpe. "
+               "Der Trinkwasser-Puffer deckt die Zapfspitzen, der Heizungs-Puffer dient als Bereitschaftsvolumen. "
+               f"Kennwerte: Reduktionsfaktor {A['kRed']}, Totzeit {fmt(A['tTot'])} min, Wiederaufheizzeit {fmt(A['tWied'])} min.")
+    else:
+        txt = ("Kessel richtet sich nach der HEIZUNG; Warmwasserspitzen deckt der Puffer. "
+               f"Kennwerte: Reduktionsfaktor {A['kRed']}, Totzeit {fmt(A['tTot'])} min, Wiederaufheizzeit {fmt(A['tWied'])} min. "
+               "„entnommene Wärmemenge“ in **kWh**. Rechenweg 1:1 aus dem Bosch-HIU-Tool.")
+    if not A["zuheizerOn"]:
+        return txt
+    pwt, tz, ziel = fmt(A["pwtGraedigkeit"]), _js(A["zapfTemp"]), fmt(A["Tziel"])
+    if A["dleStufeZuNiedrig"]:
+        return txt + (f"\n\n**⚠ DLE-Stufe zu niedrig:** Die gewählte Stufe ({_js(A['dleStufe'])} °C) liegt nicht über "
+                      f"Zapftemperatur + {pwt} K PWT-Grädigkeit ({ziel} °C). Der Booster kann nicht genug hochmischen – wähle "
+                      "eine höhere Stufe (53 oder 60 °C).")
+    if A["zuheizerWirkungslos"]:
+        return txt + (f"\n\n**DLE nicht erforderlich:** Die Netztemperatur an der Station ({fmt(A['netzTemp'])} °C) liegt "
+                      f"bereits ≥ Zapftemperatur {tz} °C + {pwt} K PWT-Grädigkeit ({ziel} °C) – sekundär kommt die "
+                      "Zapftemperatur an. Der Booster wird erst bei niedrigerer Netztemperatur nötig.")
+    rest = (f"die restlichen {fmt(A['netzLmin'], 1)} l/min laufen über den Bypass ({fmt(A['netzTemp'])} °C)"
+            if A["netzLmin"] > 0.05 else "bei ≤ 8 l/min läuft die ganze Menge über den DLE")
+    sek = A.get("mischTempSek", A["zapfTemp"])
+    return txt + (f"\n\n**DLE-Booster (Flow 7000 HPS):** Das Netz liefert {fmt(A['netzTemp'])} °C an die Station. Wegen "
+                  f"~{pwt} K Grädigkeit über den Plattenwärmetauscher muss der DLE primär auf {ziel} °C heben (Zapftemp "
+                  f"{tz} °C + {pwt} K). Er erwärmt die ersten {fmt(A['dleLmin'], 1)} l/min auf Stufe {_js(A['dleStufe'])} °C; "
+                  f"{rest}. Ergebnis: Mischtemperatur {fmt(A['mischTemp'])} °C primär ({fmt(sek)} °C sekundär). Er liefert "
+                  f"{fmt(A['zuheizerKW'], 1)} kW von {fmt(A['zuheizerMaxKW'])} kW."
+                  + (" **Klasse ausgeschöpft** – Mischtemperatur wird nicht ganz erreicht." if A["zuheizerErschoepft"] else "")
+                  + " **Der DLE ist ein lokaler Spitzen-Booster und entlastet die zentrale Auslegung (Kessel/Puffer) nicht** – "
+                  "der Erzeuger wird auf die volle Netzleistung ausgelegt.")
 
 
 def dle_cell_text(c: dict) -> str:
@@ -141,22 +166,29 @@ def dle_rows_text(rows: list) -> list:
 
 
 def dle_fazit(A: dict) -> tuple[str, str]:
-    """(Zustand, Text) für die aktuelle DLE-Kombination."""
-    c = dle_cell(A["netzTemp"], A["dleStufe"], A["zapfLmin"], A["zapfTemp"], A["zuheizerMaxKW"])
-    v, tn, tz, kl = fmt(A["zapfLmin"]), fmt(A["netzTemp"]), fmt(A["zapfTemp"]), fmt(A["zuheizerMaxKW"])
+    """(Zustand, Text) für die aktuelle DLE-Kombination (V56: Ziel primär = Zapftemp + PWT-Grädigkeit)."""
+    pwt = A.get("pwtGraedigkeit", 5)
+    c = dle_cell(A["netzTemp"], A["dleStufe"], A["zapfLmin"], A["zapfTemp"], A["zuheizerMaxKW"], pwt)
+    tn, tz, kl, stufe = fmt(A["netzTemp"]), fmt(A["zapfTemp"]), fmt(A["zuheizerMaxKW"]), _js(A["dleStufe"])
+    ziel = A["zapfTemp"] + pwt
     if c["state"] == "none":
-        return "none", (f"**In dieser Konfiguration wird der DLE nicht gebraucht:** Die Netztemperatur an der Station ({tn} °C "
-                        f"= Versorgungs-VL, kommt 1:1 an der Station an) erreicht bereits die Zapftemperatur {tz} °C – es muss "
-                        "nichts beigemischt werden. Der DLE arbeitet erst, wenn die Netztemperatur **unter** der Zapftemperatur "
-                        "liegt – dann eine niedrigere Versorgungs-VL wählen (mit HPS 40–50 °C).")
+        if A["netzTemp"] >= ziel - 0.1:
+            return "none", (f"**In dieser Konfiguration wird der DLE nicht gebraucht:** Die Netztemperatur an der Station "
+                            f"({tn} °C) liegt bereits ≥ Zapftemperatur {tz} °C + {fmt(pwt)} K PWT-Grädigkeit = {fmt(ziel)} °C "
+                            "– sekundär kommt die Zapftemperatur an, es muss nichts nachgeheizt werden.")
+        return "none", (f"**Stufe nicht nutzbar:** Die gewählte Stufe {stufe} °C liegt nicht über der Netztemperatur {tn} °C – "
+                        "der DLE kann nichts hochheizen. Höhere Stufe wählen.")
     if c["state"] == "ok":
-        return "ok", (f"**Passt:** Für {v} l/min von {tn} °C auf {tz} °C braucht der DLE {dle_cell_text(c)} – das liegt "
-                      f"innerhalb deiner {kl}-kW-Klasse.")
-    if c.get("warn"):
-        return "over", (f"**Achtung:** Mit Stufe {fmt(A['dleStufe'])} °C erreicht der DLE bei {v} l/min die Zapftemperatur "
-                        f"{tz} °C nicht – der 8-l/min-Teilstrom ist zu klein. Höhere DLE-Stufe wählen oder Netztemperatur anheben.")
-    return "over", (f"**Achtung:** Für {v} l/min von {tn} °C auf {tz} °C bräuchte der DLE {dle_cell_text(c)} – das übersteigt "
-                    f"deine {kl}-kW-Klasse. Größere Klasse (13 kW) wählen oder Netztemperatur anheben.")
+        return "ok", (f"**Passt:** Der DLE hebt die ersten {fmt(min(A['zapfLmin'], 8))} l/min auf Stufe {stufe} °C und liefert "
+                      f"{dle_cell_text(c)} (in der {kl}-kW-Klasse). Mischtemperatur {fmt(c['misch'])} °C primär → "
+                      f"{fmt(c['misch'] - pwt)} °C sekundär (Ziel {tz} °C erreicht).")
+    if c["state"] == "warn":
+        return "warn", (f"**Leistung wird geliefert, Ziel knapp verfehlt:** Der DLE liefert auf Stufe {stufe} °C "
+                        f"{dle_cell_text(c)}, die Mischung erreicht aber nur {fmt(c['misch'])} °C primär "
+                        f"({fmt(c['misch'] - pwt)} °C sekundär statt {tz} °C). Für die volle Zapftemperatur eine höhere "
+                        "Stufe wählen oder die Netztemperatur anheben.")
+    return "over", (f"**Über der Klasse:** Auf Stufe {stufe} °C bräuchte der DLE {dle_cell_text(c)} – das übersteigt deine "
+                    f"{kl}-kW-Klasse. Größere Klasse (13 kW) wählen oder die Zapfmenge/Netztemperatur anpassen.")
 
 
 def inputs_table(inp: Inputs, meta: dict) -> pd.DataFrame:
@@ -211,7 +243,7 @@ def excel_bytes(inp: Inputs, meta: dict, results: list, straenge: list, preise: 
                        "Δp [mbar]": z["dp"] / 100} for z in h["pfad"]]).to_excel(
             xw, sheet_name="Hydraulik", index=False, startrow=2)
         pd.DataFrame([[f"Förderhöhe {h['bar']:.2f} bar · V̇ {h['V']:.2f} m³/h · Netzpumpenmodul "
-                       f"{h['nm']['typ'] if h['nm'] else 'individuell'} (Erweiterung über V55)"],
+                       f"{h['nm']['typ'] if h['nm'] else 'individuell'} (Erweiterung über V56)"],
                       ["Ungünstigster Fließweg (einfach):"]]).to_excel(xw, sheet_name="Hydraulik", index=False,
                                                                         header=False)
         start = len(h["pfad"]) + 5

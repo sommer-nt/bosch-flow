@@ -14,6 +14,7 @@ from .data import DIN4708, DIN_MIT, DIN_OHNE, DN_SERIES, NU, PIPES, PUFFER_SIZES
 KW_KALT = 10          # Kaltwassertemperatur [°C]
 HEIZ_RESERVE = 3      # kW Reserve über Geräte-Heizleistung
 NETZ_VERLUST = 0      # V53: kein pauschaler Netz-/Verteilverlust (Station = Keller-VL)
+PWT_GRAEDIGKEIT = 5   # V56: ~5 K Grädigkeit über den Platten-Wärmetauscher der Station (nur DLE-Logik)
 DLE_MAX_LMIN = 8      # über den DLE laufen immer die ersten 8 l/min
 K_RED = 0.7           # Reduktionsfaktor Heizung (HIU)
 
@@ -88,6 +89,8 @@ class Inputs:
     heizTueber: float = 10
     heizDt: float = 10
     zentral: str = "gemeinsam"     # 'gemeinsam' | 'getrennt'
+    expertMode: str = "0"          # V56: '1' = Expertenmodus (tatsächliche Nachladeleistung des Erzeugers)
+    expertKW: float = 0            # V56: Nachladeleistung kW; 0 = folgt der berechneten Erzeugerleistung
 
     def as_fields(self) -> dict:
         return {k: str(v) for k, v in asdict(self).items()}
@@ -269,7 +272,7 @@ def build_params(inp: Inputs) -> dict:
     zuheizer_kw = max(0, _or(inp.zuheizerKW, 11))
     dle_stufe = max(35, _or(inp.dleStufe, 53))
     P.update(zuheizerOn=zuheizer_on, zuheizerMaxKW=zuheizer_kw, zuheizerAllowed=zuheizer_allowed,
-             dleStufe=dle_stufe, netzVerlust=NETZ_VERLUST, dleStufeZuNiedrig=None)
+             dleStufe=dle_stufe, netzVerlust=NETZ_VERLUST, dleStufeZuNiedrig=None, mischTempSek=None)
 
     # Versorgungs-VL (Keller)
     if ww_mode == "man":
@@ -288,15 +291,19 @@ def build_params(inp: Inputs) -> dict:
     P["tvl"] = P["vlKeller"]
     P["P_WW"] = P["zapfLmin"] * 60 / 1000 * 1.163 * (P["zapfTemp"] - KW_KALT)
     P["P_WW_full"] = P["P_WW"]
+    # V56: primärseitige Zieltemperatur = Zapftemperatur + PWT-Grädigkeit (sekundär kommt die Zapftemperatur an)
+    P["Tziel"] = P["zapfTemp"] + PWT_GRAEDIGKEIT
+    P["pwtGraedigkeit"] = PWT_GRAEDIGKEIT
 
     # Elektrischer Zuheizer (DLE) als Booster in der Wohnung
     off = dict(zuheizerNeed=0, zuheizerRestNetz=0, zuheizerErschoepft=False, entlastungKW=0)
     if zuheizer_on:
         vges = P["zapfLmin"]
-        if P["netzTemp"] >= P["zapfTemp"] - 0.1:
+        if P["netzTemp"] >= P["Tziel"] - 0.1:               # Netz reicht (inkl. PWT-Verlust)
             P.update(off, dleAktiv=False, zuheizerKW=0, dleLmin=0, netzLmin=vges, mischTemp=P["zapfTemp"],
                      zielErreicht=True, zuheizerWirkungslos=True)
-        elif dle_stufe <= P["zapfTemp"] + 0.1:
+        elif dle_stufe <= P["netzTemp"] + 0.1:             # Stufe nicht über der Netztemperatur
+
             P.update(off, dleAktiv=True, zuheizerKW=0, dleLmin=0, netzLmin=vges, mischTemp=P["netzTemp"],
                      zielErreicht=False, zuheizerWirkungslos=True, dleStufeZuNiedrig=True)
         else:
@@ -308,7 +315,8 @@ def build_params(inp: Inputs) -> dict:
             P["mischTemp"] = (dle_lmin * t_dle + bypass * P["netzTemp"]) / vges
             P.update(dleAktiv=True, zuheizerNeed=p_need, zuheizerKW=p_real,
                      zuheizerErschoepft=p_need > zuheizer_kw + 0.05, dleLmin=dle_lmin, netzLmin=bypass,
-                     zielErreicht=P["mischTemp"] >= P["zapfTemp"] - 0.5, zuheizerRestNetz=0, entlastungKW=0,
+                     mischTempSek=max(P["netzTemp"], P["mischTemp"] - PWT_GRAEDIGKEIT),
+                     zielErreicht=P["mischTemp"] >= P["Tziel"] - 0.5, zuheizerRestNetz=0, entlastungKW=0,
                      zuheizerWirkungslos=False)
     else:
         P.update(off, dleAktiv=False, zuheizerKW=0, dleLmin=0, netzLmin=P["zapfLmin"],
@@ -317,20 +325,51 @@ def build_params(inp: Inputs) -> dict:
     return P
 
 
-def _zentrale(P: dict, inp: Inputs, we: float) -> dict:
-    """Kessel & Puffer exakt HIU für ``we`` Wohnungen."""
+def experte_an(inp: Inputs) -> bool:
+    return str(inp.expertMode).strip().lower() in ("1", "true", "on")
+
+
+def _zentrale(P: dict, inp: Inputs, we: float, expert_kw: float = 0) -> dict:
+    """Kessel & Puffer exakt HIU für ``we`` Wohnungen. V56-Expertenmodus: statt der rechnerischen
+    Grundlast-Nachladung (1 − kRed)·qhk·WE die tatsächliche Nachladeleistung des Erzeugers ``expert_kw`` –
+    nur wirksam über der Grundlast, gedeckelt auf die WW-Spitzenleistung → kleinerer Puffer."""
     g = gz(we, P["glz"])
     t_tot = max(1, _or(inp.tTot, 5))
     t_wied = max(10, _or(inp.tWied, 30))
     t_spitz = _or(inp.tsp, 8)
     q_theor = P["P_WW"] * g + P["qhk"] * max(we - g, 0) * K_RED
     q_entn = q_theor * t_tot + (t_spitz - t_tot) * (20 * g - (1 - K_RED) * P["qhk"] * we)
-    puffer = (((q_theor * t_tot) + (t_spitz - t_tot) * (P["P_WW"] * g - (1 - K_RED) * P["qhk"] * we))
-              / (4.19 * 20 * 1000) * 60000) / 0.9
+    nachlade_norm = (1 - K_RED) * P["qhk"] * we
+    expert_on = experte_an(inp)
+    expert_kw = max(0, expert_kw or 0)
+    expert_aktiv = expert_on and expert_kw > nachlade_norm
+    nachlade = min(expert_kw, P["P_WW"] * g) if expert_aktiv else nachlade_norm
+
+    def puffer_mit(nl):
+        return (((q_theor * t_tot) + (t_spitz - t_tot) * (P["P_WW"] * g - nl)) / (4.19 * 20 * 1000) * 60000) / 0.9
+    puffer = puffer_mit(nachlade)
     qk_zus = max(q_entn / t_wied - (1 - K_RED) * P["qhk"] * we, 0)
     kessel = js_round(qk_zus + we * P["qhk"])
     return {"gz": g, "kRed": K_RED, "tTot": t_tot, "tWied": t_wied, "tSpitz": t_spitz, "Qtheor": q_theor,
-            "Qentn": q_entn, "pufferVol": max(0, puffer), "QKzus": qk_zus, "kesselQ": kessel}
+            "Qentn": q_entn, "pufferVol": max(0, puffer), "QKzus": qk_zus, "kesselQ": kessel,
+            "expertActive": expert_aktiv, "expertKW": expert_kw, "nachlade": nachlade, "nachladeNorm": nachlade_norm,
+            "pufferVolNorm": puffer_mit(nachlade_norm)}
+
+
+def experte_kw(inp: Inputs, straenge: list, active: int = 0) -> float:
+    """Wirksame Nachladeleistung im Expertenmodus (V56): ohne eigene Eingabe (0) folgt sie der berechneten
+    Erzeugerleistung des aktiven Strangs; eine eigene Eingabe wird auf 0 … max(50, 3 × Erzeugerleistung) begrenzt."""
+    if not experte_an(inp) or not straenge:
+        return max(0, _or(inp.expertKW, 0))
+    P = build_params(inp)
+    s = straenge[max(0, min(active, len(straenge) - 1))].normalized()
+    gemeinsam = (inp.zentral or "gemeinsam") == "gemeinsam" and len(straenge) > 1
+    we = sum(x.normalized().we for x in straenge) if gemeinsam else s.we
+    auto = js_round(_zentrale(P, inp, we)["kesselQ"])
+    eigen = _or(inp.expertKW, 0)
+    if not eigen:
+        return auto
+    return min(max(eigen, 0), max(50, auto * 3))
 
 
 # ---------------------------------------------------------------- Strang rechnen
@@ -364,7 +403,7 @@ def compute(inp: Inputs, strang: Strang, straenge: list | None = None, active: i
     n_str = len(straenge)
     all_we = sum(x.normalized().we for x in straenge)
     we_z = all_we if (zentral_mode == "gemeinsam" and n_str > 1) else total_we
-    z = _zentrale(P, inp, we_z)
+    z = _zentrale(P, inp, we_z, experte_kw(inp, straenge))
 
     four = P["system"] == "4"
     heat_load = we_z * P["qhk"]
@@ -377,8 +416,9 @@ def compute(inp: Inputs, strang: Strang, straenge: list | None = None, active: i
     keys = ("P_WW", "stationKW", "zapfLmin", "zuheizerOn", "zuheizerKW", "zuheizerMaxKW", "dleStufe", "netzTemp",
             "netzLmin", "dleLmin", "dleAktiv", "dleStufeZuNiedrig", "P_WW_full", "entlastungKW", "zapfTemp",
             "zuheizerNeed", "zuheizerRestNetz", "zuheizerErschoepft", "zuheizerWirkungslos", "mischTemp",
-            "zielErreicht", "tvl", "vlKeller", "vlKellerWW", "vlHeizFuehrt", "vlhk", "netzVerlust")
-    anlage = {**z, **{k: P[k] for k in keys}, "totalHeat": we_z * P["qhk"], "zuheizerLmin": P["zapfLmin"],
+            "zielErreicht", "tvl", "vlKeller", "vlKellerWW", "vlHeizFuehrt", "vlhk", "netzVerlust", "pwtGraedigkeit",
+            "Tziel")
+    anlage = {**z, **{k: P[k] for k in keys}, "mischTempSek": P["mischTempSek"], "totalHeat": we_z * P["qhk"], "zuheizerLmin": P["zapfLmin"],
               "wwmode": inp.wwmode or "std", "zentralMode": zentral_mode, "nStraenge": n_str, "weForZentrale": we_z,
               "four": four, "wwPufferVol": z["pufferVol"], "heizPufferVol": heiz_puffer, "heizPumpV": heiz_pump,
               "wwPumpV": ww_pump, "heatLoad": heat_load, "heizTueber": heiz_tueber, "heizDt": heiz_dt}
@@ -409,24 +449,28 @@ def gesamt_anlage(inp: Inputs, results: list) -> dict:
     if first["anlage"]["zentralMode"] == "getrennt":
         return {"we": gtot, "gz": None, "kesselQ": sum(r["anlage"]["kesselQ"] for r in results),
                 "pufferVol": sum(r["anlage"]["pufferVol"] for r in results), "getrennt": True}
-    z = _zentrale(first["P"], inp, gtot)
-    return {"we": gtot, "gz": z["gz"], "kesselQ": z["kesselQ"], "pufferVol": z["pufferVol"], "getrennt": False}
+    z = _zentrale(first["P"], inp, gtot, first["anlage"]["expertKW"])
+    return {"we": gtot, "gz": z["gz"], "kesselQ": z["kesselQ"], "pufferVol": z["pufferVol"], "getrennt": False,
+            "expertActive": z["expertActive"]}
 
 
-def dle_cell(t_net: float, t_dle: float, vges: float, t_zapf: float, max_kw: float) -> dict:
-    """Eine Zelle der DLE-Auslegungshilfe: nötige Leistung, um ``vges`` l/min auf Zapftemperatur zu mischen."""
-    if t_net >= t_zapf - 0.1:
+def dle_cell(t_net: float, t_dle: float, vges: float, t_zapf: float, max_kw: float,
+             pwt: float = PWT_GRAEDIGKEIT) -> dict:
+    """Eine Zelle der DLE-Auslegungshilfe (V56): Leistung, um den DLE-Teilstrom (max. 8 l/min) von der
+    Netztemperatur auf die Stufe zu heben; Zustand ok / warn (Ziel Zapftemp + PWT knapp verfehlt) / over (über
+    der kW-Klasse) / none (DLE nicht nötig oder Stufe nicht über der Netztemperatur)."""
+    t_ziel = t_zapf + pwt
+    if t_net >= t_ziel - 0.1:
         return {"txt": "nicht nötig", "state": "none"}
     if t_dle <= t_net + 0.1:
         return {"txt": "—", "state": "none"}
     dle_lmin = min(vges, DLE_MAX_LMIN)
     bypass = max(0, vges - DLE_MAX_LMIN)
-    misch_max = (dle_lmin * t_dle + bypass * t_net) / vges
-    if misch_max < t_zapf - 0.05:
-        return {"txt": "Stufe zu niedrig", "state": "over", "warn": True,
-                "kw": dle_lmin * 60 / 1000 * 1.163 * (t_dle - t_net)}
-    need = vges * 60 / 1000 * 1.163 * (t_zapf - t_net)
-    return {"txt": None, "state": "ok" if need <= max_kw + 0.05 else "over", "kw": need}
+    p_stufe = dle_lmin * 60 / 1000 * 1.163 * (t_dle - t_net)
+    misch = (dle_lmin * t_dle + bypass * t_net) / vges
+    ziel_ok = misch >= t_ziel - 0.05
+    state = "over" if p_stufe > max_kw + 0.05 else "warn" if not ziel_ok else "ok"
+    return {"txt": None, "state": state, "kw": p_stufe, "misch": misch, "zielOk": ziel_ok}
 
 
 def dle_table(A: dict) -> list:
@@ -434,7 +478,8 @@ def dle_table(A: dict) -> list:
     tn_real = js_round(A["netzTemp"])
     temps = sorted({t for t in (35, 40, 45, 50) if abs(t - tn_real) >= 2} | {tn_real})
     return [{"netzTemp": t, "aktuell": t == tn_real,
-             "cells": {stufe: dle_cell(t, stufe, A["zapfLmin"], A["zapfTemp"], A["zuheizerMaxKW"])
+             "cells": {stufe: dle_cell(t, stufe, A["zapfLmin"], A["zapfTemp"], A["zuheizerMaxKW"],
+                                       A.get("pwtGraedigkeit", PWT_GRAEDIGKEIT))
                        for stufe in (48, 53, 60)}} for t in temps]
 
 
