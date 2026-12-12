@@ -27,6 +27,18 @@ Es gibt zwei Versionen mit identischem Rechenweg:
 | Export | PDF (Druck), Projekt-JSON | PDF-Auslegungsbericht, Projekt-JSON, Excel |
 | Projektdateien | `.json` | dasselbe `.json`-Format, in beide Richtungen austauschbar |
 
+## Offline-Version mit 3D-Modell (eine HTML-Datei)
+
+```bash
+python tools/build_offline.py      # → dist/Bosch_Flow_Offline.html (~5 MB)
+```
+
+Die Datei enthält den kompletten Rechner aus `index.html` (Rechenweg unverändert) plus das interaktive
+3D-Modell des Rohrnetzes (Farbe nach Geschwindigkeit oder Nennweite, Gebäudehülle, alle Stränge / aktiver Strang),
+die Bosch-Piktogramme und plotly.js – alles eingebettet. Doppelklick genügt, kein Server, kein Internet.
+Quelle des 3D-Teils: `offline/modell3d.js` (JavaScript-Fassung von `bosch_flow/modell3d.py`).
+Nach einer neuen `index.html` die Datei einfach neu bauen.
+
 ## Python-Version starten
 
 ```bash
@@ -118,6 +130,8 @@ tests/
   golden.json           Referenzwerte, direkt aus index.html berechnet
   test_calc.py          vergleicht Python mit den Referenzwerten
 tools/make_golden.py    erzeugt golden.json neu aus index.html (Headless-Chromium)
+tools/build_offline.py  baut dist/Bosch_Flow_Offline.html (index.html + 3D-Modell + plotly.js)
+offline/modell3d.js     3D-Modell für die Offline-Version
 ```
 
 Den Rechenkern kann man auch ohne Oberfläche nutzen:
