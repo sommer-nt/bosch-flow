@@ -21,3 +21,10 @@ def test_offline_build(tmp_path):
     # keine externen Dateien mehr nötig (Icons eingebettet, keine Skript-Quellen)
     assert "'icons/" not in html
     assert not re.search(r"<script[^>]+src=", html)
+
+
+def test_christmas_edition(tmp_path):
+    html = build_offline.bauen(tmp_path / "xmas.html", christmas=True).read_text(encoding="utf-8")
+    assert "BoschFlow3DExtras" in html and "Christmas Edition" in html
+    normal = build_offline.bauen(tmp_path / "normal.html").read_text(encoding="utf-8")
+    assert "BoschFlow3DExtras=function" not in normal and "xmasSnow" not in normal

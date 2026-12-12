@@ -38,6 +38,8 @@ Die Datei enthält den kompletten Rechner aus `index.html` (Rechenweg unverände
 die Bosch-Piktogramme und plotly.js – alles eingebettet. Doppelklick genügt, kein Server, kein Internet.
 Quelle des 3D-Teils: `offline/modell3d.js` (JavaScript-Fassung von `bosch_flow/modell3d.py`).
 Nach einer neuen `index.html` die Datei einfach neu bauen.
+`python tools/build_offline.py --christmas` baut die Christmas Edition (Christbaum im 3D-Modell, Schneefall) nach
+`dist/Bosch_Flow_Christmas.html` – Rechner identisch.
 
 ## Python-Version starten
 

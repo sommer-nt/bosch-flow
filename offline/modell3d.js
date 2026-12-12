@@ -246,6 +246,10 @@ function modell(results,o){
     marker:{size:5,symbol:'square',color:dunkel?'#151d25':'#ffffff',line:{color:dunkel?'#4fa3e0':'#005691',width:2}}});
   data.push({type:'scatter3d',x:infos.x,y:infos.y,z:infos.z,mode:'markers',hovertext:infos.t,hoverinfo:'text',showlegend:false,
     marker:{size:7,color:'rgba(0,0,0,0)'}});
+  // Erweiterungspunkt für Sonder-Editionen (z. B. Weihnachten): zusätzliche Spuren neben dem Gebäude
+  if(typeof window.BoschFlow3DExtras==='function')
+    window.BoschFlow3DExtras(data,{k0,k1,ky0,ky1,zg:ETAGE-0.25,boden:zh.boden,dunkel,huelle,
+      hoch:Math.max(...auswahl.map(i=>results[i].floors+1))*ETAGE});
   const sei=seiten(data);
   const zoom=huelle?1+0.32*Math.min(1,Math.max(0,(sei.z/sei.x-0.45)/0.55)):1;
   const achse={visible:false,showbackground:false,showgrid:false,zeroline:false,showspikes:false};

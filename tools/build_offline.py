@@ -2,6 +2,7 @@
 plus interaktives 3D-Modell (offline/modell3d.js) und eingebettetes plotly.js – ohne Server, ohne Internet.
 
     python tools/build_offline.py            # schreibt dist/Bosch_Flow_Offline.html
+    python tools/build_offline.py --christmas  # Christmas Edition: dist/Bosch_Flow_Christmas.html
 """
 from __future__ import annotations
 
@@ -15,7 +16,9 @@ import plotly
 ROOT = Path(__file__).resolve().parent.parent
 QUELLE = ROOT / "index.html"
 MODUL = ROOT / "offline" / "modell3d.js"
+XMAS = ROOT / "offline" / "christmas.js"
 ZIEL = ROOT / "dist" / "Bosch_Flow_Offline.html"
+ZIEL_XMAS = ROOT / "dist" / "Bosch_Flow_Christmas.html"
 ICONS = ROOT / "bosch_flow" / "daten" / "icons"
 # optionale Icon-Dateien der index.html → Bosch-Piktogramme der App, eingebettet
 ICON_DATEIEN = {"icons/station.svg": "station.svg", "icons/pump.svg": "pumpe.svg",
@@ -36,9 +39,16 @@ STIL = """<style>
   @media print{#m3dCard{break-inside:avoid}}
 </style>
 """
+XMAS_STIL = """<style>
+  #xmasSnow{position:fixed;inset:0;pointer-events:none;z-index:9998}
+  .tagpill.xmas{background:linear-gradient(90deg,#b3001b,#1e7d3a);color:#fff;border:0;font-weight:700}
+  header.top{box-shadow:inset 0 -3px 0 #e20015, inset 0 -6px 0 #1e7d3a}
+  @media print{#xmasSnow{display:none}}
+</style>
+"""
 
 
-def bauen(ziel: Path = ZIEL) -> Path:
+def bauen(ziel: Path = ZIEL, christmas: bool = False) -> Path:
     html = QUELLE.read_text(encoding="utf-8")
     anker = '<div class="card" id="tableCard">'
     if anker not in html:
@@ -48,9 +58,17 @@ def bauen(ziel: Path = ZIEL) -> Path:
         daten = base64.b64encode((ICONS / datei).read_bytes()).decode()
         html = html.replace(f"'{alt}'", f"'data:image/svg+xml;base64,{daten}'", 1)
     html = html.replace("</head>", STIL + "</head>", 1)
-    html = re.sub(r"<title>(.*?)</title>", r"<title>\1 (Offline mit 3D)</title>", html, count=1)
+    zusatz = "Christmas Edition 🎄" if christmas else "Offline mit 3D"
+    html = re.sub(r"<title>(.*?)</title>", rf"<title>\1 ({zusatz})</title>", html, count=1)
+    if christmas:
+        html = html.replace("</head>", XMAS_STIL + "</head>", 1)
+        html = html.replace('<div class="tagpill">läuft offline im Browser</div>',
+                            '<div class="tagpill xmas">🎄 Christmas Edition</div>', 1)
+        html = html.replace("3D-Modell Rohrnetz<", "3D-Modell Rohrnetz 🎄<", 1)
     plotly_js = PLOTLY.read_text(encoding="utf-8").replace("</script", "<\\/script")
     modul = MODUL.read_text(encoding="utf-8")
+    if christmas:
+        modul = XMAS.read_text(encoding="utf-8") + "\n" + modul
     skripte = f"<script>{plotly_js}</script>\n<script>\n{modul}\n</script>\n"
     pos = html.rfind("</body>")
     html = html[:pos] + skripte + html[pos:]
@@ -60,5 +78,7 @@ def bauen(ziel: Path = ZIEL) -> Path:
 
 
 if __name__ == "__main__":
-    p = bauen(Path(sys.argv[1]) if len(sys.argv) > 1 else ZIEL)
+    args = [a for a in sys.argv[1:] if a != "--christmas"]
+    xmas = "--christmas" in sys.argv[1:]
+    p = bauen(Path(args[0]) if args else (ZIEL_XMAS if xmas else ZIEL), christmas=xmas)
     print(f"{p} ({p.stat().st_size / 1e6:.1f} MB)")
