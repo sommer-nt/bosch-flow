@@ -39,6 +39,12 @@ KARTE = """
 STIL = """<style>
   #m3dCard h2{flex-wrap:wrap;row-gap:6px}
   #m3dCard .seg button{padding:5px 10px}
+  .m3d-hinweis{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.72);color:#fff;
+    padding:10px 16px;font-size:14px;pointer-events:none;opacity:0;transition:opacity .25s;z-index:5;white-space:nowrap}
+  .m3d-hinweis.an{opacity:1}
+  #m3dPlot.ruhend .gl-container,#m3dPlot.ruhend canvas,#m3dPlot.ruhend .svg-container{pointer-events:none!important;touch-action:pan-y!important}
+  .m3d-aktiv{position:absolute;right:10px;top:10px;z-index:6;border:0;background:#007bc0;color:#fff;font:inherit;font-size:13px;
+    font-weight:700;padding:9px 14px;cursor:pointer}
   @media print{#m3dCard{display:none!important}}
 </style>
 """

@@ -45,6 +45,8 @@ Die Xmas Edition hat zusätzlich einen Christbaum im 3D-Modell und Schneefall �
 **V57 (HTML-Ausgabe, Rechenkern V56 unverändert):** Bosch-Design (ruhig: Farbband nur dünn ganz oben), 3D-Modell ganz oben,
 Diagramm von Anfang an in voller Breite (auch in `index.html` behoben), alle Auswahlfelder vollständig lesbar
 (breitere Eingabespalte; am Handy steht ein zu langer Eintrag zusätzlich unter dem Feld), keine waagerechte Scrollleiste am Handy.
+3D-Modell (HTML und Streamlit): Mausrad scrollt die Seite weiter statt im Modell hängenzubleiben, Zoomen mit Strg/⌘ + Mausrad
+oder Trackpad-Pinch; am Handy scrollt Wischen die Seite, gedreht wird nach „Tippen zum Drehen“.
 
 ## Python-Version starten
 

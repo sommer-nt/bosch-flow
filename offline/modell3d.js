@@ -279,12 +279,12 @@ function zeichne(){
   const pumpeInfo=`Volumenstrom ${fmt(gs.Vtot,2)} m³/h · Anschluss ${gs.dim}`;
   const fig=modell(results,{pos:TOPO_POS,modus:M3D.modus,dunkel,nur,quelle:val('waermequelle')||'kessel',
     huelle:M3D.huelle,pumpeInfo,hoehe:window.innerWidth<700?460:640});
-  Plotly.react(el,fig.data,fig.layout,{displaylogo:false,responsive:true,locale:'de',
+  Plotly.react(el,fig.data,fig.layout,{displaylogo:false,responsive:true,locale:'de',scrollZoom:false,
     modeBarButtonsToRemove:['resetCameraLastSave3d'],toImageButtonOptions:{filename:'Bosch_Flow_3D',scale:2}});
   const note=document.getElementById('m3dNote');
   if(note) note.innerHTML=`${results.length>1&&nur==null?'Alle <b>'+results.length+'</b> Stränge':'Strang <b>'+((nur??0)+1)+'</b>'} · Rohrdicke nach Nennweite, Farbe nach `+
     (M3D.modus==='v'?'Ausnutzung v / v<sub>max</sub> ('+fmt(R0.P.vmax,1)+' m/s)':'Nennweite')+
-    '. Ziehen = drehen, Mausrad = zoomen, Rohr/Station überfahren = Werte. Darstellung schematisch, nicht maßstäblich.';
+    '. Ziehen = drehen, Strg + Mausrad (oder Zwei-Finger-Zoom) = zoomen, Rohr/Station überfahren = Werte. Darstellung schematisch, nicht maßstäblich.';
   const sAkt=document.getElementById('m3dUmfang'); if(sAkt) sAkt.style.display=results.length>1?'':'none';
 }
 let raf=0;
@@ -294,7 +294,40 @@ function seg3(id,werte,key){
   box.querySelectorAll('button').forEach((b,q)=>{ b.classList.toggle('active',M3D[key]===werte[q]);
     b.onclick=()=>{ M3D[key]=werte[q]; try{localStorage.setItem('boschFlow.m3d',JSON.stringify(M3D));}catch(e){} seg3(id,werte,key); zeichne(); }; });
 }
+/* Mausrad: normales Scrollen bewegt immer die Seite weiter (kein Hängenbleiben im 3D-Bild).
+   Zoomen nur mit Strg/⌘ + Mausrad bzw. Trackpad-Pinch (der Browser meldet das als Strg + Rad). */
+function radSteuerung(){
+  const el=document.getElementById('m3dPlot'); if(!el||el._radAn) return; el._radAn=true;
+  el.style.position='relative';
+  const hinweis=document.createElement('div');
+  hinweis.className='m3d-hinweis';
+  hinweis.textContent=(/Mac|iPhone|iPad/.test(navigator.platform)?'⌘':'Strg')+' + Mausrad zum Zoomen';
+  el.appendChild(hinweis);
+  let timer=0;
+  el.addEventListener('wheel',e=>{
+    if(e.ctrlKey||e.metaKey){
+      e.preventDefault(); e.stopPropagation();
+      const sc=el._fullLayout&&el._fullLayout.scene; if(!sc||!sc._scene) return;
+      const cam=sc._scene.getCamera(), f=Math.exp(Math.max(-60,Math.min(60,e.deltaY))*0.0025);
+      const eye=cam.eye; Plotly.relayout(el,{'scene.camera':{...cam,eye:{x:eye.x*f,y:eye.y*f,z:eye.z*f}}});
+    }else{
+      e.stopPropagation();   // erreicht Plotly nicht → kein preventDefault, die Seite scrollt normal weiter
+      hinweis.classList.add('an'); clearTimeout(timer); timer=setTimeout(()=>hinweis.classList.remove('an'),1100);
+    }
+  },{capture:true,passive:false});
+  // Touch (Handy/Tablet): Wischen scrollt die Seite; erst nach Antippen lässt sich das Modell drehen.
+  if(window.matchMedia&&matchMedia('(pointer: coarse)').matches){
+    el.classList.add('ruhend');
+    const knopf=document.createElement('button'); knopf.type='button'; knopf.className='m3d-aktiv';
+    knopf.textContent='Tippen zum Drehen'; el.appendChild(knopf);
+    const fertig=()=>{ el.classList.add('ruhend'); knopf.textContent='Tippen zum Drehen'; };
+    knopf.addEventListener('click',e=>{ e.stopPropagation();
+      if(el.classList.contains('ruhend')){ el.classList.remove('ruhend'); knopf.textContent='Fertig'; } else fertig(); });
+    document.addEventListener('touchstart',e=>{ if(!el.contains(e.target)) fertig(); },{passive:true});
+  }
+}
 function start(){
+  radSteuerung();
   seg3('m3dModus',['v','dn'],'modus'); seg3('m3dHuelle',[true,false],'huelle'); seg3('m3dUmfang',['alle','aktiv'],'umfang');
   const kp=document.getElementById('kpis');
   if(kp) new MutationObserver(planen).observe(kp,{childList:true,subtree:true,characterData:true});

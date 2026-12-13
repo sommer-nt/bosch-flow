@@ -8,6 +8,8 @@ Eine kleine Streamlit-Komponente (components v2), die im Browser des Nutzers lä
 - merkt sich die Anmeldung (Prüfwert, nicht das Passwort) nur für diesen Tab (sessionStorage): Der Neuladen beim
   Farbwechsel fragt nicht erneut nach dem Passwort, nach dem Schließen von Tab bzw. Browser schon; „Abmelden“
   löscht den Prüfwert.
+- 3D-Modelle: Das Mausrad scrollt die Seite weiter, statt im 3D-Bild hängenzubleiben; gezoomt wird mit Strg/⌘ + Mausrad
+  (bzw. Trackpad-Pinch). Am Handy scrollt Wischen die Seite, gedreht wird nach Antippen von „Tippen zum Drehen“.
 Die Daten bleiben im Browser des Nutzers und gehen nicht an den Server.
 """
 from __future__ import annotations
@@ -31,6 +33,42 @@ export default function (component) {
   const LOGIN = "%LOGIN%";
   const THEME = `stActiveTheme-${window.location.pathname}-v2`;
   const btn = parentElement.querySelector(".theme");
+  if (!window.__bfRad) {                 // einmal je Seite: Mausrad/Touch über 3D-Modellen
+    window.__bfRad = true;
+    const ist3d = (t) => { const g = t && t.closest && t.closest(".js-plotly-plot");
+                           return g && g._fullLayout && g._fullLayout.scene ? g : null; };
+    const hint = document.createElement("div");
+    hint.textContent = (/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘" : "Strg") + " + Mausrad zum Zoomen";
+    hint.style.cssText = "position:fixed;z-index:99999;pointer-events:none;background:rgba(0,0,0,.72);color:#fff;" +
+      "padding:8px 14px;font:14px sans-serif;opacity:0;transition:opacity .25s;transform:translate(-50%,-50%)";
+    document.body.appendChild(hint);
+    let timer = 0;
+    document.addEventListener("wheel", (e) => {
+      const g = ist3d(e.target); if (!g || e.ctrlKey || e.metaKey) return;   // Strg/⌘: Plotly zoomt
+      e.stopPropagation();                                                     // sonst: Seite scrollt weiter
+      hint.style.left = e.clientX + "px"; hint.style.top = e.clientY + "px"; hint.style.opacity = "1";
+      clearTimeout(timer); timer = setTimeout(() => { hint.style.opacity = "0"; }, 1100);
+    }, { capture: true, passive: true });
+    if (window.matchMedia && matchMedia("(pointer: coarse)").matches) {
+      const st = document.createElement("style");
+      st.textContent = ".js-plotly-plot.bf-ruhend .gl-container,.js-plotly-plot.bf-ruhend canvas{pointer-events:none!important}" +
+        ".bf-drehen{position:absolute;right:8px;top:8px;z-index:6;border:0;background:#007bc0;color:#fff;font:700 13px sans-serif;padding:9px 14px}";
+      document.head.appendChild(st);
+      const vorbereiten = () => document.querySelectorAll(".js-plotly-plot").forEach((g) => {
+        if (!g._fullLayout || !g._fullLayout.scene || g.querySelector(".bf-drehen")) return;
+        g.classList.add("bf-ruhend");
+        const k = document.createElement("button"); k.type = "button"; k.className = "bf-drehen"; k.textContent = "Tippen zum Drehen";
+        k.addEventListener("click", (e) => { e.stopPropagation(); const an = g.classList.toggle("bf-ruhend");
+          k.textContent = an ? "Tippen zum Drehen" : "Fertig"; });
+        g.style.position = "relative"; g.appendChild(k);
+      });
+      document.addEventListener("touchstart", (e) => document.querySelectorAll(".js-plotly-plot").forEach((g) => {
+        const k = g.querySelector(".bf-drehen"); if (k && !g.contains(e.target)) { g.classList.add("bf-ruhend"); k.textContent = "Tippen zum Drehen"; }
+      }), { passive: true });
+      new MutationObserver(vorbereiten).observe(document.body, { childList: true, subtree: true });
+      vorbereiten();
+    }
+  }
   if (!parentElement.__init) {
     parentElement.__init = true;
     let v = "", a = "";

@@ -1018,7 +1018,7 @@ def dialog_3d() -> None:
                        f"Betriebspunkt V̇ {fmt(h['V'], 2)} m³/h · {fmt(h['bar'], 2)} bar (≈ {fmt(h['H'], 1)} m)", huelle)
     st.plotly_chart(fig, width="stretch", key="m3d_voll", theme=None,
                     config={"displaylogo": False, "toImageButtonOptions": {"format": "png", "scale": 2}})
-    st.caption("Ziehen = drehen · Mausrad = zoomen · Maus über ein Rohr = Werte · Legende anklicken = Stufe ein/aus")
+    st.caption("Ziehen = drehen · Strg + Mausrad = zoomen · Maus über ein Rohr = Werte · Legende anklicken = Stufe ein/aus")
     schliessen()
 
 
@@ -1279,8 +1279,8 @@ with haupt:
                     fig3d.update_layout(height=400, scene_camera_eye=dict(x=eye.x * 1.35, y=eye.y * 1.35, z=eye.z * 1.35))
                 st.plotly_chart(fig3d, width="stretch", key="m3d", theme=None,
                                 config={"displayModeBar": False, "displaylogo": False})
-                hilfe = ("Wischen = drehen · zwei Finger = zoomen · Rohr antippen = Werte" if MOBIL else
-                         "Ziehen = drehen · Mausrad = zoomen · Maus über ein Rohr = Werte")
+                hilfe = ("„Tippen zum Drehen“, dann wischen = drehen · zwei Finger = zoomen · Rohr antippen = Werte" if MOBIL else
+                         "Ziehen = drehen · Strg + Mausrad = zoomen · Maus über ein Rohr = Werte")
             elif ansicht == "2D Strang":
                 schema(schemata.netzschema(R, DUNKEL), "schema2d", max_hoehe=600, breite_px=640 if ss.panel else 900)
                 hilfe = (f"Strang {meta['activeStrang'] + 1}: Maus über Stationen und DN-Marken = Werte · "
