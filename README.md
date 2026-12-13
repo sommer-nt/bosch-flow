@@ -30,7 +30,8 @@ Es gibt zwei Versionen mit identischem Rechenweg:
 ## Offline-Version mit 3D-Modell (eine HTML-Datei)
 
 ```bash
-python tools/build_offline.py      # → dist/Bosch_Flow_Offline.html (~5 MB)
+python tools/build_offline.py               # → dist/Bosch_Flow_Rechner_57.html (~5 MB)
+python tools/build_offline.py --christmas   # → dist/Bosch_Flow_Rechner_57_Xmas.html
 ```
 
 Die Datei enthält den kompletten Rechner aus `index.html` (Rechenweg unverändert) plus das interaktive
@@ -39,8 +40,11 @@ die Bosch-Piktogramme und plotly.js – alles eingebettet. Das 3D-Modell steht g
 die Oberfläche folgt dem Bosch-Markendesign (`offline/bosch-design.css`: Supergraphic, Bosch Red/Blue, flach und eckig). Doppelklick genügt, kein Server, kein Internet.
 Quelle des 3D-Teils: `offline/modell3d.js` (JavaScript-Fassung von `bosch_flow/modell3d.py`).
 Nach einer neuen `index.html` die Datei einfach neu bauen.
-`python tools/build_offline.py --christmas` baut die Christmas Edition (Christbaum im 3D-Modell, Schneefall) nach
-`dist/Bosch_Flow_Christmas.html` – Rechner identisch.
+Die Xmas Edition hat zusätzlich einen Christbaum im 3D-Modell und Schneefall – Rechner identisch.
+
+**V57 (HTML-Ausgabe, Rechenkern V56 unverändert):** Bosch-Design (ruhig: Farbband nur dünn ganz oben), 3D-Modell ganz oben,
+Diagramm von Anfang an in voller Breite (auch in `index.html` behoben), alle Auswahlfelder vollständig lesbar
+(breitere Eingabespalte; am Handy steht ein zu langer Eintrag zusätzlich unter dem Feld), keine waagerechte Scrollleiste am Handy.
 
 ## Python-Version starten
 
@@ -133,7 +137,7 @@ tests/
   golden.json           Referenzwerte, direkt aus index.html berechnet
   test_calc.py          vergleicht Python mit den Referenzwerten
 tools/make_golden.py    erzeugt golden.json neu aus index.html (Headless-Chromium)
-tools/build_offline.py  baut dist/Bosch_Flow_Offline.html (index.html + 3D-Modell + plotly.js)
+tools/build_offline.py  baut dist/Bosch_Flow_Rechner_57.html (index.html + Design + 3D-Modell + plotly.js)
 offline/modell3d.js     3D-Modell für die Offline-Version
 ```
 

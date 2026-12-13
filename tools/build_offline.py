@@ -1,8 +1,8 @@
 """Baut die Offline-Version als eine einzige HTML-Datei: index.html (Rechenkern + Oberfläche, unverändert)
 plus interaktives 3D-Modell (offline/modell3d.js) und eingebettetes plotly.js – ohne Server, ohne Internet.
 
-    python tools/build_offline.py            # schreibt dist/Bosch_Flow_Offline.html
-    python tools/build_offline.py --christmas  # Christmas Edition: dist/Bosch_Flow_Christmas.html
+    python tools/build_offline.py            # schreibt dist/Bosch_Flow_Rechner_57.html
+    python tools/build_offline.py --christmas  # Christmas Edition: dist/Bosch_Flow_Rechner_57_Xmas.html
 """
 from __future__ import annotations
 
@@ -18,8 +18,10 @@ QUELLE = ROOT / "index.html"
 MODUL = ROOT / "offline" / "modell3d.js"
 XMAS = ROOT / "offline" / "christmas.js"
 DESIGN = ROOT / "offline" / "bosch-design.css"
-ZIEL = ROOT / "dist" / "Bosch_Flow_Offline.html"
-ZIEL_XMAS = ROOT / "dist" / "Bosch_Flow_Christmas.html"
+LESBAR = ROOT / "offline" / "lesbar.js"
+VERSION = "57"   # Stand der HTML-Ausgabe (Rechenkern V56, unverändert)
+ZIEL = ROOT / "dist" / f"Bosch_Flow_Rechner_{VERSION}.html"
+ZIEL_XMAS = ROOT / "dist" / f"Bosch_Flow_Rechner_{VERSION}_Xmas.html"
 ICONS = ROOT / "bosch_flow" / "daten" / "icons"
 # optionale Icon-Dateien der index.html → Bosch-Piktogramme der App, eingebettet
 ICON_DATEIEN = {"icons/station.svg": "station.svg", "icons/pump.svg": "pumpe.svg",
@@ -42,8 +44,7 @@ STIL = """<style>
 """
 XMAS_STIL = """<style>
   #xmasSnow{position:fixed;inset:0;pointer-events:none;z-index:9998}
-  .tagpill.xmas{background:linear-gradient(90deg,#b3001b,#1e7d3a);color:#fff;border:0;font-weight:700}
-  header.top{box-shadow:inset 0 -3px 0 #e20015, inset 0 -6px 0 #1e7d3a}
+  .tagpill.xmas{background:#ed0007;color:#fff;border:0;font-weight:700}
   @media print{#xmasSnow{display:none}}
 </style>
 """
@@ -60,15 +61,18 @@ def bauen(ziel: Path = ZIEL, christmas: bool = False) -> Path:
         html = html.replace(f"'{alt}'", f"'data:image/svg+xml;base64,{daten}'", 1)
     design = DESIGN.read_text(encoding="utf-8")
     html = html.replace("</head>", STIL + f"<style>\n{design}</style>\n</head>", 1)
-    zusatz = "Christmas Edition 🎄" if christmas else "Offline mit 3D"
+    zusatz = f"V{VERSION} · Christmas Edition 🎄" if christmas else f"V{VERSION}"
     html = re.sub(r"<title>(.*?)</title>", rf"<title>\1 ({zusatz})</title>", html, count=1)
     if christmas:
         html = html.replace("</head>", XMAS_STIL + "</head>", 1)
         html = html.replace('<div class="tagpill">läuft offline im Browser</div>',
-                            '<div class="tagpill xmas">🎄 Christmas Edition</div>', 1)
+                            f'<div class="tagpill xmas">🎄 Christmas Edition · V{VERSION}</div>', 1)
         html = html.replace("3D-Modell Rohrnetz<", "3D-Modell Rohrnetz 🎄<", 1)
+    html = html.replace('<div class="tagpill">läuft offline im Browser</div>',
+                        f'<div class="tagpill">V{VERSION} · läuft offline im Browser</div>', 1)
     plotly_js = PLOTLY.read_text(encoding="utf-8").replace("</script", "<\\/script")
     modul = MODUL.read_text(encoding="utf-8")
+    modul += "\n" + LESBAR.read_text(encoding="utf-8")
     if christmas:
         modul = XMAS.read_text(encoding="utf-8") + "\n" + modul
     skripte = f"<script>{plotly_js}</script>\n<script>\n{modul}\n</script>\n"

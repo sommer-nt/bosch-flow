@@ -19,7 +19,8 @@ def test_offline_build(tmp_path):
     assert 'id="m3dCard"' in html and 'id="m3dPlot"' in html
     # 3D-Modell ganz oben unter den Kennzahlen, Bosch-Design eingebunden
     assert html.index('id="kpis"') < html.index('id="m3dCard"') < html.index('id="schemaCard"')
-    assert "--supergraphic" in html
+    assert "--supergraphic" in html and "V57 · läuft offline" in html
+    assert html.count("var(--supergraphic)") == 1          # Farbband nur einmal (Kopfzeile)
     assert "BoschFlow3D" in html and "Plotly" in html
     # keine externen Dateien mehr nötig (Icons eingebettet, keine Skript-Quellen)
     assert "'icons/" not in html
@@ -28,6 +29,6 @@ def test_offline_build(tmp_path):
 
 def test_christmas_edition(tmp_path):
     html = build_offline.bauen(tmp_path / "xmas.html", christmas=True).read_text(encoding="utf-8")
-    assert "BoschFlow3DExtras" in html and "Christmas Edition" in html
+    assert "BoschFlow3DExtras" in html and "Christmas Edition · V57" in html
     normal = build_offline.bauen(tmp_path / "normal.html").read_text(encoding="utf-8")
     assert "BoschFlow3DExtras=function" not in normal and "xmasSnow" not in normal

@@ -2375,8 +2375,12 @@ function drawChart(R, canvasEl, modeOverride){
   const cLine2g = isDark ? '#5cc26a' : '#2f7d32';  // Vergleichsserie (GZ-Modus)
   const DPR=(window.devicePixelRatio||1)*(window.__PRINT_SCALE__||1);
   // robuste Breite: clientWidth, sonst Elternbreite, sonst Default - verhindert 0-Breite (Zoom-Bug)
-  let cssW=cv.clientWidth;
-  if(!cssW||cssW<50){ const par=cv.parentElement; cssW=(par&&par.clientWidth>50)?par.clientWidth-24:700; }
+  // V57: Breite immer aus dem Container (Inhaltsbreite) – nie aus der Canvas selbst, deren Standardbreite 300 px
+  // sonst beim ersten Zeichnen hängen bleibt und das Diagramm dauerhaft klein ist.
+  const par=cv.parentElement;
+  let cssW=0;
+  if(par){ const cs=getComputedStyle(par); cssW=Math.floor(par.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0)); }
+  if(!cssW||cssW<50) cssW=(cv.clientWidth>50?cv.clientWidth:700);
   // #7: Im PDF-Druck ist #allView beim Zeichnen noch nicht sichtbar -> clientWidth ~0 -> Chart gequetscht.
   // Deshalb im Druckmodus eine feste, sinnvolle Breite erzwingen (zwei Charts nebeneinander auf A4-quer).
   if(window.__PRINT_TARGET__){
@@ -2386,7 +2390,7 @@ function drawChart(R, canvasEl, modeOverride){
   const cssH=300;
   cv.width=cssW*DPR;cv.height=cssH*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,cssW,cssH);
   if(window.__PRINT_TARGET__){ cv.style.width=cssW+'px'; cv.style.height=cssH+'px'; }  // #7: feste Anzeigegröße im Druck
-  else { cv.style.width=''; cv.style.height=''; }  // Bildschirm: CSS (width:100%) übernimmt wieder
+  else { cv.style.width='100%'; cv.style.height=cssH+'px'; }  // Bildschirm: volle Containerbreite
   const LEG=22;   // reservierter Streifen oben für die Legende (Linien beginnen darunter)
   const L=52,Rr=16,T=18+LEG,B=42,W=cssW-L-Rr,H=cssH-T-B;
   const maxWE=Math.max(2,R.totalWE),xs=[];for(let k=1;k<=maxWE;k++)xs.push(k);
