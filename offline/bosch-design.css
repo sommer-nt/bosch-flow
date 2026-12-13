@@ -1,0 +1,91 @@
+/* Bosch Flow – Bosch-Markendesign für die Offline-Version (überlagert die Stile der index.html, Rechenweg unberührt).
+   Leitlinien des Bosch Brand Guide: Bosch Red nur für die Marke, Bosch Blue für Interaktion, neutrale Graustufen,
+   flache rechteckige Flächen ohne Schatten, Supergraphic als Farbband, Schrift Bosch Sans (Fallback Helvetica/Arial). */
+:root{
+  --bosch:#ed0007;           /* Bosch Red */
+  --bosch-blue:#007bc0;      /* Bosch Blue */
+  --bosch-blue-2:#00629a;
+  --bosch-dark-blue:#004975;
+  --bosch-turquoise:#18837e; --bosch-green:#00884a; --bosch-purple:#9e2896;
+  --ink:#000000; --ink-soft:#43464a; --ink-faint:#71767c;
+  --line:#c1c7cc; --line-soft:#e0e2e5;
+  --paper:#ffffff; --panel:#eff1f2; --panel2:#e0e2e5;
+  --vl:#ed0007; --rl:#007bc0; --ok:#00884a; --warn:#bf7a00; --bad:#ed0007;
+  --accent:#007bc0; --dn:#e2f5e7; --dn-ink:#00884a;
+  --shadow:none; --shadow-lg:none; --radius:0px; --radius-sm:0px;
+  --supergraphic:linear-gradient(90deg,#ed0007 0%,#9e2896 22%,#004975 42%,#007bc0 60%,#18837e 80%,#00884a 100%);
+}
+[data-theme="dark"]{
+  --ink:#ffffff; --ink-soft:#c1c7cc; --ink-faint:#a4abb3;
+  --line:#43464a; --line-soft:#2e3033;
+  --paper:#1a1c1d; --panel:#2e3033; --panel2:#000000;
+  --bosch-blue:#56b0ff; --bosch-blue-2:#7ebdff; --accent:#56b0ff; --rl:#56b0ff; --vl:#ff2124;
+  --ok:#3cbc6a; --warn:#ffcf00; --bad:#ff2124; --dn:#0c3a1e; --dn-ink:#3cbc6a;
+}
+body,button,input,select,textarea{font-family:"Bosch Sans","BoschSans","Helvetica Neue",Helvetica,Arial,sans-serif}
+body{background:#ffffff;color:var(--ink);letter-spacing:0}
+[data-theme="dark"] body{background:#000000}
+
+/* Kopfzeile: Supergraphic-Band oben, weißer Grund, Wortmarke in Bosch Red */
+header.top{background:var(--paper)!important;box-shadow:none;border-bottom:1px solid var(--line-soft);padding:22px 0 16px;margin-bottom:28px}
+header.top::after{top:0;bottom:auto;height:6px;background:var(--supergraphic)}
+header.top .wrap{align-items:center}
+.logo{font-weight:900;font-size:26px;letter-spacing:.5px;color:var(--bosch);text-transform:uppercase}
+.logo span{font-weight:400;color:var(--ink);text-transform:none;letter-spacing:0;margin-left:4px}
+.subtitle{color:var(--ink-soft);font-size:14px}
+.devbadge,.tagpill,.feedbackpill,.themebtn,#stickyToggle{border-radius:0!important;box-shadow:none!important}
+.devbadge,.tagpill{background:var(--panel);border:0}
+.devbadge b{color:var(--ink)}
+.feedbackpill{border:1px solid var(--accent);background:transparent}
+.feedbackpill:hover{background:var(--accent);color:#fff}
+
+/* Karten: flach, rechteckig, Überschrift im Satzstil */
+.card{border:1px solid var(--line-soft);border-radius:0;box-shadow:none!important}
+.card h2,[data-theme="dark"] .card h2{background:var(--paper)!important;color:var(--ink)!important;text-transform:none;letter-spacing:0;
+  font-size:16px;font-weight:700;padding:16px 20px 12px;border-bottom:1px solid var(--line-soft)}
+.card .body{padding:20px}
+
+/* Kennzahlen-Kacheln */
+.kpi,[data-theme="dark"] .kpi{background:var(--panel)!important;border:0;border-radius:0;box-shadow:none;padding:16px 18px}
+.kpi::before{width:100%;height:4px;bottom:auto;right:0;background:var(--supergraphic);opacity:1}
+.kpi .k{font-size:12px;text-transform:none;letter-spacing:0;color:var(--ink-soft);font-weight:400}
+.kpi .v{color:var(--ink);font-weight:700;font-size:28px;letter-spacing:-.2px}
+.kpi .v small{font-weight:400}
+
+/* Eingaben im Bosch-Stil: graue Fläche, Unterstrich, eckig */
+.field input,.field select,.floorrow input,[data-theme="dark"] .field input,[data-theme="dark"] .field select{
+  background:var(--panel2);border:0;border-bottom:1px solid var(--ink);border-radius:0;color:var(--ink)}
+.field input:hover,.field select:hover{background:var(--line);border-bottom-color:var(--ink)}
+.field input:focus,.field select:focus,.floorrow input:focus{box-shadow:none;border-bottom:2px solid var(--accent);outline:none}
+.field .lab .q{border-radius:0}
+
+/* Schaltflächen */
+.exportbtn{background:var(--accent)!important;border-radius:0;box-shadow:none!important;font-weight:700}
+.exportbtn:hover{background:var(--bosch-blue-2)!important}
+.savebtn,.resetbtn,.quickset button,.strangbtns button{border-radius:0}
+.seg{border-radius:0;border:1px solid var(--line)}
+.seg button{border-radius:0}
+.seg button.active{background:var(--accent)}
+.strangtabs-inline .strangtab{border-radius:0}
+
+/* Tabellen, Hinweise, Zeichenflächen */
+th,[data-theme="dark"] th{background:var(--panel)!important;color:var(--ink);text-transform:none;letter-spacing:0;font-size:12px}
+tbody tr:nth-child(even){background:rgba(0,123,192,.04)}
+.tbl-scroll{border-radius:0}
+.note,.derived,[data-theme="dark"] .note,[data-theme="dark"] .derived{background:var(--panel)!important;border-radius:0}
+.note{border-left:4px solid var(--accent)}
+.derived{border:0}
+.warnbox{border-radius:0;background:#fff7d6;border:0;border-left:4px solid #ffcf00;color:#000}
+.schema-scroll,[data-theme="dark"] .schema-scroll{background:var(--paper)!important;border-radius:0;border-color:var(--line-soft)}
+.foot{color:var(--ink-faint)}
+.foot::before{content:"";display:block;height:4px;background:var(--supergraphic);margin:0 auto 14px;max-width:100%}
+
+/* 3D-Karte oben: volle Breite der Ergebnis-Spalte */
+#m3dCard .body{padding:8px 12px 14px}
+.grid>.stack{min-width:0}
+#m3dPlot{width:100%;min-width:0;overflow:hidden}
+/* Dunkel: helles Bosch-Blau trägt schwarze Schrift (Kontrast) */
+[data-theme="dark"] .exportbtn,[data-theme="dark"] .seg button.active,[data-theme="dark"] .strangtabs-inline .strangtab.active,
+[data-theme="dark"] #stickyToggle.on{color:#000!important}
+.two>.savebtn{align-self:stretch}
+.chart-card #chart{width:100%;display:block}

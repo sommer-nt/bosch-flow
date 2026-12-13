@@ -17,6 +17,9 @@ def test_offline_build(tmp_path):
     kern = re.search(r"function compute\(strangOverride\)\{.*?\n\}\n", orig, re.S).group(0)
     assert kern in html
     assert 'id="m3dCard"' in html and 'id="m3dPlot"' in html
+    # 3D-Modell ganz oben unter den Kennzahlen, Bosch-Design eingebunden
+    assert html.index('id="kpis"') < html.index('id="m3dCard"') < html.index('id="schemaCard"')
+    assert "--supergraphic" in html
     assert "BoschFlow3D" in html and "Plotly" in html
     # keine externen Dateien mehr nötig (Icons eingebettet, keine Skript-Quellen)
     assert "'icons/" not in html

@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 QUELLE = ROOT / "index.html"
 MODUL = ROOT / "offline" / "modell3d.js"
 XMAS = ROOT / "offline" / "christmas.js"
+DESIGN = ROOT / "offline" / "bosch-design.css"
 ZIEL = ROOT / "dist" / "Bosch_Flow_Offline.html"
 ZIEL_XMAS = ROOT / "dist" / "Bosch_Flow_Christmas.html"
 ICONS = ROOT / "bosch_flow" / "daten" / "icons"
@@ -36,7 +37,7 @@ KARTE = """
 STIL = """<style>
   #m3dCard h2{flex-wrap:wrap;row-gap:6px}
   #m3dCard .seg button{padding:5px 10px}
-  @media print{#m3dCard{break-inside:avoid}}
+  @media print{#m3dCard{display:none!important}}
 </style>
 """
 XMAS_STIL = """<style>
@@ -50,14 +51,15 @@ XMAS_STIL = """<style>
 
 def bauen(ziel: Path = ZIEL, christmas: bool = False) -> Path:
     html = QUELLE.read_text(encoding="utf-8")
-    anker = '<div class="card" id="tableCard">'
+    anker = '<div class="kpis" id="kpis"></div>'          # 3D-Modell direkt unter den Kennzahlen, ganz oben
     if anker not in html:
-        sys.exit("Ankerpunkt (Auslegungs-Tabelle) in index.html nicht gefunden")
-    html = html.replace(anker, KARTE.strip() + "\n      " + anker, 1)
+        sys.exit("Ankerpunkt (Kennzahlen) in index.html nicht gefunden")
+    html = html.replace(anker, anker + "\n      " + KARTE.strip(), 1)
     for alt, datei in ICON_DATEIEN.items():
         daten = base64.b64encode((ICONS / datei).read_bytes()).decode()
         html = html.replace(f"'{alt}'", f"'data:image/svg+xml;base64,{daten}'", 1)
-    html = html.replace("</head>", STIL + "</head>", 1)
+    design = DESIGN.read_text(encoding="utf-8")
+    html = html.replace("</head>", STIL + f"<style>\n{design}</style>\n</head>", 1)
     zusatz = "Christmas Edition 🎄" if christmas else "Offline mit 3D"
     html = re.sub(r"<title>(.*?)</title>", rf"<title>\1 ({zusatz})</title>", html, count=1)
     if christmas:
